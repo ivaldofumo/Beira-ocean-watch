@@ -1,0 +1,12 @@
+.ipynb_checkpoints/
+__pycache__/
+.env
+.cdsapirc
+.ecmwfapirc
+*.key
+*.pem
+data/raw/
+data/processed/*.nc
+data/processed/*.grib
+outputs/*.nc
+outputs/*.grib

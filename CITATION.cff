@@ -1,0 +1,5 @@
+cff-version: 1.2.0
+message: "If you use this project, cite it as an academic student project and cite the original data providers listed in the README."
+title: "BEIRA OCEAN WATCH: Oceanographic monitoring and analysis of wave conditions off Beira, Mozambique"
+type: software
+license: CC-BY-4.0
