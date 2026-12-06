@@ -4,170 +4,248 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="BEIRA OCEAN WATCH — plataforma académica de monitorização e análise das condições de ondas ao largo da Beira, Moçambique.">
-  <meta name="theme-color" content="#075365">
-  <title>BEIRA OCEAN WATCH | Dados e Análise Oceanográfica</title>
+  <meta name="theme-color" content="#ffffff">
+  <title>BEIRA OCEAN WATCH | Oceanografia Operacional</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Saltar para o conteúdo</a>
 
-  <section class="hero-shell" id="inicio">
-    <div class="hero-glow" aria-hidden="true"></div>
-    <header class="site-header container">
-      <a class="brand" href="#inicio" aria-label="BEIRA OCEAN WATCH — página inicial">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 48 48" role="img"><path d="M24 4C17 15 9 22 9 31a15 15 0 0 0 30 0C39 22 31 15 24 4Z"/><path d="M14 30c4 3 8 3 12 0s8-3 12 0"/></svg>
-        </span>
-        <span class="brand-copy"><strong>BEIRA <em>OCEAN</em> WATCH</strong><small>OCEAN DATA &amp; ANALYSIS</small></span>
-      </a>
+  <div class="utility-bar">
+    <div class="container utility-inner">
+      <span>Projecto académico <span class="separator">/</span> Mestrado em Ciências Marinhas Aplicadas</span>
+      <span>Beira <span class="separator">·</span> Sofala <span class="separator">·</span> Moçambique</span>
+    </div>
+  </div>
 
-      <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span></span></button>
-      <nav class="nav" id="main-nav" aria-label="Navegação principal">
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-group">
+        <a class="uem-brand" href="https://uem.mz/" target="_blank" rel="noopener" aria-label="Universidade Eduardo Mondlane — website institucional">
+          <img src="assets/images/uem-emblem.png" alt="Universidade Eduardo Mondlane" width="46" height="63">
+          <span class="uem-wordmark"><strong>MESTRADO EM CIÊNCIAS MARINHAS APLICADAS</strong></span>
+        </a>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <a class="brand" href="#inicio" aria-label="BEIRA OCEAN WATCH — início">
+          <span class="brand-symbol" aria-hidden="true">
+            <svg viewBox="0 0 36 36" focusable="false"><path d="M4 20c4.5-5 8.5-5 13 0s8.5 5 13 0"/><path d="M4 27c4.5-5 8.5-5 13 0s8.5 5 13 0"/></svg>
+          </span>
+          <span class="brand-text"><strong>BEIRA OCEAN WATCH</strong><small>OCEANOGRAFIA OPERACIONAL</small></span>
+        </a>
+      </div>
+
+      <button class="menu-toggle" type="button" aria-label="Abrir navegação" aria-expanded="false" aria-controls="main-nav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="main-nav" id="main-nav" aria-label="Navegação principal">
         <a href="#projeto">Projecto</a>
-        <a href="#dados">Dados</a>
+        <a href="#dados">Fontes e acesso aos dados</a>
         <a href="#analises">Análises</a>
         <a href="#metodologia">Metodologia</a>
         <a href="#fontes">Referências</a>
+        <a href="#about">About Me</a>
       </nav>
-    </header>
+    </div>
+  </header>
 
-    <main id="conteudo">
-      <section class="hero container" aria-labelledby="hero-title">
-        <div class="hero-copy">
-          <p class="eyebrow"><span class="eyebrow-dot"></span> OCEANOGRAFIA OPERACIONAL <span class="eyebrow-divider">·</span> MOÇAMBIQUE</p>
-          <h1 id="hero-title">Explorar a variabilidade das ondas <span>com dados reais.</span></h1>
-          <p class="hero-description">Uma plataforma académica dedicada à monitorização, análise e interpretação das condições de agitação marítima ao largo da Beira, no Banco de Sofala.</p>
-          <div class="hero-actions">
-            <a class="button button-light" href="#analises">Explorar as análises <span aria-hidden="true">↗</span></a>
-            <a class="button-link" href="#metodologia">Conhecer a metodologia <span aria-hidden="true">→</span></a>
+  <main id="conteudo">
+    <section class="page-intro" id="inicio">
+      <div class="container">
+        <div class="breadcrumb"><span>PROJECTO ACADÉMICO</span><span aria-hidden="true">/</span><span>OCEANOGRAFIA OPERACIONAL</span></div>
+        <div class="intro-grid">
+          <div class="intro-copy">
+            <p class="eyebrow">MONITORIZAÇÃO OCEANOGRÁFICA · BANCO DE SOFALA</p>
+            <h1>Condições de ondas ao largo da Beira</h1>
+            <p class="lead">Uma plataforma académica para caracterizar a variabilidade das ondas e interpretar as condições de agitação marítima na região oceânica adjacente à Beira, Moçambique.</p>
+            <div class="intro-links">
+              <a class="primary-link" href="#analises">Consultar as análises <span aria-hidden="true">→</span></a>
+              <a class="secondary-link" href="#metodologia">Ver metodologia</a>
+            </div>
           </div>
-          <div class="hero-tags" aria-label="Fontes principais">
-            <span>ERA5</span><span>Copernicus Marine</span><span>Python &amp; QGIS</span>
+
+          <aside class="project-facts" aria-label="Ficha do projecto">
+            <h2>Ficha do projecto</h2>
+            <dl>
+              <div><dt>Área de estudo</dt><dd>Oceano ao largo da Beira, Sofala</dd></div>
+              <div><dt>Variáveis principais</dt><dd>Altura, período e direcção das ondas</dd></div>
+              <div><dt>Fontes</dt><dd>ERA5 e Copernicus Marine</dd></div>
+              <div><dt>Estado</dt><dd><span class="status-dot"></span> Em desenvolvimento</dd></div>
+            </dl>
+            <p class="coordinate-note">Ponto de referência inicial: 20,00° S · 35,50° E. A confirmar com a grelha efectiva dos dados.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <div class="notice-wrap">
+      <div class="container">
+        <p class="notice"><strong>Nota de actualização</strong> Os resultados numéricos e as visualizações serão publicados após a aquisição, verificação e processamento dos dados reais.</p>
+      </div>
+    </div>
+
+    <section class="content-section" id="projeto">
+      <div class="container">
+        <div class="section-heading">
+          <div><p class="section-kicker">ENQUADRAMENTO</p><h2>Objectivo e âmbito</h2></div>
+          <p>O BEIRA OCEAN WATCH procura transformar dados de ondas em informação oceanográfica compreensível, rastreável e relevante para a discussão de questões operacionais na região da Beira.</p>
+        </div>
+        <div class="objective-layout">
+          <div class="objective-text">
+            <p>O projecto combina uma referência histórica baseada na reanálise ERA5 com produtos de análise e previsão de ondas do Copernicus Marine. A análise incidirá sobre a variabilidade temporal das condições de onda e sobre a evolução prevista do estado do mar.</p>
+            <p>O foco está na caracterização e interpretação das condições oceânicas ao largo da costa. Os produtos globais serão tratados considerando a sua resolução, escala de aplicação e limitações em zonas costeiras.</p>
+          </div>
+          <div class="scope-box">
+            <h3>Âmbito de utilização</h3>
+            <p>Este é um projecto académico. Não constitui um serviço oficial de previsão, alerta ou segurança marítima e não substitui avisos das autoridades competentes nem observações locais.</p>
           </div>
         </div>
 
-        <div class="hero-visual" aria-label="Ilustração conceptual da propagação de ondas no oceano">
-          <div class="visual-orbit orbit-one"></div>
-          <div class="visual-orbit orbit-two"></div>
-          <div class="visual-orbit orbit-three"></div>
-          <div class="visual-core"><span class="core-caption">OCEANO ÍNDICO</span><svg viewBox="0 0 420 180" aria-hidden="true"><path d="M4 91 C46 36 84 36 126 91 S206 146 248 91 S332 36 374 91 S414 130 418 116"/><path d="M4 119 C46 64 84 64 126 119 S206 174 248 119 S332 64 374 119 S414 158 418 144"/><path d="M4 63 C46 8 84 8 126 63 S206 118 248 63 S332 8 374 63 S414 102 418 88"/></svg><span class="core-coordinate">20.00° S · 35.50° E</span></div>
-          <div class="visual-note note-top"><span class="note-dot"></span> ESTUDO OCEANOGRÁFICO</div>
-          <div class="visual-note note-bottom"><strong>SOFALA</strong><span>Moçambique</span></div>
+        <div class="variables-block">
+          <h3>Variáveis oceanográficas</h3>
+          <div class="variables-table" role="list">
+            <div class="variable-row" role="listitem"><span class="variable-code">Hs</span><div><strong>Altura significativa das ondas</strong><small>Altura representativa do estado de agitação marítima.</small></div><span class="variable-unit">m</span></div>
+            <div class="variable-row" role="listitem"><span class="variable-code">Tm</span><div><strong>Período médio das ondas</strong><small>Caracterização da escala temporal das ondas.</small></div><span class="variable-unit">s</span></div>
+            <div class="variable-row" role="listitem"><span class="variable-code">Dir</span><div><strong>Direcção média das ondas</strong><small>Orientação média indicada pelo produto de dados utilizado.</small></div><span class="variable-unit">graus</span></div>
+          </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <div class="hero-bottom container">
-        <span>BEIRA OCEAN WATCH <b>—</b> PROJECTO ACADÉMICO</span>
-        <span>ALTURA SIGNIFICATIVA <b>·</b> PERÍODO <b>·</b> DIRECÇÃO</span>
-        <span>01 <i>/</i> 05</span>
+    <section class="content-section section-muted" id="dados">
+      <div class="container">
+        <div class="section-heading">
+          <div><p class="section-kicker">SISTEMA DE OBSERVAÇÃO</p><h2>Fontes e acesso aos dados</h2></div>
+          <p>As duas fontes serão utilizadas para finalidades distintas. A reanálise histórica permite estudar a variabilidade passada; o produto operacional permite examinar análises recentes e condições previstas.</p>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Fonte / produto</th><th>Utilização no projecto</th><th>Variáveis</th><th>Características a documentar</th><th>Acesso</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><strong>ERA5</strong><small>Copernicus Climate Change Service / ECMWF</small></td>
+                <td>Caracterização histórica e climatológica das condições de onda.</td>
+                <td>Altura significativa, período e direcção das ondas.</td>
+                <td>Resolução espacial do produto seleccionado, frequência horária, período extraído e célula de grelha efectiva.</td>
+                <td><a href="https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels-timeseries" target="_blank" rel="noopener">Catálogo ERA5 ↗</a></td>
+              </tr>
+              <tr>
+                <td><strong>Copernicus Marine</strong><small>Global Ocean Waves Analysis and Forecast · MFWAM</small></td>
+                <td>Análise recente e interpretação de previsões de ondas.</td>
+                <td>VHM0, VTM02 e VMDR.</td>
+                <td>Resolução espacial e temporal, ciclo de previsão, horizonte disponível, versão do produto e data de consulta.</td>
+                <td><a href="https://data.marine.copernicus.eu/product/GLOBAL_ANALYSISFORECAST_WAV_001_027/description" target="_blank" rel="noopener">Ficha do produto ↗</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">A resolução, a cobertura temporal e a disponibilidade devem ser confirmadas nos metadados do conjunto de dados efectivamente descarregado. Não serão assumidos valores que não tenham sido verificados.</p>
+        <div class="technical-note"><strong>Limitação costeira.</strong> Produtos globais não representam necessariamente a transformação das ondas em águas rasas, a rebentação, os efeitos de abrigo ou as condições dentro do porto. Essas aplicações exigem observações locais e/ou modelação costeira específica.</div>
       </div>
-    </main>
-  </section>
+    </section>
 
-  <section class="intro-section section" id="projeto">
-    <div class="container">
-      <div class="section-heading intro-heading">
-        <div><p class="section-eyebrow">01 — O PROJECTO</p><h2>Compreender o mar.<br><span>Apoiar decisões.</span></h2></div>
-        <div class="section-lead"><p>O BEIRA OCEAN WATCH é um projecto académico de Oceanografia Operacional que procura caracterizar a variabilidade das ondas e interpretar as condições de agitação marítima na região oceânica adjacente à Beira.</p><p>A plataforma combina uma referência histórica baseada no ERA5 com produtos de análise e previsão de ondas do Copernicus Marine, transformando dados em informação clara, rastreável e útil para discussão operacional.</p></div>
-      </div>
-      <div class="variable-grid">
-        <article class="variable-card"><span class="variable-index">01</span><div class="variable-symbol">Hs</div><h3>Altura significativa</h3><p>Caracterização da altura representativa das ondas, em metros.</p></article>
-        <article class="variable-card"><span class="variable-index">02</span><div class="variable-symbol">Tm</div><h3>Período médio</h3><p>Caracterização da escala temporal das ondas, em segundos.</p></article>
-        <article class="variable-card"><span class="variable-index">03</span><div class="variable-symbol">Dir</div><h3>Direcção média</h3><p>Orientação média de propagação das ondas, em graus.</p></article>
-      </div>
-      <p class="scope-note"><strong>Âmbito académico:</strong> esta plataforma não constitui um serviço oficial de previsão, alerta ou segurança marítima. As coordenadas apresentadas são uma referência inicial de trabalho e serão confirmadas com a grelha efectiva dos dados.</p>
-    </div>
-  </section>
+    <section class="content-section" id="analises">
+      <div class="container">
+        <div class="section-heading">
+          <div><p class="section-kicker">DIAGNÓSTICO OCEANOGRÁFICO</p><h2>Plano de análises</h2></div>
+          <p>Serão desenvolvidas duas análises com dados reais. As figuras, estatísticas e interpretações serão adicionadas depois de concluídos o controlo de qualidade e o processamento.</p>
+        </div>
 
-  <section class="data-section section" id="dados">
-    <div class="container">
-      <div class="section-heading">
-        <div><p class="section-eyebrow">02 — SISTEMA DE OBSERVAÇÃO</p><h2>Dados com origem,<br><span>escala e contexto.</span></h2></div>
-        <p class="section-lead single">As fontes foram seleccionadas pela relevância para a análise de ondas e pela possibilidade de acesso e processamento. Reanálise histórica e previsão operacional serão tratadas como produtos distintos.</p>
-      </div>
-      <div class="source-grid">
-        <article class="source-card">
-          <div class="card-topline"><span class="source-label">01 / HISTÓRICO E REANÁLISE</span><span class="source-mark">ERA5</span></div>
-          <h3>ERA5</h3>
-          <p class="source-description">Reanálise atmosférica e de ondas do Copernicus Climate Change Service / ECMWF.</p>
-          <ul><li>Série temporal horária, desde 1940 até ao presente.</li><li>Altura significativa, período e direcção das ondas.</li><li>Resolução das variáveis de ondas no produto seleccionado: 0,5°.</li><li>Selecção e registo do ponto de grelha mais próximo.</li></ul>
-          <a class="source-link" href="https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels-timeseries" target="_blank" rel="noopener">Consultar catálogo ERA5 <span>↗</span></a>
+        <article class="analysis-item">
+          <div class="analysis-main">
+            <p class="analysis-meta">ERA5 <span>·</span> VARIABILIDADE HISTÓRICA</p>
+            <h3>Variabilidade histórica das condições de onda</h3>
+            <p>Caracterizar a variabilidade mensal, sazonal e interanual da altura significativa das ondas no ponto oceânico de referência. O período inicial proposto é 1991–2020, sujeito à confirmação da cobertura e consistência dos dados.</p>
+            <div class="analysis-outputs"><span>Produtos previstos:</span> ciclo mensal de Hs; estatísticas sazonais e percentis; série anual e interanual.</div>
+          </div>
+          <div class="analysis-status">Em preparação</div>
         </article>
-        <article class="source-card source-card-featured">
-          <div class="card-topline"><span class="source-label">02 / ANÁLISE E PREVISÃO</span><span class="source-mark">MFWAM</span></div>
-          <h3>Copernicus Marine</h3>
-          <p class="source-description">Global Ocean Waves Analysis and Forecast — produto global de análise e previsão de ondas.</p>
-          <ul><li>Variáveis principais: VHM0, VTM02 e VMDR.</li><li>Intervalo temporal de 3 horas.</li><li>Resolução espacial aproximada de 0,083°.</li><li>Previsões para apoio à interpretação das condições futuras.</li></ul>
-          <a class="source-link" href="https://data.marine.copernicus.eu/product/GLOBAL_ANALYSISFORECAST_WAV_001_027/description" target="_blank" rel="noopener">Consultar catálogo Copernicus <span>↗</span></a>
-        </article>
-      </div>
-      <div class="data-warning"><span class="warning-icon">i</span><p><strong>Nota sobre resolução e utilização costeira.</strong> Uma grelha global, mesmo relativamente fina, não descreve necessariamente a transformação das ondas em águas rasas, a rebentação, os efeitos de abrigo ou as condições dentro do porto. Estes aspectos exigem dados locais e/ou modelação costeira específica.</p></div>
-    </div>
-  </section>
 
-  <section class="analysis-section section" id="analises">
-    <div class="container">
-      <div class="section-heading">
-        <div><p class="section-eyebrow">03 — DIAGNÓSTICO OCEANOGRÁFICO</p><h2>Duas análises.<br><span>Uma região de estudo.</span></h2></div>
-        <p class="section-lead single">Os resultados serão publicados depois da aquisição, controlo de qualidade e processamento dos dados. Esta versão não apresenta valores simulados nem resultados demonstrativos.</p>
-      </div>
-      <div class="analysis-grid">
-        <article class="analysis-card">
-          <div class="analysis-card-top"><span class="analysis-number">ANÁLISE 01</span><span class="status status-pending"><i></i> Em preparação</span></div>
-          <p class="analysis-source">ERA5 · CLIMATOLOGIA DE ONDAS</p>
-          <h3>Variabilidade histórica das condições de onda</h3>
-          <p>Caracterizar a variabilidade mensal, sazonal e interanual da altura significativa das ondas no ponto oceânico de referência, inicialmente para 1991–2020, sujeito à confirmação da cobertura e consistência dos dados.</p>
-          <div class="expected-output"><span>PRODUTOS PREVISTOS</span><ul><li>Ciclo mensal da altura significativa (Hs)</li><li>Estatísticas sazonais e percentis</li><li>Série anual e interanual</li></ul></div>
-          <div class="analysis-card-footer"><span>FREQUÊNCIA HORÁRIA</span><span>1991–2020*</span></div>
-        </article>
-        <article class="analysis-card">
-          <div class="analysis-card-top"><span class="analysis-number">ANÁLISE 02</span><span class="status status-pending"><i></i> Em preparação</span></div>
-          <p class="analysis-source">COPERNICUS MARINE · MFWAM</p>
-          <h3>Estado recente do mar e previsão de ondas</h3>
-          <p>Examinar a distribuição espacial e a evolução temporal prevista de Hs, período e direcção, numa janela operacional recente para a área oceânica adjacente à Beira.</p>
-          <div class="expected-output"><span>PRODUTOS PREVISTOS</span><ul><li>Mapa da altura significativa das ondas</li><li>Série temporal das previsões</li><li>Interpretação do estado do mar</li></ul></div>
-          <div class="analysis-card-footer"><span>INTERVALO DE 3 HORAS</span><span>JANELA A DEFINIR</span></div>
+        <article class="analysis-item">
+          <div class="analysis-main">
+            <p class="analysis-meta">COPERNICUS MARINE <span>·</span> ANÁLISE E PREVISÃO</p>
+            <h3>Estado recente do mar e previsão de ondas</h3>
+            <p>Examinar a distribuição espacial e a evolução temporal prevista da altura significativa, do período e da direcção das ondas, numa janela operacional recente para a área oceânica adjacente à Beira.</p>
+            <div class="analysis-outputs"><span>Produtos previstos:</span> mapa de Hs; série temporal das previsões; interpretação das condições esperadas.</div>
+          </div>
+          <div class="analysis-status">Em preparação</div>
         </article>
       </div>
-      <p class="footnote">* 1991–2020 é uma janela de análise proposta. O período final, a coordenada da célula de grelha efectivamente seleccionada e a completude da série serão documentados após a extração.</p>
-    </div>
-  </section>
+    </section>
 
-  <section class="method-section section" id="metodologia">
-    <div class="container">
-      <div class="section-heading">
-        <div><p class="section-eyebrow">04 — METODOLOGIA</p><h2>Da recolha de dados<br><span>à interpretação.</span></h2></div>
-        <p class="section-lead single">Cada análise deverá permitir rastrear a origem dos dados e reproduzir as principais etapas do processamento.</p>
+    <section class="content-section section-muted" id="metodologia">
+      <div class="container">
+        <div class="section-heading">
+          <div><p class="section-kicker">PROCESSAMENTO</p><h2>Metodologia de trabalho</h2></div>
+          <p>O processamento será realizado de forma reproduzível. Cada produto publicado deverá indicar a origem dos dados, as operações realizadas e as principais limitações.</p>
+        </div>
+        <ol class="method-list">
+          <li><div><strong>Recolha</strong><p>Extrair subconjuntos espaciais e temporais do ERA5 e do Copernicus Marine.</p></div></li>
+          <li><div><strong>Verificação</strong><p>Inspeccionar metadados, unidades, coordenadas, resolução e valores em falta.</p></div></li>
+          <li><div><strong>Processamento e análise</strong><p>Calcular estatísticas descritivas, construir séries temporais e produzir mapas.</p></div></li>
+          <li><div><strong>Interpretação</strong><p>Relacionar os padrões com processos físicos e explicitar incertezas e limitações.</p></div></li>
+        </ol>
+        <div class="tools-line"><span>Ferramentas</span><strong>Python / Google Colab</strong><strong>QGIS</strong><strong>GitHub Pages</strong></div>
+        <div class="resource-links">
+          <a href="notebooks/01_era5_historical_waves.ipynb">Notebook 01 — ERA5 histórico <span>↗</span></a>
+          <a href="notebooks/02_copernicus_wave_forecast.ipynb">Notebook 02 — Copernicus Marine <span>↗</span></a>
+          <a href="docs/METODOLOGIA.md">Documento metodológico <span>↗</span></a>
+        </div>
       </div>
-      <div class="method-steps">
-        <article class="method-step"><span>01</span><div class="step-icon">↓</div><h3>Recolha</h3><p>ERA5 e Copernicus Marine.</p></article>
-        <article class="method-step"><span>02</span><div class="step-icon">⌕</div><h3>Controlo</h3><p>Metadados, unidades, coordenadas e valores em falta.</p></article>
-        <article class="method-step"><span>03</span><div class="step-icon">▥</div><h3>Análise</h3><p>Estatística descritiva, séries temporais e cartografia.</p></article>
-        <article class="method-step"><span>04</span><div class="step-icon">↗</div><h3>Interpretação</h3><p>Processos físicos, limitações e nível de confiança.</p></article>
-      </div>
-      <div class="tools-strip"><span>FERRAMENTAS DE TRABALHO</span><b>Python / Google Colab</b><b>GitHub / GitHub Pages</b><b>QGIS</b></div>
-      <div class="notebook-links"><a href="notebooks/01_era5_historical_waves.ipynb">Notebook 01 — ERA5 histórico <span>↗</span></a><a href="notebooks/02_copernicus_wave_forecast.ipynb">Notebook 02 — Copernicus Marine <span>↗</span></a><a href="docs/METODOLOGIA.md">Ver documento metodológico <span>↗</span></a></div>
-    </div>
-  </section>
+    </section>
 
-  <section class="references-section section" id="fontes">
-    <div class="container references-layout">
-      <div class="references-intro"><p class="section-eyebrow">05 — RASTREABILIDADE</p><h2>Fontes &amp;<br><span>documentação.</span></h2><p>Catálogos e documentação técnica para consultar, compreender e citar os produtos utilizados.</p></div>
-      <div class="reference-list">
-        <a href="https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels-timeseries" target="_blank" rel="noopener"><span>01</span><div><strong>ERA5 hourly time-series data</strong><small>Copernicus Climate Data Store · DOI: 10.24381/1cf1ad76</small></div><b>↗</b></a>
-        <a href="https://confluence.ecmwf.int/display/CKB/ERA5%3A+data+documentation" target="_blank" rel="noopener"><span>02</span><div><strong>ERA5 data documentation</strong><small>ECMWF · documentação de variáveis e resolução</small></div><b>↗</b></a>
-        <a href="https://data.marine.copernicus.eu/product/GLOBAL_ANALYSISFORECAST_WAV_001_027/description" target="_blank" rel="noopener"><span>03</span><div><strong>Global Ocean Waves Analysis and Forecast</strong><small>Copernicus Marine · DOI: 10.48670/moi-00017</small></div><b>↗</b></a>
-        <a href="https://help.marine.copernicus.eu/en/articles/8283072-copernicus-marine-toolbox-api-subset" target="_blank" rel="noopener"><span>04</span><div><strong>Copernicus Marine Toolbox — Subset API</strong><small>Documentação para aquisição e processamento em Python</small></div><b>↗</b></a>
-        <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site" target="_blank" rel="noopener"><span>05</span><div><strong>GitHub Pages</strong><small>Documentação oficial de publicação do website</small></div><b>↗</b></a>
+    <section class="content-section references-section" id="fontes">
+      <div class="container">
+        <div class="section-heading">
+          <div><p class="section-kicker">REFERÊNCIAS E DOCUMENTAÇÃO</p><h2>Referências e documentação</h2></div>
+          <p>Documentação técnica e catálogos oficiais para consulta dos produtos e métodos de acesso aos dados.</p>
+        </div>
+        <ol class="reference-list">
+          <li><div><a href="https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels-timeseries" target="_blank" rel="noopener">ERA5 hourly time-series data</a><small>Copernicus Climate Data Store · DOI: 10.24381/1cf1ad76</small></div></li>
+          <li><div><a href="https://confluence.ecmwf.int/display/CKB/ERA5%3A+data+documentation" target="_blank" rel="noopener">ERA5 data documentation</a><small>ECMWF · documentação de variáveis e resolução</small></div></li>
+          <li><div><a href="https://data.marine.copernicus.eu/product/GLOBAL_ANALYSISFORECAST_WAV_001_027/description" target="_blank" rel="noopener">Global Ocean Waves Analysis and Forecast</a><small>Copernicus Marine · DOI: 10.48670/moi-00017</small></div></li>
+          <li><div><a href="https://help.marine.copernicus.eu/en/articles/8283072-copernicus-marine-toolbox-api-subset" target="_blank" rel="noopener">Copernicus Marine Toolbox — Subset API</a><small>Documentação para aquisição de dados em Python</small></div></li>
+          <li><div><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site" target="_blank" rel="noopener">GitHub Pages</a><small>Documentação oficial de publicação do website</small></div></li>
+        </ol>
+        <div class="project-credit"><span>BEIRA OCEAN WATCH</span><span>Mestrado em Ciências Marinhas Aplicadas · Universidade Eduardo Mondlane</span><span>Projecto académico · Dezembro de 2026</span></div>
       </div>
-    </div>
-    <div class="container project-meta"><span>BEIRA OCEAN WATCH · MESTRADO EM OCEANOGRAFIA APLICADA</span><span>ESCOLA SUPERIOR DE CIÊNCIAS MARINHAS E COSTEIRAS · UEM</span><span>VERSÃO INICIAL · DEZEMBRO DE 2026</span></div>
-  </section>
+    </section>
 
-  <footer class="site-footer"><div class="container footer-inner"><a class="footer-brand" href="#inicio">BEIRA <span>OCEAN</span> WATCH</a><p>Oceanografia Operacional · Moçambique</p><a href="#inicio">Voltar ao topo ↑</a></div></footer>
+    <section class="content-section about-section" id="about">
+      <div class="container">
+        <div class="section-heading">
+          <div><p class="section-kicker">PERFIL</p><h2>About Me</h2></div>
+          <p>Oceanografia, análise de dados e conhecimento aplicado ao oceano.</p>
+        </div>
+        <div class="about-layout">
+          <div class="about-copy">
+            <h3>Ivaldo de Jesus Fumo</h3>
+            <p>Sou oceanógrafo, licenciado pela Universidade Eduardo Mondlane, e actualmente estudante do Mestrado em Ciências Marinhas Aplicadas na mesma universidade. Os meus interesses académicos concentram-se na Oceanografia Física, modelação marinha e interacções oceano-clima, com particular interesse na análise de dados oceanográficos, detecção remota e sistemas de informação geográfica aplicados aos ambientes marinhos e costeiros.</p>
+            <p>O meu projecto de licenciatura abordou a caracterização preliminar do clima de ondas na Praia da Barra, Inhambane, recorrendo à modelação oceânica. Tenho também experiência em conservação e gestão ambiental, investigação e consultoria, governação dos oceanos, coordenação de projectos, capacitação e envolvimento comunitário. Procuro aproximar ciência, dados e gestão para apoiar decisões fundamentadas sobre os ambientes marinhos e costeiros e contribuir para a sustentabilidade da economia azul.</p>
+          </div>
+          <aside class="about-contact" aria-label="Contact Me">
+            <h3>Contact Me</h3>
+            <p>Para questões, comentários ou oportunidades de colaboração relacionadas com este projecto:</p>
+            <a class="contact-link" href="tel:+258846271354"><span class="contact-label">Telefone</span><strong>+258 84 627 1354</strong></a>
+            <a class="contact-link" href="mailto:Ivaldodejesusfumo19@gmail.com"><span class="contact-label">Email</span><strong>Ivaldodejesusfumo19@gmail.com</strong></a>
+            <a class="contact-link" href="https://www.linkedin.com/in/ivaldo-fumo-2b63a8154/" target="_blank" rel="noopener"><span class="contact-label">LinkedIn</span><strong>Ivaldo Fumo ↗</strong></a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>BEIRA OCEAN WATCH</span>
+      <span>Mestrado em Ciências Marinhas Aplicadas · UEM</span>
+      <a href="#inicio">Voltar ao início ↑</a>
+    </div>
+  </footer>
+
   <script src="assets/js/main.js"></script>
 </body>
 </html>
