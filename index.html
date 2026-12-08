@@ -26,7 +26,7 @@
       <div class="brand-group">
         <a class="uem-brand" href="https://uem.mz/" target="_blank" rel="noopener" aria-label="Universidade Eduardo Mondlane — website institucional">
           <img src="assets/images/uem-emblem.png" alt="Universidade Eduardo Mondlane" width="46" height="63">
-          <span class="uem-wordmark"><strong>MESTRADO EM CIÊNCIAS MARINHAS APLICADAS</strong></span>
+          <span class="uem-wordmark"><strong>UNIVERSIDADE EDUARDO MONDLANE</strong><small>MESTRADO EM CIÊNCIAS MARINHAS APLICADAS</small></span>
         </a>
         <span class="brand-divider" aria-hidden="true"></span>
         <a class="brand" href="#inicio" aria-label="BEIRA OCEAN WATCH — início">
@@ -42,7 +42,7 @@
       </button>
       <nav class="main-nav" id="main-nav" aria-label="Navegação principal">
         <a href="#projeto">Projecto</a>
-        <a href="#dados">Fontes e acesso aos dados</a>
+        <a href="#dados">Dados</a>
         <a href="#analises">Análises</a>
         <a href="#metodologia">Metodologia</a>
         <a href="#fontes">Referências</a>
@@ -150,20 +150,99 @@
       <div class="container">
         <div class="section-heading">
           <div><p class="section-kicker">DIAGNÓSTICO OCEANOGRÁFICO</p><h2>Plano de análises</h2></div>
-          <p>Serão desenvolvidas duas análises com dados reais. As figuras, estatísticas e interpretações serão adicionadas depois de concluídos o controlo de qualidade e o processamento.</p>
+          <p>O projecto contempla duas análises baseadas em dados reais. A caracterização histórica com ERA5 já foi processada e os seus resultados estão apresentados abaixo. A análise de condições recentes e previsão com Copernicus Marine permanece em preparação.</p>
         </div>
 
         <article class="analysis-item">
           <div class="analysis-main">
             <p class="analysis-meta">ERA5 <span>·</span> VARIABILIDADE HISTÓRICA</p>
-            <h3>Variabilidade histórica das condições de onda</h3>
-            <p>Caracterizar a variabilidade mensal, sazonal e interanual da altura significativa das ondas no ponto oceânico de referência. O período inicial proposto é 1991–2020, sujeito à confirmação da cobertura e consistência dos dados.</p>
-            <div class="analysis-outputs"><span>Produtos previstos:</span> ciclo mensal de Hs; estatísticas sazonais e percentis; série anual e interanual.</div>
+            <h3>Variabilidade histórica das condições de onda (1991–2020)</h3>
+            <p>Caracterização horária da altura significativa das ondas, do período médio e da direcção média num ponto de grelha oceânico ao largo da Beira, nas coordenadas devolvidas pelo CDS de 20,0° S e 35,5° E. O conjunto cobre integralmente o período de 1 de Janeiro de 1991 a 31 de Dezembro de 2020.</p>
+            <div class="analysis-outputs"><span>Produtos publicados:</span> climatologia mensal, estatísticas sazonais e anuais, distribuição direccional, gráficos e tabelas de resultados.</div>
           </div>
-          <div class="analysis-status">Em preparação</div>
+          <div class="analysis-status status-published">Resultados disponíveis</div>
         </article>
 
-        <article class="analysis-item">
+        <div class="analysis-results" aria-labelledby="era5-results-title">
+          <div class="analysis-results-heading">
+            <div>
+              <p class="section-kicker">RESULTADOS DA REANÁLISE</p>
+              <h3 id="era5-results-title">Condições de ondas no ponto de referência</h3>
+            </div>
+            <p>ERA5 horário · 1991–2020 · 262.992 registos · coordenadas: 20,0° S, 35,5° E</p>
+          </div>
+
+          <div class="result-metrics" aria-label="Estatísticas principais de ERA5">
+            <div class="result-metric"><span>Altura significativa média</span><strong>1,21 m</strong><small>Hs · média horária do período</small></div>
+            <div class="result-metric"><span>Percentil 95 de Hs</span><strong>2,11 m</strong><small>Distribuição de todos os registos horários</small></div>
+            <div class="result-metric"><span>Período médio das ondas</span><strong>6,39 s</strong><small>Tm · média horária do período</small></div>
+            <div class="result-metric"><span>Direcção predominante</span><strong>SE · 54,5%</strong><small>Sector de proveniência das ondas</small></div>
+          </div>
+
+          <div class="analysis-figure-grid">
+            <figure class="analysis-figure">
+              <a href="outputs/analise-01-era5/fig01_climatologia_mensal_Hs.png" target="_blank" rel="noopener" aria-label="Abrir gráfico de climatologia mensal de Hs em tamanho completo">
+                <img src="outputs/analise-01-era5/fig01_climatologia_mensal_Hs.png" alt="Gráfico da média mensal e do percentil 90 da altura significativa das ondas no período 1991–2020" loading="lazy">
+              </a>
+              <figcaption><strong>Climatologia mensal da altura significativa (Hs).</strong> Compara a média mensal com o percentil 90, permitindo distinguir o comportamento médio dos estados de mar mais elevados.</figcaption>
+            </figure>
+            <figure class="analysis-figure">
+              <a href="outputs/analise-01-era5/fig02_variabilidade_interanual_Hs.png" target="_blank" rel="noopener" aria-label="Abrir gráfico de variabilidade interanual de Hs em tamanho completo">
+                <img src="outputs/analise-01-era5/fig02_variabilidade_interanual_Hs.png" alt="Gráfico da média anual e do percentil 95 anual da altura significativa das ondas de 1991 a 2020" loading="lazy">
+              </a>
+              <figcaption><strong>Variabilidade interanual da altura significativa (Hs).</strong> Apresenta a média anual e o percentil 95 anual. A figura é descritiva e não representa, por si só, um teste de tendência.</figcaption>
+            </figure>
+            <figure class="analysis-figure analysis-figure-wide">
+              <a href="outputs/analise-01-era5/fig03_frequencia_direccao_ondas.png" target="_blank" rel="noopener" aria-label="Abrir gráfico de frequência direccional das ondas em tamanho completo">
+                <img src="outputs/analise-01-era5/fig03_frequencia_direccao_ondas.png" alt="Diagrama polar da frequência da direcção média das ondas por 16 sectores cardeais e colaterais" loading="lazy">
+              </a>
+              <figcaption><strong>Frequência da direcção média das ondas por sector.</strong> Convenção meteorológica de proveniência: 0° = Norte e 90° = Este; os sectores indicam de onde vêm as ondas.</figcaption>
+            </figure>
+          </div>
+
+          <div class="analysis-interpretation">
+            <h4>Interpretação dos padrões observados</h4>
+            <p><strong>Variabilidade mensal.</strong> A média mensal de Hs foi mais elevada em Outubro (1,31 m) e mais baixa em Dezembro (1,10 m). O percentil 90 atingiu o valor mensal mais elevado em Julho (1,98 m). Assim, o mês com maior média não coincide com o mês com maior valor do percentil 90: a distribuição dos estados de mar mais elevados apresenta uma sazonalidade que não é descrita apenas pela média.</p>
+            <p><strong>Variabilidade sazonal.</strong> Considerando as estações austrais, a média de Hs foi mais elevada na Primavera (SON: 1,25 m) e mais baixa no Verão (DJF: 1,18 m). O percentil 95 sazonal mais elevado ocorreu no Inverno (JJA: 2,20 m). Estes indicadores descrevem aspectos diferentes da distribuição e não devem ser interpretados como uma única classificação de risco.</p>
+            <p><strong>Variabilidade interanual.</strong> As médias anuais de Hs variaram entre 1,13 m (1993) e 1,27 m (2019). Esta amplitude descreve a variabilidade entre anos; não foi aplicado um teste estatístico de tendência, pelo que não se conclui aqui a existência de uma tendência de longo prazo.</p>
+            <p><strong>Direcção.</strong> A distribuição por 16 sectores mostra predominância de ondas provenientes de Sudeste (SE: 54,5%), seguida de Sul-Sudeste (SSE: 17,7%) e Este-Sudeste (ESE: 12,6%). Esta descrição refere-se à direcção média de proveniência indicada pelo produto ERA5.</p>
+          </div>
+
+          <div class="table-wrap result-table-wrap">
+            <table class="data-table result-table">
+              <caption>Resumo sazonal das condições de ondas, ERA5 (1991–2020)</caption>
+              <thead><tr><th>Estação austral</th><th>Hs média (m)</th><th>Hs P95 (m)</th><th>Tm média (s)</th></tr></thead>
+              <tbody>
+                <tr><td>Verão (DJF)</td><td>1,18</td><td>2,03</td><td>6,22</td></tr>
+                <tr><td>Outono (MAM)</td><td>1,20</td><td>2,09</td><td>6,61</td></tr>
+                <tr><td>Inverno (JJA)</td><td>1,20</td><td>2,20</td><td>6,53</td></tr>
+                <tr><td>Primavera (SON)</td><td>1,25</td><td>2,10</td><td>6,18</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="analysis-technical-note">
+            <h4>Controlo de qualidade e limitações</h4>
+            <p>O ficheiro contém 262.992 marcas temporais horárias, sem duplicados, intervalos horários em falta ou valores em falta nas três variáveis seleccionadas. Esta verificação confirma a integridade temporal e estrutural do ficheiro, mas não substitui uma validação independente contra bóias ou observações locais.</p>
+            <p>O ERA5 é uma reanálise baseada em modelação e assimilação, não uma medição in situ. A resolução de 0,5° dos parâmetros de ondas limita a representação de processos costeiros, da batimetria local, do abrigo e da transformação em águas rasas. Os resultados não devem ser usados isoladamente para inferir condições de rebentação, condições dentro do porto ou limites de segurança para embarcações.</p>
+            <p>O máximo horário de Hs no ponto foi 8,23 m, em 14 de Março de 2019 às 13:00 UTC. Este valor extremo do produto não é aqui atribuído a um ciclone ou a outro evento específico, pois tal associação exige confirmação independente.</p>
+          </div>
+
+          <div class="analysis-downloads">
+            <strong>Dados derivados e documentação</strong>
+            <div class="resource-links">
+              <a href="outputs/analise-01-era5/era5_monthly_climatology_1991_2020.csv" download>Climatologia mensal (CSV) <span>↓</span></a>
+              <a href="outputs/analise-01-era5/era5_annual_summary_1991_2020.csv" download>Resumo anual (CSV) <span>↓</span></a>
+              <a href="outputs/analise-01-era5/era5_seasonal_summary_1991_2020.csv" download>Resumo sazonal (CSV) <span>↓</span></a>
+              <a href="outputs/analise-01-era5/era5_wave_direction_frequency_16_sectors.csv" download>Frequência direccional (CSV) <span>↓</span></a>
+              <a href="outputs/analise-01-era5/era5_validacao_e_resumo.csv" download>Controlo de qualidade (CSV) <span>↓</span></a>
+              <a href="https://github.com/ivaldofumo/Beira-ocean-watch/blob/main/docs/ANALISE_01_ERA5.md" target="_blank" rel="noopener">Relatório técnico da análise <span>↗</span></a>
+            </div>
+          </div>
+          <p class="analysis-attribution">Fonte: Copernicus Climate Change Service (C3S), ERA5 hourly time-series data on single levels from 1940 to present. DOI: <a href="https://doi.org/10.24381/1cf1ad76" target="_blank" rel="noopener">10.24381/1cf1ad76</a>. A grelha dos parâmetros de ondas é de 0,5°; o CDS utiliza o ponto de grelha mais próximo quando as coordenadas solicitadas não coincidem com um nó da grelha. Consulte também a <a href="https://confluence.ecmwf.int/download/attachments/59774192/wave_parameters.pdf" target="_blank" rel="noopener">documentação ECMWF sobre parâmetros de ondas</a>. Os dados e produtos derivados devem manter a atribuição à fonte original.</p>
+        </div>
+
+        <article class="analysis-item analysis-item-pending">
           <div class="analysis-main">
             <p class="analysis-meta">COPERNICUS MARINE <span>·</span> ANÁLISE E PREVISÃO</p>
             <h3>Estado recente do mar e previsão de ondas</h3>
