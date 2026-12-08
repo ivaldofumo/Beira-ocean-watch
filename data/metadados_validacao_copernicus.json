@@ -1,0 +1,58 @@
+{
+  "dataset_id": "cmems_mod_glo_wav_anfc_0.083deg_PT3H-i_202411",
+  "product_id": "GLOBAL_ANALYSISFORECAST_WAV_001_027",
+  "downloaded_utc": "2026-12-08T08:08:55.093Z",
+  "time_start_utc": "2026-12-08 00:00:00",
+  "time_end_utc": "2026-12-17 00:00:00",
+  "n_time": 73,
+  "step_hours": 3.0,
+  "n_lat": 25,
+  "n_lon": 25,
+  "lat_min": -21.0,
+  "lat_max": -19.0,
+  "lon_min": 34.5,
+  "lon_max": 36.5,
+  "point_lat": -20.0,
+  "point_lon": 35.5,
+  "point_valid_records": 73,
+  "point_missing_each_variable": {
+    "VHM0_m": 0,
+    "VTM02_s": 0,
+    "VMDR_deg": 0
+  },
+  "spatial_valid_cells_per_time_min": 425,
+  "spatial_valid_cells_per_time_max": 425,
+  "spatial_total_cells": 625,
+  "spatial_fill_percent_vhm0": 32.0,
+  "point_hs_mean": 1.2379450798034668,
+  "point_hs_median": 1.2599999904632568,
+  "point_hs_min": 0.8100000023841858,
+  "point_hs_min_time": "2026-12-14 09:00:00",
+  "point_hs_max": 1.6399999856948853,
+  "point_hs_max_time": "2026-12-11 00:00:00",
+  "point_tm02_mean": 4.76260232925415,
+  "point_tm02_min": 3.559999942779541,
+  "point_tm02_max": 6.489999771118164,
+  "point_vmdr_circular_mean": 127.18122583298828,
+  "point_vmdr_min": 92.52999877929688,
+  "point_vmdr_max": 143.5,
+  "variables": {
+    "VHM0": {
+      "long_name": "Spectral significant wave height (Hm0)",
+      "units": "m"
+    },
+    "VTM02": {
+      "long_name": "Spectral moments (0,2) wave period (Tm02)",
+      "units": "s"
+    },
+    "VMDR": {
+      "long_name": "Mean wave direction from (Mdir)",
+      "units": "degree"
+    }
+  },
+  "temporal_note": "A dimensão temporal representa tempos válidos do produto de análise e previsão. O ficheiro não contém uma dimensão separada forecast_reference_time nem lead time; por isso, a análise descreve os tempos válidos disponibilizados e não avalia skill de previsão por prazo.",
+  "spatial_note": "25 x 25 células no subconjunto; 425 células válidas por tempo para VHM0. As restantes células têm valores ausentes na máscara espacial; não foram convertidas em zero.",
+  "point_note": "A localização 20.0°S, 35.5°E coincide exactamente com um nó da grelha do subconjunto, e possui 73 registos válidos nas três variáveis.",
+  "time_step_note": "73 tempos entre 2026-12-08 00:00 UTC e 2026-12-17 00:00 UTC, inclusive, espaçados regularmente de 3 em 3 horas; janela de 9 dias decorridos.",
+  "source_attribution": "Copernicus Marine Service Information; product GLOBAL_ANALYSISFORECAST_WAV_001_027; dataset cmems_mod_glo_wav_anfc_0.083deg_PT3H-i_202411; institution METEO-FRANCE."
+}
