@@ -533,12 +533,12 @@
 (function () {
   const maps = {
     current: {
-      rows: 25, cols: 24, max: 1.2, units: "m/s",
+      rows: 25, cols: 24, max: 1.2, units: "m/s", lonMin: 34.50001, lonMax: 36.41668, latMin: -21.0, latMax: -19.0, axisLonTicks: [34.5,35.0,35.5,36.0,36.4],
       values: "xxxxxxxxxxxxxxxx01222222xxxxxxxxxxxxxxx111112222xxxxxxxxxxxxxx1112222232xxxxxxxxxxxxx11222223332xxxxxxxxxxxx122332234333xxxxxxxxxxx1234432344334xxxxxxxxxx12245434444336xxxxxxxxx32234554444447bxxxxxxx333233456554458b9xxxxxxx34433445655679c95xxxxx334444445544579a863xxxx23444445565446ac9542xxxx23455556665558cc5344xxxx2355556666658be94445xxxx235556776546aed62456xxx1346666886459bc344567xxx234666688657ada345567xxx245666787669dc6255677xxx35677788659ce33456677xxx14678897669db53556677xxxxx77888679bc724566677xxxxxx6787679a6424666677xxxxxx167667965435666678xxxxxxxx6567854346666779xxxxxxxx445776334677778a",
       directions: "xxxxxxxxxxxxxxxxdeeeddefxxxxxxxxxxxxxxxddfffeff0xxxxxxxxxxxxxxdef0000000xxxxxxxxxxxxxce0010000ffxxxxxxxxxxxxccf000fffeeexxxxxxxxxxxdde000feeeeffxxxxxxxxxxbdef00eeeefffexxxxxxxxxbcdfffeeeeeffeexxxxxxxcccdeeeeeeeeefeeexxxxxxxcddeeeeefffeeeedexxxxxcccddeeeefffeeeeddexxxxedcdddeeeefeeeeedeedxxxxedddddeeeeedeeeeefdcxxxxdddddeeeeeddddddddccxxxxdddddeedeeeeddddacbbxxxeddddedddedeedddcbbbbxxxedddddddeeeedddcbbbbbxxxedddddddeeeeddcabbbaaxxxeededdddeeeedecbaaaaaxxx6edeeedeeeedddbaaaaaaxxxxxdeeddeeeeedcaaaaaaaxxxxxxfeeeeeedeea9aaaaaaxxxxxx5eeeeeeeedaa999999xxxxxxxxeeedeeeca9999999xxxxxxxxffddeeeba9999999"
     },
     waves: {
-      rows: 25, cols: 25, max: 2.0, units: "m",
+      rows: 25, cols: 25, max: 2.0, units: "m", lonMin: 34.5, lonMax: 36.5, latMin: -21.0, latMax: -19.0, axisLonTicks: [34.5,35.0,35.5,36.0,36.5],
       values: "xxxxxxxxxxxxxxxxx33455666xxxxxxxxxxxxxxxx233446787xxxxxxxxxxxxxxx3334456899xxxxxxxxxxxxxx333445679abxxxxxxxxxxxxx344445678aabxxxxxxxxxxx44455566789abbxxxxxxxxxxx5556777889abbcxxxxxxxxxx66677889999abbcxxxxxxxxx77788999aaaaabccxxxxxxx6788999aaaabbbbbccxxxx56678999aaaaabbbbbcccxxxx77889999aaaabbbbcccccxxxx7888999aaaabbbbccccccxxxx7788999aaabbbbcccccccxxxx6778899aaabbbcccccccdxxxx6667899aaabbbccccccddxxxx5556789aaabbccccccdddxxxx4456789aaabbccccccdddxxxx4466789aaabbcccccddddxxxx34677899aaabccccdddddxxxxx4567899aabbcccddddddxxxxxxxx7889abbbcccddddddxxxxxxxx5679abbccccdddddexxxxxxxx4568abbccccddddeexxxxxxxx4578abbcccdddddee",
       directions: "xxxxxxxxxxxxxxxxxeeeeefffxxxxxxxxxxxxxxxxeeeeeeeffxxxxxxxxxxxxxxxffeeeeefffxxxxxxxxxxxxxxffffeeeefffxxxxxxxxxxxxxeffffeeeefffxxxxxxxxxxxeeeffffffeefffxxxxxxxxxxxeeefffffffffffxxxxxxxxxxeeeeeefffffffffxxxxxxxxxeeeeeeeeefffffffxxxxxxxeeeeeeeeeeefffffffxxxxeeeeeeeeeeeeeefffffffxxxxdeeeeeeeeeeeeeeffffffxxxxdddeeeeeeeeeeeeffffffxxxxddddeeeeeeeeeeeffffffxxxxddddeeeeeeeeeeeffffffxxxxddddddeeeeeeeeeefffffxxxxddddddeeeeeeeeeefffffxxxxdddddddeeeeeeeeefffffxxxxcddddddeeeeeeeeeeefffxxxxcddddddeeeeeeeeeeefffxxxxxcddddddeeeeeeeeeeeffxxxxxxxxddddeeeeeeeeeeeffxxxxxxxxddddeeeeeeeeeeeffxxxxxxxxddddeeeeeeeeeeeffxxxxxxxxdddddeeeeeeeeeeff"
     }
@@ -564,41 +564,50 @@
       return node;
     };
     const x0=88, y0=55, w=500, h=420, cw=w/data.cols, ch=h/data.rows;
+    const dx=(data.lonMax-data.lonMin)/(data.cols-1), dy=(data.latMax-data.latMin)/(data.rows-1);
+    const west=data.lonMin-dx/2, east=data.lonMax+dx/2;
+    const south=data.latMin-dy/2, north=data.latMax+dy/2;
+    const cellCenter=(row,col)=>{
+      const lon=data.lonMin+col*dx, lat=data.latMax-row*dy;
+      return {
+        x:x0+((lon-west)/(east-west))*w,
+        y:y0+((north-lat)/(north-south))*h
+      };
+    };
     add("rect",{x:0,y:0,width:760,height:560,fill:"#fff"});
     add("defs",{}).innerHTML = '<marker id="'+id+'-arrow" markerWidth="6" markerHeight="6" refX="4.7" refY="3" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L6,3 L0,6 z" fill="#173f5f"/></marker><linearGradient id="'+id+'-grad" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="'+colorFor(0,palette)+'"/><stop offset="100%" stop-color="'+colorFor(15,palette)+'"/></linearGradient>';
     add("rect",{x:x0,y:y0,width:w,height:h,fill:"#f1f4f6",stroke:"#b9cbd5","stroke-width":1});
     for(let r=0;r<data.rows;r++){
       for(let col=0;col<data.cols;col++){
         const idx=r*data.cols+col, chv=data.values[idx], q=parseInt(chv,16);
-        const x=x0+col*cw, y=y0+(data.rows-1-r)*ch;
+        const c=cellCenter(r,col);
         const fill=chv==="x"?"#edf1f3":colorFor(q,palette);
-        add("rect",{x:x.toFixed(2),y:y.toFixed(2),width:(cw+0.1).toFixed(2),height:(ch+0.1).toFixed(2),fill,stroke:"#ffffff","stroke-width":.55});
+        add("rect",{x:(c.x-cw/2).toFixed(2),y:(c.y-ch/2).toFixed(2),width:(cw+0.1).toFixed(2),height:(ch+0.1).toFixed(2),fill,stroke:"#ffffff","stroke-width":.55});
       }
     }
-    // Direction arrows every third grid cell, with bearing clockwise from north.
+    // Direction arrows every third valid grid point, bearing clockwise from north.
     for(let r=1;r<data.rows;r+=3){
       for(let col=1;col<data.cols;col+=3){
         const idx=r*data.cols+col, dch=data.directions[idx];
-        if(dch==="x") continue;
-        const deg=parseInt(dch,16)*22.5, rad=deg*Math.PI/180;
-        const cx=x0+(col+.5)*cw, cy=y0+(data.rows-1-r+.5)*ch, len=10;
-        const dx=Math.sin(rad)*len, dy=-Math.cos(rad)*len;
-        add("line",{x1:(cx-dx*.55).toFixed(2),y1:(cy-dy*.55).toFixed(2),x2:(cx+dx*.55).toFixed(2),y2:(cy+dy*.55).toFixed(2),stroke:"#173f5f","stroke-width":1.5,"marker-end":"url(#"+id+"-arrow)"});
+        if(dch==="x" || data.values[idx]==="x") continue;
+        const deg=parseInt(dch,16)*22.5, rad=deg*Math.PI/180, c=cellCenter(r,col), len=10;
+        const dxp=Math.sin(rad)*len, dyp=-Math.cos(rad)*len;
+        add("line",{x1:(c.x-dxp*.55).toFixed(2),y1:(c.y-dyp*.55).toFixed(2),x2:(c.x+dxp*.55).toFixed(2),y2:(c.y+dyp*.55).toFixed(2),stroke:"#173f5f","stroke-width":1.5,"marker-end":"url(#"+id+"-arrow)"});
       }
     }
-    // Geographic reference point.
-    const px=x0+((35.5-34.5)/2)*w, py=y0+((-19-(-20))/2)*h;
+    // Geographic reference point aligned with the native grid coordinates.
+    const px=x0+((35.5-west)/(east-west))*w, py=y0+((north-(-20.0))/(north-south))*h;
     add("circle",{cx:px,cy:py,r:6,fill:"#e89b35",stroke:"#fff","stroke-width":2});
     add("circle",{cx:px,cy:py,r:9,fill:"none",stroke:"#17496b","stroke-width":1.2});
-    // Axes and grid labels.
-    [34.5,35.0,35.5,36.0,36.5].forEach(v=>{
-      const x=x0+((v-34.5)/2)*w;
+    // Axes ticks are positioned using each dataset's actual coordinate extent.
+    data.axisLonTicks.forEach(v=>{
+      const x=x0+((v-west)/(east-west))*w;
       add("line",{x1:x,y1:y0+h,x2:x,y2:y0+h+6,stroke:"#667985"});
       const t=add("text",{x,y:y0+h+23,"text-anchor":"middle","font-size":12,fill:"#536a78"});
       t.textContent=v.toFixed(1)+"°E";
     });
     [-21,-20.5,-20,-19.5,-19].forEach(v=>{
-      const y=y0+((-19-v)/2)*h;
+      const y=y0+((north-v)/(north-south))*h;
       add("line",{x1:x0-6,y1:y,x2:x0,y2:y,stroke:"#667985"});
       const t=add("text",{x:x0-10,y:y+4,"text-anchor":"end","font-size":12,fill:"#536a78"});
       t.textContent=Math.abs(v).toFixed(1)+"°S";
