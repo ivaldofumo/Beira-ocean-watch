@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="pt-MZ">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="BEIRA OCEAN WATCH — Sistema Virtual de Oceanografia Operacional para o sector oceânico adjacente à Beira, Moçambique.">
+  <meta name="theme-color" content="#286d9d">
+  <title>Avaliação Sumativa | BEIRA OCEAN WATCH</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <style>
+    .assessment-label{display:inline-block;margin:0 0 12px;padding:5px 9px;border:1px solid rgba(255,255,255,.55);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+    .page-intro .intro-grid{grid-template-columns:minmax(0,1.5fr) minmax(280px,.8fr)}
+    .assessment-nav{display:flex;flex-wrap:wrap;gap:9px 18px;margin:0;padding:12px 0;border-bottom:1px solid #d9e2e8;background:#fff}
+    .assessment-nav a{font-size:13px;text-decoration:none;font-weight:600}
+    .back-link{display:inline-flex;gap:8px;align-items:center;color:#fff;font-weight:600;text-decoration:none}
+    .snapshot-note{margin:18px 0 22px;padding:16px 18px;border-left:4px solid #286d9d;background:#eef4f7;color:#405b6a}
+    .snapshot-note strong{color:#17496b}
+    .metric-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:20px 0 26px}
+    .metric-card{min-height:112px;padding:15px 16px;border:1px solid #dce5ea;background:#f7fafb}
+    .metric-card span{display:block;color:#5b707c;font-size:12px;line-height:1.45}
+    .metric-card strong{display:block;margin:5px 0 2px;color:#17496b;font-size:26px;line-height:1.15;font-weight:600}
+    .metric-card small{color:#768893;font-size:11px}
+    .figure-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:22px 0 26px}
+    .figure-card{margin:0;border:1px solid #dce5ea;background:#fff;min-width:0}
+    .figure-card svg{display:block;width:100%;height:auto;background:#fff}
+    .figure-card figcaption{padding:12px 14px 14px;border-top:1px solid #e4ebef;color:#5c707c;font-size:12px;line-height:1.65}
+    .figure-card figcaption strong{color:#244f69}
+    .figure-wide{grid-column:1/-1}
+    .figure-title{margin:0;padding:13px 15px 0;color:#17496b;font-size:15px;font-weight:700}
+    .text-block{margin:21px 0}
+    .text-block h3{margin:0 0 10px;color:#17496b;font-size:19px;font-weight:600}
+    .text-block p{color:#3e5664;font-size:14px;line-height:1.8}
+    .note-panel{margin:18px 0;padding:16px 18px;border-left:3px solid #286d9d;background:#f2f6f8;color:#455e6c;font-size:14px;line-height:1.8}
+    .note-panel.warning{border-left-color:#c18a36;background:#fbf7ee}
+    .note-panel strong{color:#17496b}
+    .source-table,.risk-table{min-width:920px}
+    .source-table td,.risk-table td{font-size:13px}
+    .pill{display:inline-block;padding:4px 8px;border:1px solid #d4e1e8;background:#f7fafb;color:#385b70;font-size:11px;font-weight:700}
+    .pipeline{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:22px 0}
+    .pipeline-step{position:relative;padding:16px 13px;border:1px solid #dbe5ea;background:#fff;min-height:118px}
+    .pipeline-step b{display:block;margin-bottom:6px;color:#17496b;font-size:14px}
+    .pipeline-step span{display:block;color:#647985;font-size:12px;line-height:1.6}
+    .pipeline-step:not(:last-child):after{content:"→";position:absolute;right:-10px;top:42%;z-index:2;color:#1688b4;font-weight:700}
+    .download-list{display:flex;flex-wrap:wrap;gap:10px 20px;margin-top:14px}
+    .download-list a{font-size:13px;font-weight:600;text-decoration:none}
+    .download-list a:hover{text-decoration:underline}
+    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+    .two-col>div{min-width:0}
+    .section-subtitle{margin:25px 0 12px;color:#17496b;font-size:17px;font-weight:600}
+    .direction-key{display:flex;flex-wrap:wrap;gap:12px 20px;padding:9px 14px;color:#536a78;font-size:12px}
+    .key-item{display:inline-flex;align-items:center;gap:7px}
+    .key-dot{width:10px;height:10px;display:inline-block;border-radius:50%}
+    .source-links li{margin:0 0 10px;color:#536a78;font-size:13px;line-height:1.65}
+    .source-links a{font-weight:600}
+    .assessment-footer{padding:20px 0;border-top:1px solid #d9e2e8;color:#637985;font-size:12px}
+    @media(max-width:900px){.metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pipeline{grid-template-columns:repeat(2,minmax(0,1fr))}.pipeline-step:after{display:none!important}}
+    @media(max-width:680px){.page-intro .intro-grid{grid-template-columns:1fr}.figure-grid,.two-col{grid-template-columns:1fr}.figure-wide{grid-column:auto}.metric-card{min-height:100px;padding:12px}.metric-card strong{font-size:22px}.pipeline{grid-template-columns:1fr}.assessment-nav{gap:8px 13px}.assessment-nav a{font-size:12px}}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Saltar para o conteúdo</a>
+
+  <div class="utility-bar">
+    <div class="container utility-inner">
+      <span>Universidade Eduardo Mondlane <span class="separator">/</span> Mestrado em Ciências Marinhas Aplicadas</span>
+      <span>Beira <span class="separator">·</span> Banco de Sofala <span class="separator">·</span> Moçambique</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-group">
+        <a class="uem-brand" href="https://uem.mz/" target="_blank" rel="noopener" aria-label="Universidade Eduardo Mondlane">
+          <img src="../assets/images/uem-emblem.png" alt="Universidade Eduardo Mondlane" width="43" height="59">
+          <span class="uem-wordmark"><strong>UNIVERSIDADE EDUARDO MONDLANE</strong><small>MESTRADO EM CIÊNCIAS MARINHAS APLICADAS</small></span>
+        </a>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <a class="brand" href="../index.html" aria-label="BEIRA OCEAN WATCH">
+          <span class="brand-symbol" aria-hidden="true"><svg viewBox="0 0 36 36"><path d="M4 20c4.5-5 8.5-5 13 0s8.5 5 13 0"/><path d="M4 27c4.5-5 8.5-5 13 0s8.5 5 13 0"/></svg></span>
+          <span class="brand-text"><strong>BEIRA OCEAN WATCH</strong><small>OCEANOGRAFIA OPERACIONAL</small></span>
+        </a>
+      </div>
+      <nav class="main-nav" aria-label="Navegação da avaliação sumativa">
+        <a href="#sistema">Sistema</a>
+        <a href="#diagnostico">Diagnóstico</a>
+        <a href="#cenario">Cenário</a>
+        <a href="#risco">Risco</a>
+        <a href="#parecer">Parecer</a>
+        <a href="#limitacoes">Limitações</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="page-intro">
+      <div class="container">
+        <div class="breadcrumb"><span>BEIRA OCEAN WATCH</span><span>/</span><span>AVALIAÇÃO SUMATIVA</span></div>
+        <div class="intro-grid">
+          <div class="intro-copy">
+            <span class="assessment-label">Avaliação Sumativa · Oceanografia Operacional</span>
+            <p class="eyebrow">SISTEMA VIRTUAL DE OCEANOGRAFIA OPERACIONAL</p>
+            <h1>Monitorização do estado do mar e apoio à decisão no sector oceânico da Beira</h1>
+            <p class="lead">Integração de reanálise histórica, produtos de ondas e correntes superficiais para produzir um diagnóstico oceanográfico, explorar um cenário futuro e comunicar riscos, incertezas e recomendações operacionais.</p>
+            <div class="intro-links">
+              <a class="primary-link" href="#parecer">Consultar parecer operacional <span aria-hidden="true">→</span></a>
+              <a class="back-link" href="../index.html">← Voltar à página do TPC</a>
+            </div>
+          </div>
+          <aside class="project-facts" aria-label="Ficha do sistema virtual">
+            <h2>Ficha do sistema</h2>
+            <dl>
+              <div><dt>Área</dt><dd>Sector oceânico ao largo da Beira</dd></div>
+              <div><dt>Referência</dt><dd>20,0° S · 35,5° E</dd></div>
+              <div><dt>Variáveis</dt><dd>Ondas e correntes superficiais</dd></div>
+              <div><dt>Instante válido</dt><dd>12/12/2026 · 00:00 UTC</dd></div>
+              <div><dt>Estado</dt><dd><span class="status-dot"></span> Protótipo académico</dd></div>
+            </dl>
+            <p class="coordinate-note">Ferramenta de apoio à interpretação do estado offshore. Não é um serviço oficial de previsão ou alerta marítimo.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <nav class="assessment-nav" aria-label="Secções">
+        <a href="#sistema">Sistema de observação</a>
+        <a href="#diagnostico">Diagnóstico</a>
+        <a href="#cenario">Cenário prospectivo</a>
+        <a href="#integracao">Integração</a>
+        <a href="#risco">Risco</a>
+        <a href="#parecer">Parecer e decisões</a>
+        <a href="#melhoria">Validação e melhoria</a>
+      </nav>
+    </div>
+
+    <section class="content-section" id="sistema">
+      <div class="container">
+        <div class="section-heading">
+          <div><p class="section-kicker">5.1 · SISTEMA DE OBSERVAÇÃO</p><h2>Fontes, variáveis e cobertura</h2></div>
+          <p>O sistema combina uma referência histórica de longo prazo com produtos globais de análise e previsão. As fontes têm escalas e finalidades diferentes; a integração é feita apenas nos tempos e células compatíveis.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table source-table">
+            <thead><tr><th>Fonte / produto</th><th>Variáveis utilizadas</th><th>Escala espacial</th><th>Cadência temporal</th><th>Finalidade e limitação principal</th></tr></thead>
+            <tbody>
+              <tr><td><strong>ERA5</strong><small>Copernicus Climate Change Service</small></td><td>Hs, período médio e direcção média das ondas</td><td>0,5° para parâmetros de ondas</td><td>Horária</td><td>Caracterização histórica 1991–2020; reanálise modelada, não observação local.</td></tr>
+              <tr><td><strong>Global Ocean Waves Analysis and Forecast</strong><small>Copernicus Marine · MFWAM</small></td><td><code>VHM0</code>, <code>VTM02</code>, <code>VMDR</code></td><td>0,083° (cerca de 8–9 km)</td><td>3 horas</td><td>Estado recente e tempos válidos do produto de análise/previsão; ficheiro sem referência de inicialização/lead time.</td></tr>
+              <tr><td><strong>Surface currents, hourly</strong><small>Copernicus Marine · SMOC</small></td><td><code>uo</code>, <code>vo</code>, <code>utide</code>, <code>vtide</code>, <code>vsdx</code>, <code>vsdy</code>, <code>utotal</code>, <code>vtotal</code></td><td>0,083° (cerca de 8–9 km); profundidade representativa 0,494 m</td><td>Horária</td><td>Circulação oceânica, contribuição de maré, deriva de Stokes e velocidade superficial total; produto modelado/mesclado.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="note-panel"><strong>Períodos efectivamente utilizados.</strong> ERA5: 1/01/1991–31/12/2020 (262.992 registos horários). Ondas Copernicus: 8/12/2026 00:00–17/12/2026 00:00 UTC (73 tempos). Correntes: 8/12/2026 23:00–15/12/2026 23:00 UTC (169 tempos horários). A janela comum entre ondas e correntes é 9/12/2026 00:00–15/12/2026 21:00 UTC, com 56 tempos coincidentes de três em três horas.</div>
+
+        <h3 class="section-subtitle">Fluxo do sistema virtual</h3>
+        <div class="pipeline" aria-label="Fluxo de dados do sistema">
+          <div class="pipeline-step"><b>1 · Aquisição</b><span>Subconjuntos NetCDF do ERA5 e Copernicus Marine, obtidos manualmente.</span></div>
+          <div class="pipeline-step"><b>2 · Verificação</b><span>Metadados, unidades, coordenadas, cadência, valores ausentes e máscaras.</span></div>
+          <div class="pipeline-step"><b>3 · Processamento</b><span>Python, xarray, pandas e cálculo de estatísticas e vectores.</span></div>
+          <div class="pipeline-step"><b>4 · Interpretação</b><span>Diagnóstico, cenário, risco, confiança e limitações.</span></div>
+          <div class="pipeline-step"><b>5 · Comunicação</b><span>BEIRA OCEAN WATCH: mapas, indicadores, boletim e recomendações.</span></div>
+        </div>
+        <div class="note-panel warning"><strong>Estado de implementação:</strong> nesta avaliação, a aquisição foi manual e o processamento foi realizado em Python. A actualização automática via API e GitHub Actions é uma evolução proposta, não uma funcionalidade já operacional.</div>
+      </div>
+    </section>
+
+    <section class="content-section section-muted" id="diagnostico">
+      <div class="container">
+        <div class="section-heading">
+          <div><p class="section-kicker">5.2 · DIAGNÓSTICO OCEANOGRÁFICO</p><h2>Três escalas complementares de análise</h2></div>
+          <p>O diagnóstico parte da climatologia histórica, descreve a evolução recente do campo de ondas e acrescenta a circulação superficial e a contribuição das marés e da deriva de Stokes.</p>
+        </div>
+
+        <article class="analysis-item">
+          <div class="analysis-main">
+            <p class="analysis-meta">ERA5 <span>·</span> REFERÊNCIA HISTÓRICA 1991–2020</p>
+            <h3>Variabilidade histórica das condições de onda</h3>
+            <p>A série horária de 30 anos apresenta altura significativa média de 1,21 m, mediana de 1,10 m e percentil 95 de 2,11 m. O período médio foi 6,39 s. A proveniência direccional dominante foi Sudeste (54,5%), seguida de SSE (17,7%) e ESE (12,6%).</p>
+            <div class="analysis-outputs"><span>Leitura sazonal:</span> média de Hs mais elevada na Primavera austral (SON: 1,25 m); P95 sazonal mais elevado no Inverno (JJA: 2,20 m). A média e os extremos descrevem partes diferentes da distribuição.</div>
+          </div>
+          <div class="analysis-status status-published">Análise do TPC</div>
+        </article>
+
+        <div class="table-wrap">
+          <table class="data-table result-table">
+            <caption>Estatísticas sazonais ERA5 — ponto de referência</caption>
+            <thead><tr><th>Estação austral</th><th>Hs média (m)</th><th>Hs P95 (m)</th><th>Período médio (s)</th></tr></thead>
+            <tbody>
+              <tr><td>Verão (DJF)</td><td>1,18</td><td>2,03</td><td>6,22</td></tr>
+              <tr><td>Outono (MAM)</td><td>1,20</td><td>2,09</td><td>6,61</td></tr>
+              <tr><td>Inverno (JJA)</td><td>1,20</td><td>2,20</td><td>6,53</td></tr>
+              <tr><td>Primavera (SON)</td><td>1,25</td><td>2,10</td><td>6,18</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <article class="analysis-item">
+          <div class="analysis-main">
+            <p class="analysis-meta">COPERNICUS MARINE WAVES <span>·</span> 8–17 DEZEMBRO 2026</p>
+            <h3>Estado recente e evolução temporal das ondas</h3>
+            <p>No ponto de referência, VHM0 apresentou média de 1,24 m, com intervalo de 0,81–1,64 m; VTM02 teve média de 4,76 s; VMDR apresentou média circular aproximada de 127,1°, correspondente a proveniência próxima de Este-Sudeste.</p>
+            <div class="analysis-outputs"><span>Interpretação:</span> a janela curta descreve variação intra-semanal no produto, não uma climatologia nem uma tendência sazonal ou interanual.</div>
+          </div>
+          <div class="analysis-status status-published">Análise do TPC</div>
+        </article>
+
+        <article class="analysis-item">
+          <div class="analysis-main">
+            <p class="analysis-meta">COPERNICUS MARINE SURFACE CURRENTS <span>·</span> 8–15 DEZEMBRO 2026</p>
+            <h3>Circulação superficial e decomposição das componentes</h3>
+            <p>Na série horária de 169 registos, a magnitude da corrente total teve média de 0,339 m/s, mediana de 0,343 m/s e P95 de 0,564 m/s. A componente de maré apresentou magnitude média de 0,278 m/s, superior à circulação oceânica média (0,178 m/s) e à deriva de Stokes média (0,071 m/s) nesta janela temporal curta.</p>
+            <div class="analysis-outputs"><span>Interpretação:</span> a contribuição de maré é importante para a variabilidade da velocidade superficial no período observado; não se deve inferir uma dominância permanente para outras épocas do ano.</div>
+          </div>
+          <div class="analysis-status status-published">Nova análise integrada</div>
+        </article>
+
+        <div class="metric-grid" aria-label="Estatísticas da série horária de correntes">
+          <div class="metric-card"><span>Velocidade total média</span><strong>0,339 m/s</strong><small>169 registos horários</small></div>
+          <div class="metric-card"><span>Percentil 95 da velocidade total</span><strong>0,564 m/s</strong><small>Série no ponto de referência</small></div>
+          <div class="metric-card"><span>Componente de maré média</span><strong>0,278 m/s</strong><small>Magnitude do vector de maré</small></div>
+          <div class="metric-card"><span>Máximo da velocidade total</span><strong>0,726 m/s</strong><small>13/12/2026 · 07:00 UTC</small></div>
+        </div>
+
+        <div class="figure-grid">
+          <figure class="figure-card figure-wide">
+            <h3 class="figure-title">Variação diária no período comum</h3>
+            <svg viewBox="0 0 760 300" role="img" aria-label="Gráfico de linhas com a média diária de altura significativa e velocidade da corrente total entre 9 e 15 de Dezembro de 2026">
+              <rect x="68" y="34" width="640" height="205" fill="#fbfdfe" stroke="#d9e2e8"/>
+              <g stroke="#e3eaee" stroke-width="1"><path d="M68 75H708M68 116H708M68 157H708M68 198H708"/><path d="M115 34V239M210 34V239M305 34V239M400 34V239M495 34V239M590 34V239M685 34V239"/></g>
+              <g fill="#637985" font-size="11" font-family="Arial"><text x="17" y="39">1,6 m</text><text x="17" y="80">1,4 m</text><text x="17" y="121">1,2 m</text><text x="17" y="162">1,0 m</text><text x="17" y="203">0,8 m</text><text x="115" y="258" text-anchor="middle">09 Dez</text><text x="210" y="258" text-anchor="middle">10 Dez</text><text x="305" y="258" text-anchor="middle">11 Dez</text><text x="400" y="258" text-anchor="middle">12 Dez</text><text x="495" y="258" text-anchor="middle">13 Dez</text><text x="590" y="258" text-anchor="middle">14 Dez</text><text x="685" y="258" text-anchor="middle">15 Dez</text></g>
+              <polyline points="115,112 210,80 305,62 400,132 495,151 590,165 685,145" fill="none" stroke="#1688b4" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+              <g fill="#1688b4"><circle cx="115" cy="112" r="4"/><circle cx="210" cy="80" r="4"/><circle cx="305" cy="62" r="4"/><circle cx="400" cy="132" r="4"/><circle cx="495" cy="151" r="4"/><circle cx="590" cy="165" r="4"/><circle cx="685" cy="145" r="4"/></g>
+              <polyline points="115,122 210,109 305,109 400,130 495,96 590,118 685,146" fill="none" stroke="#285d7d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 4"/>
+              <g fill="#285d7d"><rect x="111" y="118" width="8" height="8"/><rect x="206" y="105" width="8" height="8"/><rect x="301" y="105" width="8" height="8"/><rect x="396" y="126" width="8" height="8"/><rect x="491" y="92" width="8" height="8"/><rect x="586" y="114" width="8" height="8"/><rect x="681" y="142" width="8" height="8"/></g>
+              <g font-family="Arial" font-size="12"><line x1="120" y1="282" x2="150" y2="282" stroke="#1688b4" stroke-width="3.5"/><text x="158" y="286" fill="#405b6a">Hs média diária (m)</text><line x1="330" y1="282" x2="360" y2="282" stroke="#285d7d" stroke-width="3" stroke-dasharray="7 4"/><text x="368" y="286" fill="#405b6a">Velocidade total média (m/s)</text></g>
+            </svg>
+            <figcaption>As duas séries são apresentadas em eixos/escala visual próprios: Hs em metros e magnitude da corrente em m/s. A comparação é temporal e descritiva, não uma relação causal.</figcaption>
+          </figure>
+
+          <figure class="figure-card">
+            <h3 class="figure-title">Contribuição das componentes às 00:00 UTC</h3>
+            <svg viewBox="0 0 520 300" role="img" aria-label="Gráfico de barras das magnitudes de corrente oceânica, maré, deriva de Stokes e velocidade total em 12 de Dezembro de 2026">
+              <g font-family="Arial" font-size="12" fill="#4d6573">
+                <text x="18" y="55">Oceânica</text><text x="18" y="112">Maré</text><text x="18" y="169">Stokes</text><text x="18" y="226">Total</text>
+              </g>
+              <g fill="#eaf1f5"><rect x="112" y="36" width="330" height="25"/><rect x="112" y="93" width="330" height="25"/><rect x="112" y="150" width="330" height="25"/><rect x="112" y="207" width="330" height="25"/></g>
+              <g><rect x="112" y="36" width="98" height="25" fill="#6b9ab5"/><rect x="112" y="93" width="288" height="25" fill="#1688b4"/><rect x="112" y="150" width="28" height="25" fill="#9bbbc9"/><rect x="112" y="207" width="298" height="25" fill="#285d7d"/></g>
+              <g font-family="Arial" font-size="12" fill="#244e69" font-weight="700"><text x="218" y="54">0,149 m/s</text><text x="408" y="111">0,437</text><text x="148" y="168">0,043</text><text x="418" y="225">0,453</text></g>
+              <g stroke="#d9e2e8"><path d="M112 250H442"/></g><g font-family="Arial" font-size="10" fill="#6d808b"><text x="112" y="267">0</text><text x="244" y="267">0,2</text><text x="376" y="267">0,4 m/s</text></g>
+            </svg>
+            <figcaption>A maré tem a maior magnitude entre as componentes individuais neste instante. A velocidade total é o módulo da soma vectorial e não a soma aritmética das magnitudes.</figcaption>
+          </figure>
+
+          <figure class="figure-card">
+            <h3 class="figure-title">Alinhamento direccional no instante operacional</h3>
+            <svg viewBox="0 0 520 360" role="img" aria-label="Diagrama de bússola com propagação das ondas e movimento da corrente total, ambos para noroeste">
+              <circle cx="255" cy="180" r="128" fill="#fbfdfe" stroke="#cfdde5" stroke-width="1.5"/>
+              <circle cx="255" cy="180" r="88" fill="none" stroke="#e3ebef" stroke-dasharray="4 5"/>
+              <path d="M255 46V314M121 180H389M160 85L350 275M350 85L160 275" stroke="#e5edf1" stroke-width="1"/>
+              <g font-family="Arial" font-size="13" fill="#4e6572" font-weight="700"><text x="255" y="31" text-anchor="middle">N</text><text x="410" y="184">E</text><text x="255" y="339" text-anchor="middle">S</text><text x="94" y="184">W</text><text x="159" y="75">NW</text></g>
+              <path d="M255 180L160 80" stroke="#1688b4" stroke-width="5" stroke-linecap="round"/><path d="M160 80L164 106L181 90Z" fill="#1688b4"/>
+              <path d="M270 188L174 87" stroke="#285d7d" stroke-width="4" stroke-linecap="round"/><path d="M174 87L177 111L194 96Z" fill="#285d7d"/>
+              <circle cx="255" cy="180" r="5" fill="#17496b"/>
+              <g font-family="Arial" font-size="12" fill="#405b6a"><text x="20" y="306">Ondas: propagação 315,4°</text><text x="20" y="326">Corrente: deslocamento 312,8°</text></g>
+              <text x="350" y="295" font-family="Arial" font-size="12" font-weight="700" fill="#17496b">Δ = 2,6°</text>
+            </svg>
+            <div class="direction-key"><span class="key-item"><i class="key-dot" style="background:#1688b4"></i> Propagação das ondas</span><span class="key-item"><i class="key-dot" style="background:#285d7d"></i> Corrente total</span></div>
+            <figcaption>As ondas provêm de sudeste (135,4°) e propagam-se para noroeste. A corrente total também se desloca para noroeste. O alinhamento é apenas uma descrição cinemática instantânea.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section" id="cenario">
+      <div class="container">
+        <div class="section-heading">
+          <div><p class="section-kicker">5.3 · CENÁRIO FUTURO E PROSPECTIVA</p><h2>Tempo válido de referência</h2></div>
+          <p>O instante de 12 de Dezembro às 00:00 UTC é um tempo válido futuro incluído nos produtos de análise/previsão descarregados em 8 de Dezembro de 2026. O sistema apresenta o estado modelado para esse instante.</p>
+        </div>
+        <div class="metric-grid">
+          <div class="metric-card"><span>Altura significativa</span><strong>1,32 m</strong><small>VHM0 · tempo válido</small></div>
+          <div class="metric-card"><span>Período médio espectral</span><strong>5,35 s</strong><small>VTM02</small></div>
+          <div class="metric-card"><span>Proveniência das ondas</span><strong>135,4°</strong><small>Sudeste · VMDR</small></div>
+          <div class="metric-card"><span>Corrente superficial total</span><strong>0,453 m/s</strong><small>Para NW · utotal, vtotal</small></div>
+        </div>
+        <div class="note-panel warning"><strong>Reserva sobre o prazo de previsão.</strong> Os NetCDF contêm tempos válidos, mas não uma dimensão separada de instante de inicialização da corrida nem lead time explícito. Por isso, não é possível determinar com rigor a antecedência da previsão ou calcular skill por prazo. O cenário é comunicado como saída do produto para o tempo válido seleccionado, sem alegar previsão validada.</div>
+      </div>
+    </section>
+
+    <section class="content-section section-muted" id="integracao">
+      <div class="container">
+        <div class="section-heading">
+          <div><p class="section-kicker">5.4 · INTEGRAÇÃO DE INFORMAÇÃO</p><h2>Porque combinar ondas e correntes?</h2></div>
+          <p>As ondas descrevem a agitação e a sua direcção de proveniência; as correntes descrevem o movimento da água. A integração acrescenta contexto sobre o transporte superficial, sobretudo quando se considera também a deriva de Stokes e a contribuição de maré.</p>
+        </div>
+        <div class="two-col">
+          <div class="text-block">
+            <h3>Diagnóstico no ponto de referência</h3>
+            <p>Às 00:00 UTC de 12/12/2026, a altura significativa foi 1,32 m e o período médio espectral 5,35 s. As ondas vieram de sudeste (135,4°), com direcção de propagação aproximada de 315,4°.</p>
+            <p>A corrente superficial total teve componentes <code>utotal = -0,332 m/s</code> e <code>vtotal = 0,308 m/s</code>, resultando em 0,453 m/s para noroeste (312,8°). A contribuição da maré teve magnitude 0,437 m/s; a circulação oceânica 0,149 m/s; a deriva de Stokes 0,043 m/s.</p>
+          </div>
+          <div class="text-block">
+            <h3>Interpretação física e cautela</h3>
+            <p>A diferença angular entre a corrente total e a propagação das ondas foi de aproximadamente 2,6°. O alinhamento pode ser relevante para interpretar o transporte superficial offshore, mas não demonstra causalidade ou acoplamento onda-corrente.</p>
+            <p>A correlação linear exploratória entre Hs e velocidade total nos 56 tempos comuns foi fraca (r ≈ 0,07). A amostra é curta e não permite inferir ausência de mecanismos físicos nem capacidade preditiva.</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table result-table">
+            <caption>Valores no instante operacional de referência — 12/12/2026 às 00:00 UTC</caption>
+            <thead><tr><th>Parâmetro</th><th>Valor</th><th>Significado</th></tr></thead>
+            <tbody>
+              <tr><td>VHM0</td><td>1,32 m</td><td>Altura significativa espectral das ondas</td></tr>
+              <tr><td>VTM02</td><td>5,35 s</td><td>Período médio espectral</td></tr>
+              <tr><td>VMDR</td><td>135,4°</td><td>Direcção de onde vêm as ondas</td></tr>
+              <tr><td>Propagação das ondas</td><td>315,4°</td><td>Direcção para onde as ondas se propagam (aproximação direccional)</td></tr>
+              <tr><td>Velocidade total</td><td>0,453 m/s</td><td>Módulo do vector de corrente superficial total</td></tr>
+              <tr><td>Direcção da corrente total</td><td>312,8°</td><td>Direcção para onde a água se desloca</td></tr>
+              <tr><td>Componente de maré</td><td>0,437 m/s</td><td>Módulo do vector de corrente de maré</td></tr>
+              <tr><td>Componente oceânica</td><td>0,149 m/s</td><td>Módulo do vector de circulação oceânica</td></tr>
+              <tr><td>Deriva de Stokes</td><td>0,043 m/s</td><td>Módulo do vector de deriva de Stokes</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section" id="risco">
+      <div class="container">
+        <div class="section-heading">
+          <div><p class="section-kicker">5.5 · AVALIAÇÃO DE RISCO</p><h2>Triagem qualitativa de perigos</h2></div>
+          <p>A avaliação identifica processos plausíveis, utilizadores potencialmente afectados e confiança na informação. Não atribui probabilidades percentuais nem substitui uma análise de risco específica da operação.</p>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table risk-table">
+            <thead><tr><th>Processo / perigo</th><th>O que pode acontecer</th><th>Utilizadores afectados</th><th>Plausibilidade</th><th>Confiança e incerteza</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Deriva de objectos ou equipamentos flutuantes</strong></td><td>Deslocamento de bóias, equipamentos ou artes flutuantes sob o campo superficial modelado.</td><td>Operadores offshore, equipas ambientais e científicas.</td><td>Plausível no cenário; não quantificada.</td><td>Moderada no vector modelado; baixa para trajectória real sem vento, leeway, mistura e validação.</td></tr>
+              <tr><td><strong>Exposição às ondas durante operações offshore</strong></td><td>O estado de agitação pode condicionar tarefas, dependendo da embarcação, orientação e procedimento.</td><td>Operadores marítimos e offshore.</td><td>Hs de 1,32 m no tempo válido; persistência não estimada.</td><td>Moderada para a estimativa offshore; baixa para segurança específica da embarcação/tarefa.</td></tr>
+              <tr><td><strong>Condições portuárias e costeiras</strong></td><td>Correntes, rebentação, canais e abrigo local podem diferir da grelha global.</td><td>Porto, navegação costeira, pesca artesanal e gestão costeira.</td><td>Não avaliada por estes dados.</td><td>Baixa: resolução global e ausência de bóias/ADCP locais.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note-panel"><strong>Leitura do risco.</strong> A aplicação mais defensável nesta fase é a sensibilização para a deriva superficial offshore e a necessidade de verificação cruzada do estado do mar. Não foram calculadas trajectórias de derrame, probabilidades de acidente nem limites regulamentares de risco.</div>
+      </div>
+    </section>
+
+    <section class="content-section section-muted" id="parecer">
+      <div class="container">
+        <div class="section-heading">
+          <div><p class="section-kicker">5.6–5.7 · PARECER E APOIO À DECISÃO</p><h2>Parecer operacional</h2></div>
+          <p>O parecer sintetiza a situação representada, o cenário prospectivo, a confiança e as acções proporcionais ao nível de evidência disponível.</p>
+        </div>
+        <div class="snapshot-note">
+          <strong>Parecer — sector offshore da Beira, 12/12/2026 às 00:00 UTC.</strong>
+          Os produtos indicam ondas com altura significativa próxima de 1,32 m, provenientes de sudeste, e corrente superficial total modelada de cerca de 0,45 m/s para noroeste. A contribuição de maré é a maior componente individual de velocidade no instante. A situação recomenda atenção à possível deriva de objectos/equipamentos flutuantes e verificação cruzada das condições antes de operações offshore.
+        </div>
+        <div class="two-col">
+          <div class="text-block">
+            <h3>Confiança</h3>
+            <p><span class="pill">Moderada</span> na descrição dos campos modelados à escala offshore e no ponto de referência, dentro das limitações documentadas.</p>
+            <p><span class="pill">Baixa</span> para trajectórias reais de objectos, condições costeiras/portuárias e decisões de segurança específicas, devido à ausência de observações locais, vento/leeway e parâmetros operacionais da embarcação ou tarefa.</p>
+          </div>
+          <div class="text-block">
+            <h3>Recomendações proporcionais</h3>
+            <p>Usar o diagnóstico como informação complementar de situação do mar, sempre com hora válida, área, fonte e limitações. Para operações com equipamentos flutuantes, considerar o vector NW como referência do campo modelado, sem o converter numa trajectória operacional. Consultar previsões e avisos oficiais, observações locais e critérios da operação antes de qualquer decisão.</p>
+          </div>
+        </div>
+        <h3 class="section-subtitle">Utilizadores e decisões que a informação pode apoiar</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Utilizador</th><th>Decisão / uso apoiado</th><th>Limite</th></tr></thead>
+            <tbody>
+              <tr><td>Autoridades marítimas e gestores portuários</td><td>Contextualizar o estado offshore e solicitar/verificar informação complementar.</td><td>Não substitui sistemas oficiais nem previsões de maior resolução para o porto.</td></tr>
+              <tr><td>Operadores offshore</td><td>Planear monitorização e verificação meteo-oceanográfica antes de tarefas.</td><td>Não substitui limites operacionais específicos.</td></tr>
+              <tr><td>Equipas de resposta à poluição marinha</td><td>Enquadrar a direcção do transporte superficial e planear observações.</td><td>Não substitui modelo de trajectória de derrame.</td></tr>
+              <tr><td>Gestores ambientais e equipas científicas</td><td>Planear campanhas, bóias, drifters e recolha de dados.</td><td>Não substitui medições in situ.</td></tr>
+              <tr><td>Comunidades de pesca artesanal</td><td>Contextualização educativa do estado offshore.</td><td>Não usar para decidir segurança de pequenas embarcações ou saída para o mar.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note-panel warning"><strong>Responsabilidade operacional:</strong> o BEIRA OCEAN WATCH é um protótipo académico de apoio à interpretação. Não emite avisos oficiais, não declara condições seguras ou inseguras e não fornece autorização go/no-go para navegação ou trabalho no mar.</div>
+      </div>
+    </section>
+
+    <section class="content-section" id="limitacoes">
+      <div class="container">
+        <div class="section-heading">
+          <div><p class="section-kicker">5.9 · LIMITAÇÕES E RESPONSABILIDADE</p><h2>O que os dados permitem — e o que não permitem</h2></div>
+          <p>A utilidade de um sistema operacional depende da comunicação transparente da escala de validade, incerteza, qualidade e condições que podem alterar a interpretação.</p>
+        </div>
+        <div class="two-col">
+          <div class="text-block">
+            <h3>Limitações dos dados e métodos</h3>
+            <p>ERA5 é uma reanálise e os parâmetros de ondas utilizados têm resolução de 0,5°, insuficiente para resolver processos costeiros detalhados. Os produtos Copernicus Marine têm resolução nominal aproximada de 0,083° (~8–9 km), mas continuam a ser campos de modelo/assimilação, não medições locais.</p>
+            <p>As máscaras espaciais foram preservadas: no instante de referência, 417/600 células de correntes e 425/625 células de ondas tinham valores válidos. As restantes células não foram tratadas como zeros. O máximo espacial de Hs ocorre na fronteira sul/leste da área e requer cautela como extremo de fronteira do domínio.</p>
+          </div>
+          <div class="text-block">
+            <h3>Incertezas e validação</h3>
+            <p>Não existe validação independente por bóia ondógrafo, ADCP, drifter ou marégrafo no ponto. O ficheiro não contém o instante da corrida de previsão nem lead time; não é possível avaliar skill por antecedência. A janela de integração tem apenas 56 tempos comuns.</p>
+            <p>A direcção das ondas indica de onde vêm; a direcção da corrente indica para onde a água se desloca. A soma das componentes é vectorial. Correlação baixa ou alinhamento instantâneo não demonstram causalidade nem substituem modelos acoplados ou trajectórias lagrangianas.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section section-muted" id="melhoria">
+      <div class="container">
+        <div class="section-heading">
+          <div><p class="section-kicker">5.8 · FEEDBACK E MELHORIA CONTÍNUA</p><h2>Validação, indicadores e revisão do parecer</h2></div>
+          <p>O protótipo deve evoluir para um sistema rastreável e verificável, com observações locais e monitorização do desempenho dos dados e produtos publicados.</p>
+        </div>
+        <div class="two-col">
+          <div class="text-block">
+            <h3>Observações adicionais necessárias</h3>
+            <ul>
+              <li>ADCP costeiro/offshore para validar componentes e perfis de velocidade;</li>
+              <li>bóia ondógrafo para Hs, período e direcção;</li>
+              <li>drifters superficiais para verificar transporte e trajectórias;</li>
+              <li>marégrafo para fase e amplitude da maré;</li>
+              <li>vento observado para estimar deriva e leeway;</li>
+              <li>batimetria de maior resolução nas zonas costeiras e portuárias.</li>
+            </ul>
+          </div>
+          <div class="text-block">
+            <h3>Indicadores de desempenho</h3>
+            <ul>
+              <li>percentagem de ciclos de dados processados com sucesso;</li>
+              <li>latência entre disponibilização da fonte e actualização do website;</li>
+              <li>percentagem de valores válidos e falhas de controlo de qualidade;</li>
+              <li>viés, MAE e RMSE perante observações in situ;</li>
+              <li>erro vectorial para correntes e erro angular circular para direcção;</li>
+              <li>feedback dos utilizadores e utilidade para decisões documentadas.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="note-panel"><strong>Quando rever o parecer:</strong> após novos ciclos de produto com alterações relevantes; quando observações in situ contradisserem materialmente o diagnóstico; perante avisos oficiais de tempo severo; perante falhas, atrasos ou mudanças de metadados; ou quando surgir informação sobre a embarcação, equipamento ou operação concreta.</div>
+        <h3 class="section-subtitle">Evolução técnica proposta</h3>
+        <p>Para passar de actualização manual a periódica, propõe-se aquisição programática via Copernicus Marine Toolbox/API, execução agendada (por exemplo, GitHub Actions), processamento e controlo de qualidade automáticos e publicação de indicadores/ficheiros derivados. Esta automatização não está implementada nesta versão. As credenciais devem ser guardadas como segredos e a frequência de execução deve respeitar a cadência real de disponibilização de cada produto.</p>
+      </div>
+    </section>
+
+    <section class="content-section" id="fontes">
+      <div class="container">
+        <div class="section-heading">
+          <div><p class="section-kicker">FONTES E REPRODUTIBILIDADE</p><h2>Referências oficiais e ficheiros</h2></div>
+          <p>As fontes originais, identificadores dos produtos e documentação devem acompanhar os resultados derivados. Os NetCDF originais foram conservados no pacote científico local de trabalho.</p>
+        </div>
+        <ol class="reference-list source-links">
+          <li><a href="https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels-timeseries" target="_blank" rel="noopener">ERA5 hourly time-series data on single levels</a><small>Copernicus Climate Change Service · DOI: 10.24381/1cf1ad76</small></li>
+          <li><a href="https://data.marine.copernicus.eu/product/GLOBAL_ANALYSISFORECAST_WAV_001_027/description" target="_blank" rel="noopener">Global Ocean Waves Analysis and Forecast</a><small>Copernicus Marine · Product ID GLOBAL_ANALYSISFORECAST_WAV_001_027 · DOI: 10.48670/moi-00017</small></li>
+          <li><a href="https://data.marine.copernicus.eu/product/GLOBAL_ANALYSISFORECAST_PHY_001_024/description" target="_blank" rel="noopener">Global Ocean Physics Analysis and Forecast</a><small>Copernicus Marine · Product ID GLOBAL_ANALYSISFORECAST_PHY_001_024 · DOI: 10.48670/moi-00016</small></li>
+          <li><a href="https://help.marine.copernicus.eu/en/articles/8283072-copernicus-marine-toolbox-api-subset" target="_blank" rel="noopener">Copernicus Marine Toolbox — Subset API</a><small>Documentação oficial para aquisição programática de subconjuntos.</small></li>
+          <li><a href="https://docs.github.com/en/actions" target="_blank" rel="noopener">GitHub Actions</a><small>Documentação oficial para execução de fluxos de trabalho automatizados.</small></li>
+        </ol>
+
+        <h3 class="section-subtitle">Resultados derivados para consulta</h3>
+        <div class="download-list">
+          <a href="docs/relatorio-tecnico.md">Relatório técnico integrado (Markdown) ↗</a>
+          <a href="docs/boletim-operacional.md">Boletim operacional e risco (Markdown) ↗</a>
+          <a href="docs/matriz-conformidade.md">Matriz de conformidade da avaliação ↗</a>
+          <a href="tables/snapshot-12dez-0000utc.csv" download>Snapshot operacional (CSV) ↓</a>
+          <a href="tables/serie-integrada-3h.csv" download>Série integrada ondas-correntes (CSV) ↓</a>
+          <a href="tables/resumo-diario.csv" download>Resumo diário (CSV) ↓</a>
+        </div>
+        <div class="assessment-footer">
+          <p><strong>BEIRA OCEAN WATCH</strong> · Mestrado em Ciências Marinhas Aplicadas · Universidade Eduardo Mondlane · Dezembro de 2026.</p>
+          <p>Esta página é independente da versão do TPC previamente submetida. <a href="../index.html">Consultar a página original do TPC</a>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>BEIRA OCEAN WATCH · AVALIAÇÃO SUMATIVA</span>
+      <span>Protótipo académico de Oceanografia Operacional</span>
+      <a href="#conteudo">Voltar ao início ↑</a>
+    </div>
+  </footer>
+</body>
+</html>
