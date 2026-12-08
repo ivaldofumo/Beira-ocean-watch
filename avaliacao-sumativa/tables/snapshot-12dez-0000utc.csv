@@ -1,0 +1,2 @@
+time_utc,uo_m_s,vo_m_s,utide_m_s,vtide_m_s,vsdx_m_s,vsdy_m_s,utotal_m_s,vtotal_m_s,speed_oceanic_m_s,speed_tide_m_s,speed_stokes_m_s,speed_total_m_s,direction_total_towards_deg,VHM0_m,VTM02_s,VMDR_from_deg,wave_propagation_towards_deg,angular_difference_deg
+2026-12-12T00:00:00Z,0.100586,0.110352,-0.403320,0.167969,-0.030273,0.030273,-0.332031,0.307617,0.149315,0.436899,0.042813,0.452629,312.814199,1.320000,5.350000,135.399994,315.399994,2.585795
