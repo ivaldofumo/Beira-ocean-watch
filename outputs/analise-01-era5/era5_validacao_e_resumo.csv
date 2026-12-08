@@ -1,0 +1,23 @@
+Indicador,Resultado
+Produto,ERA5 hourly time-series data on single levels from 1940 to present
+Fonte,Copernicus Climate Data Store / ECMWF
+Período inicial UTC,1991-01-01 00:00:00+00:00
+Período final UTC,2020-12-31 23:00:00+00:00
+Número de registos horários,262992
+Latitude devolvida (graus),-20.0
+Longitude devolvida (graus),35.5
+Resolução espacial indicada (graus),0.5
+Intervalos não horários,0
+Marcas temporais duplicadas,0
+Valores em falta - swh,0
+Valores em falta - mwp,0
+Valores em falta - mwd,0
+Hs média (m),1.207923562239359
+Hs mediana (m),1.103281855583191
+Hs P90 (m),1.8110945343971252
+Hs P95 (m),2.1102344393730146
+Hs máximo (m),8.230587005615234
+Data/hora do Hs máximo UTC,2019-03-14 13:00:00+00:00
+Tm média (s),6.385185858125182
+Tm mediana (s),6.278275966644287
+Direcção média circular (graus),130.73423409574258
