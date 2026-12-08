@@ -83,6 +83,7 @@
       <nav class="main-nav" aria-label="Navegação da avaliação sumativa">
         <a href="#sistema">Sistema</a>
         <a href="#diagnostico">Diagnóstico</a>
+        <a href="#mapas-regionais">Mapas regionais</a>
         <a href="#cenario">Cenário</a>
         <a href="#risco">Risco</a>
         <a href="#parecer">Parecer</a>
@@ -224,18 +225,22 @@
 
         <div class="figure-grid">
           <figure class="figure-card figure-wide">
-            <h3 class="figure-title">Variação diária no período comum</h3>
-            <svg viewBox="0 0 760 300" role="img" aria-label="Gráfico de linhas com a média diária de altura significativa e velocidade da corrente total entre 9 e 15 de Dezembro de 2026">
-              <rect x="68" y="34" width="640" height="205" fill="#fbfdfe" stroke="#d9e2e8"/>
-              <g stroke="#e3eaee" stroke-width="1"><path d="M68 75H708M68 116H708M68 157H708M68 198H708"/><path d="M115 34V239M210 34V239M305 34V239M400 34V239M495 34V239M590 34V239M685 34V239"/></g>
-              <g fill="#637985" font-size="11" font-family="Arial"><text x="17" y="39">1,6 m</text><text x="17" y="80">1,4 m</text><text x="17" y="121">1,2 m</text><text x="17" y="162">1,0 m</text><text x="17" y="203">0,8 m</text><text x="115" y="258" text-anchor="middle">09 Dez</text><text x="210" y="258" text-anchor="middle">10 Dez</text><text x="305" y="258" text-anchor="middle">11 Dez</text><text x="400" y="258" text-anchor="middle">12 Dez</text><text x="495" y="258" text-anchor="middle">13 Dez</text><text x="590" y="258" text-anchor="middle">14 Dez</text><text x="685" y="258" text-anchor="middle">15 Dez</text></g>
-              <polyline points="115,112 210,80 305,62 400,132 495,151 590,165 685,145" fill="none" stroke="#1688b4" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
-              <g fill="#1688b4"><circle cx="115" cy="112" r="4"/><circle cx="210" cy="80" r="4"/><circle cx="305" cy="62" r="4"/><circle cx="400" cy="132" r="4"/><circle cx="495" cy="151" r="4"/><circle cx="590" cy="165" r="4"/><circle cx="685" cy="145" r="4"/></g>
-              <polyline points="115,122 210,109 305,109 400,130 495,96 590,118 685,146" fill="none" stroke="#285d7d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 4"/>
-              <g fill="#285d7d"><rect x="111" y="118" width="8" height="8"/><rect x="206" y="105" width="8" height="8"/><rect x="301" y="105" width="8" height="8"/><rect x="396" y="126" width="8" height="8"/><rect x="491" y="92" width="8" height="8"/><rect x="586" y="114" width="8" height="8"/><rect x="681" y="142" width="8" height="8"/></g>
-              <g font-family="Arial" font-size="12"><line x1="120" y1="282" x2="150" y2="282" stroke="#1688b4" stroke-width="3.5"/><text x="158" y="286" fill="#405b6a">Hs média diária (m)</text><line x1="330" y1="282" x2="360" y2="282" stroke="#285d7d" stroke-width="3" stroke-dasharray="7 4"/><text x="368" y="286" fill="#405b6a">Velocidade total média (m/s)</text></g>
-            </svg>
-            <figcaption>As duas séries são apresentadas em eixos/escala visual próprios: Hs em metros e magnitude da corrente em m/s. A comparação é temporal e descritiva, não uma relação causal.</figcaption>
+            <h3 class="figure-title">Resumo diário no período comum (ponto de referência)</h3>
+            <div class="table-wrap" style="border:0">
+              <table class="data-table result-table" style="min-width:620px">
+                <thead><tr><th>Data UTC</th><th>Hs média (m)</th><th>Hs mínimo–máximo (m)</th><th>Velocidade total média (m/s)</th></tr></thead>
+                <tbody>
+                  <tr><td>09/12</td><td>1,230</td><td>1,15–1,33</td><td>0,345</td></tr>
+                  <tr><td>10/12</td><td>1,388</td><td>1,25–1,61</td><td>0,379</td></tr>
+                  <tr><td>11/12</td><td>1,475</td><td>1,38–1,64</td><td>0,378</td></tr>
+                  <tr><td>12/12</td><td>1,134</td><td>1,01–1,32</td><td>0,299</td></tr>
+                  <tr><td>13/12</td><td>1,039</td><td>0,96–1,13</td><td>0,419</td></tr>
+                  <tr><td>14/12</td><td>0,969</td><td>0,81–1,12</td><td>0,328</td></tr>
+                  <tr><td>15/12</td><td>1,069</td><td>0,99–1,29</td><td>0,230</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <figcaption>As estatísticas diárias são calculadas a partir dos tempos coincidentes dos dois produtos (oito instantes por dia). A velocidade total corresponde ao módulo do vector de corrente superficial total.</figcaption>
           </figure>
 
           <figure class="figure-card">
@@ -269,6 +274,29 @@
             <figcaption>As ondas provêm de sudeste (135,4°) e propagam-se para noroeste. A corrente total também se desloca para noroeste. O alinhamento é apenas uma descrição cinemática instantânea.</figcaption>
           </figure>
         </div>
+      </div>
+    </section>
+
+
+    <section class="content-section" id="mapas-regionais">
+      <div class="container">
+        <div class="section-heading">
+          <div><p class="section-kicker">CAMPOS ESPACIAIS · TEMPO VÁLIDO DE REFERÊNCIA</p><h2>Mapas regionais de ondas e correntes</h2></div>
+          <p>Campos extraídos directamente dos NetCDF no tempo válido de 12 de Dezembro de 2026, às 00:00 UTC. As cores representam magnitude; as setas representam a direcção de deslocamento.</p>
+        </div>
+        <div class="figure-grid">
+          <figure class="figure-card figure-wide">
+            <h3 class="figure-title">Corrente superficial total</h3>
+            <svg id="current-grid-map" viewBox="0 0 760 560" role="img" aria-label="Mapa regional da velocidade e direcção da corrente superficial total"></svg>
+            <figcaption>Magnitude calculada por √(utotal² + vtotal²). As setas indicam para onde a água se desloca. Células mascaradas são mostradas a cinzento e não são interpretadas como velocidade zero. Escala cromática: 0–1,2 m/s.</figcaption>
+          </figure>
+          <figure class="figure-card figure-wide">
+            <h3 class="figure-title">Altura significativa e direcção de propagação das ondas</h3>
+            <svg id="wave-grid-map" viewBox="0 0 760 560" role="img" aria-label="Mapa regional da altura significativa das ondas e direcção de propagação"></svg>
+            <figcaption>As cores representam VHM0. As setas mostram a direcção de propagação, convertida da VMDR (direcção de onde vêm as ondas) por adição de 180°. Células mascaradas não são preenchidas como zero. Escala cromática: 0–2,0 m.</figcaption>
+          </figure>
+        </div>
+        <div class="note-panel"><strong>Leitura cartográfica:</strong> os campos usam as grelhas nativas de cada produto. O ponto de referência (20,0°S; 35,5°E) está assinalado a âmbar. A resolução de cerca de 8–9 km é adequada apenas a interpretação regional offshore e não resolve pormenores portuários ou de rebentação.</div>
       </div>
     </section>
 
@@ -479,5 +507,104 @@
       <a href="#conteudo">Voltar ao início ↑</a>
     </div>
   </footer>
+
+<script>
+(function () {
+  const maps = {
+    current: {
+      rows: 25, cols: 24, max: 1.2, units: "m/s",
+      values: "xxxxxxxx12355433578999abxxxxxxxx22345323478899abxxxxxx1432346432367899abxxxxxx5434446732357899abxxxxx554443369a7246789abxxx13444453347ca545689abxxx33344455435af234578abxxx234444565447cd634579bxxx134555566445ada334579xxx1335555775437bc333458xxxx2355456655469dc52345xxxx23555566666579d83224xxxx24565566555536993122xxxx246665554444358b8221xxxxx5566554444323589741xxxxxxx56654444433456b83xxxxxxx456544445554346a7xxxxxxxxx654444555443369xxxxxxxxxx44432334443324xxxxxxxxxxx3432112333333xxxxxxxxxxxx333212223333xxxxxxxxxxxxx23221222221xxxxxxxxxxxxxx2222221111xxxxxxxxxxxxxxx122222222xxxxxxxxxxxxxxxx11233333",
+      directions: "xxxxxxxxaabcddca99999999xxxxxxxxbabcdeca99999999xxxxxx6eccccdddc99999999xxxxxxfecccddddd99999999xxxxxcdccccdddddb999999axxx6edcdddddddddca99aaaaxxxedccccdddcedddbaaaaaaxxxecccccccddddddc9aaaaaxxxdcccccccdccdddcbaaaaaxxxbbcbcccddcceeddcbbbaaxxxxbbbbbcdccddddddd8baaxxxxabcbbccccddcddddccbaxxxxbbbbbccccddcedeed1caxxxxcbbbbbccbdddcdedddd8xxxxxbbbbbbccdeddeeedddbxxxxxxxabbbbccdddeeeeddcxxxxxxxabbbbccdddddeeeddxxxxxxxxxaabbdeddcddeeedxxxxxxxxxxaabcdecccdeddexxxxxxxxxxxaabdebbcdddddxxxxxxxxxxxxaacdcccdedddxxxxxxxxxxxxxabcdccceeddxxxxxxxxxxxxxxabccbccddexxxxxxxxxxxxxxxbcccccdddxxxxxxxxxxxxxxxxbccccccc"
+    },
+    waves: {
+      rows: 25, cols: 25, max: 2.0, units: "m",
+      values: "xxxxxxxx4567899999aaaaaaaxxxxxxxx456789999999aaaaaxxxxxxxx56778999999999aaaxxxxxxxx6778899999999999axxxxx45677888899999999999xxxx445677888889999999999xxxx455667888889999999999xxxx455567888899999999999xxxx555677888899999999999xxxx566677888899999999999xxxx667778888899999999999xxxx677778888889999999999xxxx677778888888999999999xxxx667777888888899999999xxxx455677788888889999999xxxxxxx567777888888899999xxxxxxxxx6666778888888999xxxxxxxxxx555667777778999xxxxxxxxxxx44556667778899xxxxxxxxxxx33444555677899xxxxxxxxxxxxx334444567889xxxxxxxxxxxxxx33344456788xxxxxxxxxxxxxxx3333445778xxxxxxxxxxxxxxxx233345676xxxxxxxxxxxxxxxxx23345555",
+      directions: "xxxxxxxbbbbcddddeeeeeeeeexxxxxxxabbbcddddeeeeeeeeexxxxxxxbbbcdddeeeeeeeeeeexxxxxxbbbbcdddeeeeeeeeeeexxxxxbbccccdddddeeeeeeeeexxxxbbbcccddddeeeeeeeeeeexxxxbbbcccddddeeeeeeeeeeexxbbbbbcccddddeeeeeeeeeefxxxxbbbcccdddeeeeeeeeeeefxxxxbbccccdddeeeeeeeeeeefxxccccccdddddeeeeeeeeeeefxxxxccccdddddeeeeeeeeeeefxxxxcccddddddeeeeeeeeeeffxxxxddddddddeeeeeeeeeeeffxxddddddddddeeeeeeeeeeeffxxeexxddddddeeeeeeeeeeeffxxxxxxxxeeeddeeeeeeeeeeffxxxxxxxxxxedddeeeeeeeeeffxxxxxxxxxxxedddddeeeeeeefxxxxxxxxxxxxddddddddeeeefxxxxxxxxxxxxxdddddddeeeefxxxxxxxxxxxxxdddddddeeeefxxxxxxxxxxxxxxddddddddeefxxxxxxxxxxxxxxxxddddeeeee"
+    }
+  };
+
+  function colorFor(n, palette) {
+    const ramps = {
+      blue: ["#f4f9fc","#d9eaf3","#b5d5e5","#83b9d1","#4c94b8","#286d9d","#17496b"],
+      teal: ["#f3faf8","#d8eee9","#b4ded5","#83c8b8","#51ad9b","#288878","#165f61"]
+    };
+    const ramp = ramps[palette];
+    return ramp[Math.min(ramp.length - 1, Math.floor(n / 15 * (ramp.length - 1)))];
+  }
+
+  function renderMap(id, data, palette, legendTitle) {
+    const svg = document.getElementById(id);
+    if (!svg || data.values.length !== data.rows * data.cols || data.directions.length !== data.values.length) return;
+    const NS = "http://www.w3.org/2000/svg";
+    const add = (tag, attrs, parent=svg) => {
+      const node = document.createElementNS(NS, tag);
+      Object.entries(attrs).forEach(([k,v]) => node.setAttribute(k, v));
+      parent.appendChild(node);
+      return node;
+    };
+    const x0=88, y0=55, w=500, h=420, cw=w/data.cols, ch=h/data.rows;
+    add("rect",{x:0,y:0,width:760,height:560,fill:"#fff"});
+    add("defs",{}).innerHTML = '<marker id="'+id+'-arrow" markerWidth="6" markerHeight="6" refX="4.7" refY="3" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L6,3 L0,6 z" fill="#173f5f"/></marker><linearGradient id="'+id+'-grad" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="'+colorFor(0,palette)+'"/><stop offset="100%" stop-color="'+colorFor(15,palette)+'"/></linearGradient>';
+    add("rect",{x:x0,y:y0,width:w,height:h,fill:"#f1f4f6",stroke:"#b9cbd5","stroke-width":1});
+    for(let r=0;r<data.rows;r++){
+      for(let col=0;col<data.cols;col++){
+        const idx=r*data.cols+col, chv=data.values[idx], q=parseInt(chv,16);
+        const x=x0+col*cw, y=y0+(data.rows-1-r)*ch;
+        const fill=chv==="x"?"#edf1f3":colorFor(q,palette);
+        add("rect",{x:x.toFixed(2),y:y.toFixed(2),width:(cw+0.1).toFixed(2),height:(ch+0.1).toFixed(2),fill,stroke:"#ffffff","stroke-width":.55});
+      }
+    }
+    // Direction arrows every third grid cell, with bearing clockwise from north.
+    for(let r=1;r<data.rows;r+=3){
+      for(let col=1;col<data.cols;col+=3){
+        const idx=r*data.cols+col, dch=data.directions[idx];
+        if(dch==="x") continue;
+        const deg=parseInt(dch,16)*22.5, rad=deg*Math.PI/180;
+        const cx=x0+(col+.5)*cw, cy=y0+(data.rows-1-r+.5)*ch, len=10;
+        const dx=Math.sin(rad)*len, dy=-Math.cos(rad)*len;
+        add("line",{x1:(cx-dx*.55).toFixed(2),y1:(cy-dy*.55).toFixed(2),x2:(cx+dx*.55).toFixed(2),y2:(cy+dy*.55).toFixed(2),stroke:"#173f5f","stroke-width":1.5,"marker-end":"url(#"+id+"-arrow)"});
+      }
+    }
+    // Geographic reference point.
+    const px=x0+((35.5-34.5)/2)*w, py=y0+((-19-(-20))/2)*h;
+    add("circle",{cx:px,cy:py,r:6,fill:"#e89b35",stroke:"#fff","stroke-width":2});
+    add("circle",{cx:px,cy:py,r:9,fill:"none",stroke:"#17496b","stroke-width":1.2});
+    // Axes and grid labels.
+    [34.5,35.0,35.5,36.0,36.5].forEach(v=>{
+      const x=x0+((v-34.5)/2)*w;
+      add("line",{x1:x,y1:y0+h,x2:x,y2:y0+h+6,stroke:"#667985"});
+      const t=add("text",{x,y:y0+h+23,"text-anchor":"middle","font-size":12,fill:"#536a78"});
+      t.textContent=v.toFixed(1)+"°E";
+    });
+    [-21,-20.5,-20,-19.5,-19].forEach(v=>{
+      const y=y0+((-19-v)/2)*h;
+      add("line",{x1:x0-6,y1:y,x2:x0,y2:y,stroke:"#667985"});
+      const t=add("text",{x:x0-10,y:y+4,"text-anchor":"end","font-size":12,fill:"#536a78"});
+      t.textContent=Math.abs(v).toFixed(1)+"°S";
+    });
+    const lx=650, ly=110, lh=260;
+    add("rect",{x:lx,y:ly,width:24,height:lh,fill:"url(#"+id+"-grad)",stroke:"#cbd8df"});
+    const title=add("text",{x:lx-10,y:ly-20,"text-anchor":"start","font-size":12,"font-weight":700,fill:"#244e69"});
+    title.textContent=legendTitle;
+    [[0,ly+lh],[data.max,ly]].forEach(([v,y])=>{
+      const t=add("text",{x:lx+34,y:y+4,"font-size":12,fill:"#536a78"});
+      t.textContent=(v===0?"0":v.toFixed(1))+" "+data.units;
+    });
+    const cap=add("text",{x:lx-4,y:ly+lh+28,"font-size":11,fill:"#6b7d87"});
+    cap.textContent="Células";
+    const cap2=add("text",{x:lx-4,y:ly+lh+44,"font-size":11,fill:"#6b7d87"});
+    cap2.textContent="mascaradas";
+    const north=add("text",{x:x0+w+4,y:y0-15,"font-size":12,"font-weight":700,fill:"#17496b"});
+    north.textContent="N ↑";
+    add("circle",{cx:lx+12,cy:ly+lh+80,r:5,fill:"#e89b35",stroke:"#fff","stroke-width":1.5});
+    const p=add("text",{x:lx+34,y:ly+lh+84,"font-size":11,fill:"#536a78"}); p.textContent="Ponto ref.";
+    const axis=add("text",{x:x0+w/2,y:535,"text-anchor":"middle","font-size":12,fill:"#536a78"}); axis.textContent="Longitude";
+  }
+
+  renderMap("current-grid-map",maps.current,"blue","Velocidade");
+  renderMap("wave-grid-map",maps.waves,"teal","Hs");
+})();
+</script>
+
 </body>
 </html>
