@@ -150,7 +150,7 @@
       <div class="container">
         <div class="section-heading">
           <div><p class="section-kicker">DIAGNÓSTICO OCEANOGRÁFICO</p><h2>Plano de análises</h2></div>
-          <p>O projecto contempla duas análises baseadas em dados reais. A caracterização histórica com ERA5 já foi processada e os seus resultados estão apresentados abaixo. A análise de condições recentes e previsão com Copernicus Marine permanece em preparação.</p>
+          <p>O projecto contempla duas análises baseadas em dados reais. A caracterização histórica com ERA5 já foi processada e os seus resultados estão apresentados abaixo. A análise de condições recentes e previsão com Copernicus Marine já foi processada e os resultados estão apresentados abaixo.</p>
         </div>
 
         <article class="analysis-item">
@@ -242,15 +242,86 @@
           <p class="analysis-attribution">Fonte: Copernicus Climate Change Service (C3S), ERA5 hourly time-series data on single levels from 1940 to present. DOI: <a href="https://doi.org/10.24381/1cf1ad76" target="_blank" rel="noopener">10.24381/1cf1ad76</a>. A grelha dos parâmetros de ondas é de 0,5°; o CDS utiliza o ponto de grelha mais próximo quando as coordenadas solicitadas não coincidem com um nó da grelha. Consulte também a <a href="https://confluence.ecmwf.int/download/attachments/59774192/wave_parameters.pdf" target="_blank" rel="noopener">documentação ECMWF sobre parâmetros de ondas</a>. Os dados e produtos derivados devem manter a atribuição à fonte original.</p>
         </div>
 
-        <article class="analysis-item analysis-item-pending">
+        <article class="analysis-item">
           <div class="analysis-main">
             <p class="analysis-meta">COPERNICUS MARINE <span>·</span> ANÁLISE E PREVISÃO</p>
-            <h3>Estado recente do mar e previsão de ondas</h3>
-            <p>Examinar a distribuição espacial e a evolução temporal prevista da altura significativa, do período e da direcção das ondas, numa janela operacional recente para a área oceânica adjacente à Beira.</p>
-            <div class="analysis-outputs"><span>Produtos previstos:</span> mapa de Hs; série temporal das previsões; interpretação das condições esperadas.</div>
+            <h3>Estado recente do mar e evolução temporal das ondas (8–17 Dezembro 2026)</h3>
+            <p>Análise dos campos de altura significativa, período médio espectral e direcção média de proveniência das ondas, numa área regional ao largo da Beira, com resolução temporal de três horas.</p>
+            <div class="analysis-outputs"><span>Produtos publicados:</span> série temporal no ponto de referência, mapas de altura significativa em três tempos válidos, estatísticas diárias e tabelas de dados.</div>
           </div>
-          <div class="analysis-status">Em preparação</div>
+          <div class="analysis-status status-published">Resultados disponíveis</div>
         </article>
+
+        <div class="analysis-results" aria-labelledby="copernicus-results-title">
+          <div class="analysis-results-heading">
+            <div>
+              <p class="section-kicker">RESULTADOS DO PRODUTO DE ANÁLISE E PREVISÃO</p>
+              <h3 id="copernicus-results-title">Condições de ondas na área ao largo da Beira</h3>
+            </div>
+            <p>Copernicus Marine · 08–17/12/2026 · 73 tempos · intervalo de 3 horas · ponto: 20,0° S, 35,5° E</p>
+          </div>
+
+          <div class="result-metrics" aria-label="Estatísticas principais do produto Copernicus Marine">
+            <div class="result-metric"><span>Altura significativa média</span><strong>1,24 m</strong><small>VHM0 · ponto de referência</small></div>
+            <div class="result-metric"><span>Intervalo de altura significativa</span><strong>0,81–1,64 m</strong><small>Mínimo–máximo no período</small></div>
+            <div class="result-metric"><span>Período médio espectral</span><strong>4,76 s</strong><small>VTM02 · média temporal</small></div>
+            <div class="result-metric"><span>Direcção média circular</span><strong>127,2°</strong><small>VMDR · aproximadamente ESE</small></div>
+          </div>
+
+          <div class="analysis-figure-grid">
+            <figure class="analysis-figure analysis-figure-wide">
+              <a href="outputs/analise-02-copernicus/fig01_serie_temporal_ponto_referencia.png" target="_blank" rel="noopener" aria-label="Abrir série temporal dos parâmetros de onda">
+                <img src="outputs/analise-02-copernicus/fig01_serie_temporal_ponto_referencia.png" alt="Séries temporais de VHM0, VTM02 e VMDR no ponto 20 graus sul e 35,5 graus este, entre 8 e 17 de Dezembro de 2026" loading="lazy">
+              </a>
+              <figcaption><strong>Evolução temporal dos parâmetros de onda no ponto de referência.</strong> Séries de três em três horas para altura significativa, período médio espectral e direcção média de proveniência.</figcaption>
+            </figure>
+            <figure class="analysis-figure">
+              <a href="outputs/analise-02-copernicus/fig02_mapa_VHM0_2026120800.png" target="_blank" rel="noopener" aria-label="Abrir mapa de altura significativa das ondas em 8 de Dezembro">
+                <img src="outputs/analise-02-copernicus/fig02_mapa_VHM0_2026120800.png" alt="Mapa da altura significativa das ondas no início da janela, 8 de Dezembro de 2026 às 00 UTC" loading="lazy">
+              </a>
+              <figcaption><strong>Início da janela — 8 de Dezembro, 00:00 UTC.</strong> Distribuição espacial de VHM0 na área seleccionada.</figcaption>
+            </figure>
+            <figure class="analysis-figure">
+              <a href="outputs/analise-02-copernicus/fig03_mapa_VHM0_2026121200.png" target="_blank" rel="noopener" aria-label="Abrir mapa de altura significativa das ondas em 12 de Dezembro">
+                <img src="outputs/analise-02-copernicus/fig03_mapa_VHM0_2026121200.png" alt="Mapa da altura significativa das ondas em 12 de Dezembro de 2026 às 00 UTC" loading="lazy">
+              </a>
+              <figcaption><strong>Tempo intermédio — 12 de Dezembro, 00:00 UTC.</strong> Distribuição espacial de VHM0 durante a janela.</figcaption>
+            </figure>
+            <figure class="analysis-figure analysis-figure-wide">
+              <a href="outputs/analise-02-copernicus/fig04_mapa_VHM0_2026121700.png" target="_blank" rel="noopener" aria-label="Abrir mapa de altura significativa das ondas em 17 de Dezembro">
+                <img src="outputs/analise-02-copernicus/fig04_mapa_VHM0_2026121700.png" alt="Mapa da altura significativa das ondas no último tempo disponível, 17 de Dezembro de 2026 às 00 UTC" loading="lazy">
+              </a>
+              <figcaption><strong>Último tempo válido — 17 de Dezembro, 00:00 UTC.</strong> Distribuição espacial de VHM0 no final da janela temporal seleccionada.</figcaption>
+            </figure>
+          </div>
+
+          <div class="analysis-interpretation">
+            <h4>Interpretação da evolução temporal e espacial</h4>
+            <p><strong>Altura significativa.</strong> No ponto de referência, VHM0 apresentou média de 1,24 m e variou entre 0,81 m (14 de Dezembro, 09:00 UTC) e 1,64 m (11 de Dezembro, 00:00 UTC). A série mostra uma diminuição inicial, um aumento nos dias 10–11, nova redução até 14 de Dezembro e recuperação nos últimos tempos disponíveis.</p>
+            <p><strong>Período médio espectral.</strong> VTM02 apresentou média de 4,76 s, com valores entre 3,56 e 6,49 s. O período diminuiu de valores próximos de 6 s no início para valores próximos de 4 s na parte final da janela, com oscilações intermédias.</p>
+            <p><strong>Direcção de proveniência.</strong> A média circular de VMDR foi 127,2°, aproximadamente Este-Sudeste (ESE). Os valores variaram entre 92,5° e 143,5°, indicando mudanças da proveniência entre sectores próximos de Este e Sudeste. A direcção é expressa como a direcção de onde as ondas vêm.</p>
+            <p><strong>Distribuição espacial.</strong> Os mapas apresentam variação espacial de VHM0 dentro da área seleccionada. A média espacial foi calculada apenas nas células com valores válidos; as células mascaradas não foram interpretadas como zero.</p>
+          </div>
+
+          <div class="analysis-technical-note">
+            <h4>Controlo de qualidade e limitações</h4>
+            <p>O ficheiro contém 73 tempos válidos de três em três horas entre 8 de Dezembro de 2026 às 00:00 UTC e 17 de Dezembro de 2026 às 00:00 UTC. No ponto 20,0° S; 35,5° E não existem valores em falta nas três variáveis. Na grelha espacial, 425 de 625 células têm valores válidos de VHM0 em cada tempo; as restantes células pertencem à máscara espacial/área sem dados e não foram substituídas por zero.</p>
+            <p>O ficheiro contém a dimensão temporal de validade, mas não inclui uma dimensão separada de instante de emissão da previsão ou prazo de previsão. Assim, esta análise descreve a evolução temporal disponibilizada pelo produto de análise e previsão; não avalia a skill do modelo por prazo. Também não existe validação independente com bóias ou observações in situ.</p>
+            <p>A resolução global de aproximadamente 0,083° não substitui observações locais nem um modelo costeiro de maior resolução. O período de nove dias decorridos é curto e não permite inferir climatologia, tendência sazonal ou interanual. Os resultados não devem ser usados isoladamente para definir limites de segurança para embarcações ou emitir avisos marítimos.</p>
+          </div>
+
+          <div class="analysis-downloads">
+            <strong>Dados derivados e documentação</strong>
+            <div class="resource-links">
+              <a href="outputs/analise-02-copernicus/copernicus_point_timeseries_3hourly_2026-12-08_17.csv" download>Série temporal no ponto (CSV) <span>↓</span></a>
+              <a href="outputs/analise-02-copernicus/copernicus_point_daily_summary_2026-12-08_17.csv" download>Resumo diário no ponto (CSV) <span>↓</span></a>
+              <a href="outputs/analise-02-copernicus/copernicus_regional_summary_3hourly_2026-12-08_17.csv" download>Resumo espacial (CSV) <span>↓</span></a>
+              <a href="docs/ANALISE_02_COPERNICUS.md" target="_blank" rel="noopener">Relatório técnico da análise <span>↗</span></a>
+              <a href="data/cmems_mod_glo_wav_anfc_0.083deg_PT3H-i_1796717335091.nc" download>Ficheiro NetCDF original <span>↓</span></a>
+            </div>
+          </div>
+          <p class="analysis-attribution">Fonte: Copernicus Marine Service Information, Global Ocean Waves Analysis and Forecast, product ID <code>GLOBAL_ANALYSISFORECAST_WAV_001_027</code>, dataset <code>cmems_mod_glo_wav_anfc_0.083deg_PT3H-i_202411</code>. DOI: <a href="https://doi.org/10.48670/moi-00017" target="_blank" rel="noopener">10.48670/moi-00017</a>. Dados extraídos em 8 de Dezembro de 2026. Os resultados representam saídas de modelo e não observações locais.</p>
+        </div>
       </div>
     </section>
 
