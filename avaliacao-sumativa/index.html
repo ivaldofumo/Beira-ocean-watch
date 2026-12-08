@@ -566,12 +566,12 @@
     const x0=88, y0=55, w=500, h=420, cw=w/data.cols, ch=h/data.rows;
     const dx=(data.lonMax-data.lonMin)/(data.cols-1), dy=(data.latMax-data.latMin)/(data.rows-1);
     const west=data.lonMin-dx/2, east=data.lonMax+dx/2;
-    const south=data.latMin-dy/2, north=data.latMax+dy/2;
+    const southEdge=data.latMin-dy/2, northEdge=data.latMax+dy/2;
     const cellCenter=(row,col)=>{
       const lon=data.lonMin+col*dx, lat=data.latMax-row*dy;
       return {
         x:x0+((lon-west)/(east-west))*w,
-        y:y0+((north-lat)/(north-south))*h
+        y:y0+((northEdge-lat)/(northEdge-southEdge))*h
       };
     };
     add("rect",{x:0,y:0,width:760,height:560,fill:"#fff"});
@@ -596,7 +596,7 @@
       }
     }
     // Geographic reference point aligned with the native grid coordinates.
-    const px=x0+((35.5-west)/(east-west))*w, py=y0+((north-(-20.0))/(north-south))*h;
+    const px=x0+((35.5-west)/(east-west))*w, py=y0+((northEdge-(-20.0))/(northEdge-southEdge))*h;
     add("circle",{cx:px,cy:py,r:6,fill:"#e89b35",stroke:"#fff","stroke-width":2});
     add("circle",{cx:px,cy:py,r:9,fill:"none",stroke:"#17496b","stroke-width":1.2});
     // Axes ticks are positioned using each dataset's actual coordinate extent.
@@ -607,7 +607,7 @@
       t.textContent=v.toFixed(1)+"°E";
     });
     [-21,-20.5,-20,-19.5,-19].forEach(v=>{
-      const y=y0+((north-v)/(north-south))*h;
+      const y=y0+((northEdge-v)/(northEdge-southEdge))*h;
       add("line",{x1:x0-6,y1:y,x2:x0,y2:y,stroke:"#667985"});
       const t=add("text",{x:x0-10,y:y+4,"text-anchor":"end","font-size":12,fill:"#536a78"});
       t.textContent=Math.abs(v).toFixed(1)+"°S";
