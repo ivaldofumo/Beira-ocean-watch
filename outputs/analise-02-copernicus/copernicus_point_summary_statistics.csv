@@ -1,0 +1,4 @@
+variavel,descricao,unidade,media_ou_media_circular,minimo,maximo,data_hora_min_utc,data_hora_max_utc
+VHM0,Altura significativa das ondas,m,1.2379,0.8100,1.6400,2026-12-14 09:00:00,2026-12-11 00:00:00
+VTM02,Período médio espectral (momento m0/m2),s,4.7626,3.5600,6.4900,2026-12-14 15:00:00,2026-12-09 12:00:00
+VMDR,Direcção média de proveniência das ondas,graus,127.1812,92.5300,143.5000,2026-12-14 00:00:00,2026-12-10 12:00:00
