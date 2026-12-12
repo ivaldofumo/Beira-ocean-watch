@@ -3,7 +3,7 @@
 | Requisito | Evidência publicada nesta página | Estado / ressalva |
 |---|---|---|
 | 5.1 Sistema de observação | ERA5, Copernicus Marine Waves e Surface Currents; variáveis, resoluções, cadências e coberturas | Coberto; sem observações locais |
-| 5.2 Diagnóstico oceanográfico | Climatologia ERA5 1991–2020; ondas Copernicus; correntes superficiais | Coberto com múltiplas análises |
+| 5.2 Diagnóstico oceanográfico | Climatologia ERA5, evolução de ondas Copernicus, correntes SMOC; interpretação de vento/fetch/swell, sazonalidade média versus P95, períodos espectrais, marés, circulação regional, vórtices e deriva de Stokes | Coberto com três análises, interpretação física e literatura regional; mecanismos específicos do período não são atribuídos sem vento, partições espectrais ou validação in situ |
 | 5.3 Cenário futuro/prospectiva | Tempo válido de 12/12/2026 às 00:00 UTC nos produtos de análise/previsão | Coberto com reserva: inicialização e lead time não disponíveis nos NetCDF |
 | 5.4 Integração de fontes | Hs, VTM02, VMDR, componentes oceânicas, de maré e Stokes, velocidade total | Coberto; direcção de onda (de onde vem) distinguida da corrente (para onde vai) |
 | 5.5 Risco e incerteza | Matriz multirriscos: ondas adversas, correntes/deriva, ventos e tempestades, ciclones, sobre-elevação/inundação costeira e chuva/cheias; inclui pescadores, comunidades costeiras e sectores marítimos | Estruturado; probabilidade específica não estimada sem previsão probabilística e dados de exposição/vulnerabilidade; severidade/magnitude potencial descritas qualitativamente |
