@@ -7,6 +7,17 @@
   <meta name="theme-color" content="#286d9d">
   <title>Avaliação Sumativa | BEIRA OCEAN WATCH</title>
   <link rel="canonical" href="https://ivaldofumo.github.io/Beira-ocean-watch/avaliacao-sumativa/">
+  <script>
+    (() => {
+      const pageUrl = new URL(window.location.href);
+      const trackingKeys = [...pageUrl.searchParams.keys()].filter(key => key.toLowerCase().startsWith("utm_"));
+      if (trackingKeys.length > 0) {
+        trackingKeys.forEach(key => pageUrl.searchParams.delete(key));
+        const cleanAddress = pageUrl.pathname + (pageUrl.search ? pageUrl.search : "") + pageUrl.hash;
+        window.history.replaceState(null, "", cleanAddress);
+      }
+    })();
+  </script>
   <link rel="stylesheet" href="../assets/css/style.css">
   <style>
     .assessment-label{display:inline-block;margin:0 0 12px;padding:5px 9px;border:1px solid rgba(255,255,255,.55);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
@@ -403,20 +414,103 @@
     <section class="content-section" id="risco">
       <div class="container">
         <div class="section-heading">
-          <div><p class="section-kicker">5.5 · AVALIAÇÃO DE RISCO</p><h2>Triagem qualitativa de perigos</h2></div>
-          <p>A avaliação identifica processos plausíveis, utilizadores potencialmente afectados e confiança na informação. Não atribui probabilidades percentuais nem substitui uma análise de risco específica da operação.</p>
+          <div><p class="section-kicker">5.5 · AVALIAÇÃO DE RISCO</p><h2>Avaliação multirriscos e impactos potenciais</h2></div>
+          <p>A avaliação considera perigos oceanográficos, meteorológicos e costeiros e os seus possíveis efeitos sobre pescadores, comunidades costeiras, infra-estruturas e actividades marítimas. A probabilidade só é classificada quando existe informação temporal e probabilística adequada.</p>
         </div>
+
+        <div class="note-panel">
+          <strong>Contexto regional.</strong> A cidade da Beira é baixa e vulnerável à combinação de ciclones, chuva intensa e sobre-elevação meteorológica. O perfil de risco do Banco Mundial identifica Sofala entre as províncias particularmente expostas à sobre-elevação associada a ciclones; o INGD também documenta a necessidade de avaliar inundações urbanas na Beira considerando previsões, topografia, drenagem e actividade ciclónica. Esta evidência contextualiza o perigo regional, mas não constitui uma previsão para o instante oceanográfico de referência.
+          <p><a href="https://documents.worldbank.org/curated/en/845611574234249644/pdf/Disaster-Risk-Profile-Mozambique.pdf" target="_blank" rel="noopener">World Bank / GFDRR — Disaster Risk Profile: Mozambique</a> · <a href="https://ingd.gov.mz/wp-content/uploads/2025/10/PC-2025-26-CM.pdf" target="_blank" rel="noopener">INGD — Plano Anual de Contingência 2025–2026</a> · <a href="https://africa.iclei.org/resource/beiras-biophysical-flood-risk-profile/" target="_blank" rel="noopener">ICLEI — Beira’s Biophysical Flood Risk Profile</a></p>
+        </div>
+
+        <h3 class="section-subtitle">Matriz de perigos, exposição e impactos</h3>
         <div class="table-wrap">
           <table class="data-table risk-table">
-            <thead><tr><th>Processo / perigo</th><th>O que pode acontecer</th><th>Utilizadores afectados</th><th>Plausibilidade</th><th>Confiança e incerteza</th></tr></thead>
+            <thead>
+              <tr>
+                <th>Perigo / evidência</th>
+                <th>O que pode acontecer</th>
+                <th>Quem / o que pode ser afectado</th>
+                <th>Probabilidade no cenário avaliado</th>
+                <th>Severidade e magnitude potencial</th>
+                <th>Confiança e principais incertezas</th>
+              </tr>
+            </thead>
             <tbody>
-              <tr><td><strong>Deriva de objectos ou equipamentos flutuantes</strong></td><td>Deslocamento de bóias, equipamentos ou artes flutuantes sob o campo superficial modelado.</td><td>Operadores offshore, equipas ambientais e científicas.</td><td>Plausível no cenário; não quantificada.</td><td>Moderada no vector modelado; baixa para trajectória real sem vento, leeway, mistura e validação.</td></tr>
-              <tr><td><strong>Exposição às ondas durante operações offshore</strong></td><td>O estado de agitação pode condicionar tarefas, dependendo da embarcação, orientação e procedimento.</td><td>Operadores marítimos e offshore.</td><td>Hs de 1,32 m no tempo válido; persistência não estimada.</td><td>Moderada para a estimativa offshore; baixa para segurança específica da embarcação/tarefa.</td></tr>
-              <tr><td><strong>Condições portuárias e costeiras</strong></td><td>Correntes, rebentação, canais e abrigo local podem diferir da grelha global.</td><td>Porto, navegação costeira, pesca artesanal e gestão costeira.</td><td>Não avaliada por estes dados.</td><td>Baixa: resolução global e ausência de bóias/ADCP locais.</td></tr>
+              <tr>
+                <td><strong>Agitação marítima e ondas adversas</strong><small>VHM0 modelada: 1,32 m no tempo válido de 12/12/2026 00:00 UTC; proveniência SE.</small></td>
+                <td>Ondas podem dificultar a navegação de pequenas embarcações, afectar operações no mar e contribuir para perda ou deslocamento de artes e equipamentos.</td>
+                <td>Pescadores artesanais, tripulações, embarcações, artes de pesca, operadores marítimos e offshore.</td>
+                <td><strong>Não estimada.</strong> Existe uma altura modelada para um instante, mas não há limiar de impacto validado por tipo de embarcação nem probabilidade de excedência calculada.</td>
+                <td><strong>Moderada a muito elevada, dependendo da exposição.</strong> Pode variar de perturbação da actividade e danos em equipamentos a acidentes graves, se as condições excederem a capacidade da embarcação.</td>
+                <td><strong>Moderada</strong> para o campo offshore modelado; <strong>baixa</strong> para condições junto à costa, rebentação e segurança de embarcações específicas. Faltam vento, observação local e características das embarcações.</td>
+              </tr>
+              <tr>
+                <td><strong>Correntes superficiais e deriva</strong><small>Corrente total modelada: 0,453 m/s no instante de referência; P95 da série: 0,564 m/s.</small></td>
+                <td>Transporte de objectos flutuantes, bóias, redes e outros equipamentos; possível alteração da localização de materiais à superfície.</td>
+                <td>Pescadores, proprietários de artes de pesca, equipas de investigação, operadores offshore e equipas ambientais.</td>
+                <td><strong>Não estimada.</strong> A corrente foi quantificada, mas não foi calculada a probabilidade de perda ou deslocamento de equipamento.</td>
+                <td><strong>Baixa a elevada, conforme o objecto e a operação.</strong> Pode produzir deslocamento localizado, perda de equipamento ou custos de recuperação; a magnitude espacial não foi simulada.</td>
+                <td><strong>Moderada</strong> para o vector modelado; <strong>baixa</strong> para trajectórias reais. Faltam vento, leeway, geometria dos objectos, mistura vertical e validação com drifters.</td>
+              </tr>
+              <tr>
+                <td><strong>Ventos fortes e tempestades</strong><small>Perigo meteorológico complementar; não integrado nos campos numéricos desta avaliação.</small></td>
+                <td>Redução da capacidade de controlo de embarcações, aumento da agitação marítima, danos em estruturas leves e interrupção de actividades costeiras.</td>
+                <td>Pescadores, tripulações, vendedores e processadores de pescado, operadores marítimos e comunidades costeiras.</td>
+                <td><strong>Não estimada nesta análise.</strong> Deve ser consultada a previsão e o aviso meteorológico em vigor do INAM.</td>
+                <td><strong>Moderada a muito elevada.</strong> A extensão pode ser localizada ou afectar várias comunidades e actividades, conforme a intensidade, duração e exposição.</td>
+                <td><strong>Não avaliada pelo núcleo oceanográfico actual.</strong> Faltam velocidade e rajadas de vento, pressão, precipitação e avisos associados ao período.</td>
+              </tr>
+              <tr>
+                <td><strong>Ciclones tropicais e perigos combinados</strong><small>Perigo regional documentado para a costa moçambicana; não há previsão de ciclone derivada dos dados de ondas/correntes usados.</small></td>
+                <td>Combinação de vento destrutivo, ondas, precipitação intensa, sobre-elevação meteorológica e cheias fluviais, com impactos em cascata.</td>
+                <td>Pescadores, comunidades costeiras, famílias, infra-estruturas, portos, locais de desembarque e cadeias de valor da pesca.</td>
+                <td><strong>Não estimada para o instante de referência.</strong> A existência de risco regional histórico não permite afirmar a probabilidade de um evento específico no período.</td>
+                <td><strong>Muito elevada em cenários severos.</strong> Pode abranger múltiplas comunidades, interromper meios de subsistência e provocar danos extensos em habitações e infra-estruturas.</td>
+                <td><strong>Contexto regional documentado;</strong> <strong>não avaliado prospectivamente</strong> pelo nosso modelo. Requer trajectória/intensidade do ciclone, vento, chuva, ondas, nível do mar e exposição.</td>
+              </tr>
+              <tr>
+                <td><strong>Sobre-elevação meteorológica e inundação costeira</strong><small>Perigo regional relevante para a baixa zona costeira da Beira.</small></td>
+                <td>Inundação de zonas baixas, erosão/galgamento costeiro, danos em habitações, estradas, instalações de pesca e locais de processamento.</td>
+                <td>Populações em zonas baixas, pescadores, mercados de peixe, infra-estruturas costeiras, serviços e ecossistemas.</td>
+                <td><strong>Não estimada.</strong> Não foram analisados nível do mar, maré meteorológica, elevação costeira nem previsão de inundação para o instante.</td>
+                <td><strong>Alta a muito elevada.</strong> Pode variar de inundação localizada a afectação extensa de áreas residenciais, acessos e infra-estruturas críticas.</td>
+                <td><strong>Baixa para este exercício.</strong> Faltam marégrafos, batimetria e topografia de alta resolução, vento, pressão, ondas costeiras, drenagem e dados de exposição.</td>
+              </tr>
+              <tr>
+                <td><strong>Chuva intensa e cheias fluviais/urbanas</strong><small>Perigo hidrometeorológico complementar, não representado pelas variáveis de ondas e correntes.</small></td>
+                <td>Inundação de bairros e acessos, isolamento de comunidades, danos em locais de desembarque e interrupção do transporte, processamento e venda de pescado.</td>
+                <td>Comunidades costeiras e ribeirinhas, pescadores, comerciantes, transportadores, infra-estruturas e serviços locais.</td>
+                <td><strong>Não estimada nesta análise.</strong> Requer previsão de precipitação, estado das bacias, caudais e avisos hidrológicos.</td>
+                <td><strong>Moderada a muito elevada.</strong> Pode ser localizada ou afectar extensas áreas e interromper cadeias de abastecimento e meios de subsistência.</td>
+                <td><strong>Não avaliada pelo núcleo oceanográfico actual.</strong> Faltam precipitação, níveis/caudais fluviais, drenagem urbana, topografia e informação de vulnerabilidade.</td>
+              </tr>
             </tbody>
           </table>
         </div>
-        <div class="note-panel"><strong>Leitura do risco.</strong> A aplicação mais defensável nesta fase é a sensibilização para a deriva superficial offshore e a necessidade de verificação cruzada do estado do mar. Não foram calculadas trajectórias de derrame, probabilidades de acidente nem limites regulamentares de risco.</div>
+
+        <div class="note-panel warning">
+          <strong>Como interpretar a probabilidade.</strong> “Não estimada” não significa probabilidade nula. Significa que os dados desta avaliação não permitem atribuir uma probabilidade fiável ao perigo ou ao impacto. As classes de severidade e magnitude indicam consequências potenciais, não danos observados nem um nível de alerta. A matriz de risco deve combinar a probabilidade do perigo com a exposição e a vulnerabilidade; as orientações da UNDRR recomendam que a probabilidade seja sustentada por previsão probabilística sempre que disponível.
+          <p><a href="https://www.humanitarianlibrary.org/sites/default/files/2024/02/Words%20into%20Action%20guidelines%20Multi-hazard%20early%20warning%20systems-Public-Review-Version.pdf" target="_blank" rel="noopener">UNDRR — Words into Action: A Guide to Multi-Hazard Early Warning Systems</a>.</p>
+        </div>
+
+        <h3 class="section-subtitle">Oportunidades identificadas</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Oportunidade</th><th>Aplicação para os sectores utilizadores</th><th>Condição necessária</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Informação pré-actividade para pescadores</strong></td><td>Contextualizar ondas e correntes antes das actividades de pesca e apoiar a consulta de avisos marítimos e meteorológicos.</td><td>Produto actualizado, localização e validade claras, articulado com INAM e Conselhos Comunitários de Pesca.</td></tr>
+              <tr><td><strong>Preparação multirriscos</strong></td><td>Relacionar estado do mar com ciclones, precipitação, cheias e inundação costeira para apoiar a preparação comunitária.</td><td>Integração de avisos oficiais, dados hidrológicos e informação de exposição/vulnerabilidade.</td></tr>
+              <tr><td><strong>Protecção de artes e equipamentos</strong></td><td>Identificar períodos e áreas onde a monitorização da deriva superficial merece atenção.</td><td>Vento observado, drifters e informação sobre os equipamentos; sem inferir trajectórias apenas do vector modelado.</td></tr>
+              <tr><td><strong>Planeamento de observações e gestão ambiental</strong></td><td>Priorizar campanhas, bóias, ADCP, marégrafos e estudos de transporte superficial.</td><td>Coordenação com instituições, utilizadores e programas de observação locais.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="note-panel">
+          <strong>Fontes oficiais para acompanhamento.</strong> O INAM disponibiliza avisos ao público sobre chuva intensa, vento forte, trovoadas e ciclones; a informação do sistema deve complementar, e não substituir, esses avisos. Para cheias, inundação e resposta a desastres, deve articular-se com o INGD e as autoridades competentes.
+          <p><a href="https://inam.gov.mz/produtos/aviso-para-o-publico/" target="_blank" rel="noopener">INAM — Aviso para o Público</a> · <a href="https://inam.gov.mz/servi%C3%A7os/previs%C3%A3o-do-tempo/" target="_blank" rel="noopener">INAM — Serviços de previsão</a> · <a href="https://ingd.gov.mz/" target="_blank" rel="noopener">INGD</a></p>
+        </div>
       </div>
     </section>
 
