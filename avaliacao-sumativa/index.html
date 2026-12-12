@@ -180,9 +180,9 @@
 
         <div class="note-panel"><strong>Períodos efectivamente utilizados.</strong> ERA5: 1/01/1991–31/12/2020 (262.992 registos horários). Ondas Copernicus: 8/12/2026 00:00–17/12/2026 00:00 UTC (73 tempos). Correntes: 8/12/2026 23:00–15/12/2026 23:00 UTC (169 tempos horários). A janela comum entre ondas e correntes é 9/12/2026 00:00–15/12/2026 21:00 UTC, com 56 tempos coincidentes de três em três horas.</div>
 
-        <h3 class="section-subtitle">Fluxo do sistema virtual</h3>
+        <h3 class="section-subtitle">Fluxo operacional previsto</h3>
         <div class="pipeline" aria-label="Fluxo de dados do sistema">
-          <div class="pipeline-step"><b>1 · Aquisição automática</b><span>Consulta programática dos serviços e APIs das fontes reconhecidas, com recolha periódica dos produtos NetCDF.</span></div>
+          <div class="pipeline-step"><b>1 · Aquisição por API</b><span>Consulta programática das fontes reconhecidas e recolha periódica de produtos NetCDF, a executar por fluxo agendado.</span></div>
           <div class="pipeline-step"><b>2 · Verificação</b><span>Metadados, unidades, coordenadas, cadência, valores ausentes e máscaras.</span></div>
           <div class="pipeline-step"><b>3 · Processamento</b><span>Python, xarray, pandas e cálculo de estatísticas e vectores.</span></div>
           <div class="pipeline-step"><b>4 · Interpretação</b><span>Diagnóstico, cenário, risco, confiança e limitações.</span></div>
