@@ -400,3 +400,10 @@ h1, h2, h3, p { margin-top: 0; }
   .data-feed-bar [data-feed-status] { flex-basis: calc(100% - 24px); }
   .data-feed-bar button { margin-left: 18px; }
 }
+
+.chart-data-note {
+  margin: -7px 0 14px;
+  color: #72838c;
+  font-size: 11px;
+  line-height: 1.5;
+}
