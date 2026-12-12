@@ -482,36 +482,81 @@
     <section class="content-section section-muted" id="melhoria">
       <div class="container">
         <div class="section-heading">
-          <div><p class="section-kicker">5.8 · FEEDBACK E MELHORIA CONTÍNUA</p><h2>Validação, indicadores e revisão do parecer</h2></div>
-          <p>O protótipo deve evoluir para um sistema rastreável e verificável, com observações locais e monitorização do desempenho dos dados e produtos publicados.</p>
+          <div><p class="section-kicker">5.8 · RETROALIMENTAÇÃO E MELHORIA CONTÍNUA</p><h2>Da informação oceanográfica à comunicação útil</h2></div>
+          <p>O sistema transforma os resultados do diagnóstico em produtos de informação que podem ser adaptados aos diferentes utilizadores e canais de comunicação. A melhoria contínua depende da validação local e do feedback dos futuros utilizadores.</p>
         </div>
+
+        <div class="snapshot-note">
+          <strong>Exemplo demonstrativo de produto de informação.</strong>
+          Síntese derivada dos produtos modelados para 12/12/2026 às 00:00 UTC, no ponto offshore de referência (20,0° S; 35,5° E). Trata-se de um exemplo académico de comunicação, não de um aviso actual nem de um alerta oficial.
+        </div>
+
         <div class="two-col">
           <div class="text-block">
-            <h3>Observações adicionais necessárias</h3>
+            <h3>Síntese técnica do estado do mar</h3>
             <ul>
-              <li>ADCP costeiro/offshore para validar componentes e perfis de velocidade;</li>
-              <li>bóia ondógrafo para Hs, período e direcção;</li>
-              <li>drifters superficiais para verificar transporte e trajectórias;</li>
-              <li>marégrafo para fase e amplitude da maré;</li>
-              <li>vento observado para estimar deriva e leeway;</li>
-              <li>batimetria de maior resolução nas zonas costeiras e portuárias.</li>
+              <li>Altura significativa das ondas: <strong>1,32 m</strong>.</li>
+              <li>Período médio espectral: <strong>5,35 s</strong>.</li>
+              <li>Ondas provenientes de sudeste, com propagação aproximada para noroeste.</li>
+              <li>Corrente superficial total modelada: <strong>0,453 m/s</strong>, para noroeste.</li>
+            </ul>
+            <p>Os valores caracterizam o campo modelado offshore no instante indicado. Não descrevem directamente a zona de rebentação, as condições junto à praia ou a segurança de uma embarcação específica.</p>
+          </div>
+          <div class="text-block">
+            <h3>Mensagem comunitária — linguagem simples</h3>
+            <p>“Na zona do mar ao largo da Beira, a informação modelada para 12 de Dezembro de 2026, às 00:00 UTC, indica ondas que chegam de sudeste, com altura significativa estimada em cerca de 1,3 metros. A corrente superficial estimada desloca-se para noroeste. Esta informação é apenas para a zona offshore e não indica se é seguro sair para pescar. Consulte os avisos do INAM e confirme as condições locais.”</p>
+            <p>Antes de qualquer divulgação real, a mensagem deve ser actualizada, validada quanto à sua localização e validade temporal e articulada com os avisos oficiais.</p>
+          </div>
+        </div>
+
+        <h3 class="section-subtitle">Adaptação do mesmo produto aos canais de comunicação</h3>
+        <div class="two-col">
+          <div class="note-panel">
+            <strong>Exemplo de SMS curto</strong>
+            <p>BEIRA OCEAN WATCH — Exemplo para 12/12/2026, 00h UTC: ao largo da Beira, modelo indica ondas vindas de SE (~1,3 m) e corrente para NW (~0,45 m/s). Informação offshore; não é aviso de segurança. Consulte o INAM.</p>
+          </div>
+          <div class="note-panel">
+            <strong>Exemplo de mensagem para rádio comunitária</strong>
+            <p>“Informação do estado do mar ao largo da Beira, válida para o instante indicado: os produtos modelados apontam ondas provenientes de sudeste, com altura significativa próxima de 1,3 metros, e corrente superficial para noroeste. Esta informação não é um aviso de segurança. Para decidir sobre actividades no mar, acompanhe os avisos do INAM e as orientações locais.”</p>
+          </div>
+        </div>
+        <div class="note-panel warning">
+          <strong>Limite de comunicação:</strong> a mensagem acima é uma demonstração baseada num instante de referência passado do exercício. Não deve ser retransmitida como aviso em vigor. Para comunicar riscos de vento forte, tempestade, ciclone ou inundação, é necessário utilizar a informação meteorológica, hidrológica e costeira actualizada e os avisos oficiais.
+        </div>
+
+        <h3 class="section-subtitle">Retroalimentação e validação a desenvolver</h3>
+        <div class="two-col">
+          <div class="text-block">
+            <h3>Feedback dos utilizadores</h3>
+            <p>Após um teste-piloto com pescadores, associações locais, mulheres envolvidas na cadeia de valor da pesca, autoridades e utilizadores técnicos, o sistema deverá recolher feedback sobre a clareza, a relevância, a confiança e a utilidade das mensagens. A compreensão deverá ser testada com perguntas simples, entrevistas e discussão comunitária, respeitando as línguas e os canais preferidos em cada local.</p>
+          </div>
+          <div class="text-block">
+            <h3>Validação local futura</h3>
+            <p>A comparação com observações independentes deverá incluir bóia ondógrafo para ondas, ADCP para correntes, drifters para transporte superficial, marégrafo para nível do mar e estação meteorológica para vento e precipitação. Estas medições ainda não foram recolhidas para validar os resultados desta avaliação.</p>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="text-block">
+            <h3>Indicadores de sucesso</h3>
+            <ul>
+              <li>Percentagem de dados válidos e disponibilidade dos produtos.</li>
+              <li>Viés, MAE e RMSE para variáveis escalares; erro vectorial e angular para correntes e direcções.</li>
+              <li>Compreensão das mensagens e adequação da língua e do canal.</li>
+              <li>Utilidade percebida e decisões apoiadas, documentadas através do feedback dos utilizadores.</li>
             </ul>
           </div>
           <div class="text-block">
-            <h3>Indicadores de desempenho</h3>
+            <h3>Quando rever a informação</h3>
             <ul>
-              <li>percentagem de ciclos de dados processados com sucesso;</li>
-              <li>latência entre disponibilização da fonte e actualização do website;</li>
-              <li>percentagem de valores válidos e falhas de controlo de qualidade;</li>
-              <li>viés, MAE e RMSE perante observações in situ;</li>
-              <li>erro vectorial para correntes e erro angular circular para direcção;</li>
-              <li>feedback dos utilizadores e utilidade para decisões documentadas.</li>
+              <li>Quando novos produtos ou observações alterarem materialmente o diagnóstico.</li>
+              <li>Quando observações locais contradisserem os resultados modelados.</li>
+              <li>Perante avisos oficiais, eventos extremos ou mudanças relevantes nas condições costeiras.</li>
+              <li>Quando forem detectadas falhas, atrasos ou alterações nos dados e metadados.</li>
             </ul>
           </div>
         </div>
-        <div class="note-panel"><strong>Quando rever o parecer:</strong> após novos ciclos de produto com alterações relevantes; quando observações in situ contradisserem materialmente o diagnóstico; perante avisos oficiais de tempo severo; perante falhas, atrasos ou mudanças de metadados; ou quando surgir informação sobre a embarcação, equipamento ou operação concreta.</div>
-        <h3 class="section-subtitle">Evolução técnica proposta</h3>
-        <p>Para passar de actualização manual a periódica, propõe-se aquisição programática via Copernicus Marine Toolbox/API, execução agendada (por exemplo, GitHub Actions), processamento e controlo de qualidade automáticos e publicação de indicadores/ficheiros derivados. Esta automatização não está implementada nesta versão. As credenciais devem ser guardadas como segredos e a frequência de execução deve respeitar a cadência real de disponibilização de cada produto.</p>
+        <div class="note-panel"><strong>Estado actual:</strong> esta avaliação apresenta um produto demonstrativo derivado de dados reais de modelação. O feedback de utilizadores, a validação in situ e a distribuição efectiva por SMS ou rádio ainda não foram realizados. A automatização da aquisição e publicação é uma melhoria técnica possível, mas não constitui uma funcionalidade implementada nem uma exigência explícita do ponto 5.8.</div>
       </div>
     </section>
 
