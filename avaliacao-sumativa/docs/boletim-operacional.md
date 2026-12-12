@@ -16,13 +16,31 @@ O instante de 12/12/2026 00:00 UTC é um tempo válido existente nos produtos de
 
 A confiança é moderada na descrição do campo modelado à escala offshore e baixa para trajectórias reais de objectos, condições portuárias/costeiras e decisões de segurança de uma embarcação ou tarefa específica.
 
-## Triagem qualitativa de riscos
+## Avaliação multirriscos
 
-| Processo | Possível consequência | Plausibilidade | Confiança |
-|---|---|---|---|
-| Deriva de objectos/equipamentos flutuantes | Deslocamento de bóias, equipamento ou artes flutuantes | Plausível no cenário; não quantificada | Moderada no vector modelado; baixa na trajectória real sem vento/leeway e validação |
-| Exposição às ondas em operação offshore | O estado de agitação pode condicionar uma tarefa | Hs de 1,32 m no tempo válido; persistência não estimada | Moderada para estimativa offshore; baixa para segurança específica |
-| Condições portuárias e costeiras | Correntes, rebentação, canais e abrigo locais podem diferir da grelha global | Não avaliada neste estudo | Baixa, sem observações locais e com resolução global |
+A matriz diferencia o estado oceanográfico representado pelos produtos e os perigos meteorológicos/hidrológicos que não foram avaliados quantitativamente neste exercício.
+
+| Perigo | Elementos potencialmente afectados | Probabilidade no cenário | Severidade / magnitude potencial | Confiança |
+|---|---|---|---|---|
+| Ondas adversas | Pescadores, pequenas embarcações, artes de pesca e operadores offshore | Não estimada; Hs de 1,32 m é valor modelado, não probabilidade de impacto | Moderada a muito elevada, conforme embarcação, exposição, vento e condições locais | Moderada para campo offshore; baixa para segurança específica |
+| Correntes e deriva superficial | Pescadores, redes, bóias e equipamentos flutuantes | Não estimada; não foi calculada probabilidade de perda ou deslocamento | Baixa a elevada, dependendo do objecto e da operação | Moderada para vector modelado; baixa para trajectória real |
+| Ventos fortes e tempestades | Pescadores, tripulações, comunidades costeiras e operações marítimas | Não estimada; requer previsão e avisos do INAM | Moderada a muito elevada, conforme intensidade e exposição | Não avaliada pelos dados oceanográficos usados |
+| Ciclones tropicais | Comunidades, pescadores, portos, infra-estruturas e cadeias de valor da pesca | Não estimada para 12/12/2026; risco regional histórico não é previsão de evento | Muito elevada em cenários severos, com possíveis impactos multi-sectoriais | Contexto regional documentado; não avaliado prospectivamente |
+| Sobre-elevação meteorológica / inundação costeira | Populações em zonas baixas, locais de desembarque, habitações e estradas | Não estimada; faltam nível do mar, maré meteorológica e topografia | Alta a muito elevada, dependendo da extensão da inundação | Baixa no sistema actual |
+| Chuva intensa e cheias fluviais/urbanas | Comunidades, acessos, pescadores, mercados e transporte de pescado | Não estimada; requer precipitação, caudais e avisos hidrológicos | Moderada a muito elevada, com possível interrupção de acessos e meios de subsistência | Não avaliada pelos dados oceanográficos usados |
+
+**Interpretação:** “não estimada” não significa probabilidade nula. A matriz não dispõe de previsão probabilística, limiares de impacto por actividade nem dados completos de exposição e vulnerabilidade. As classes de severidade/magnitude são potenciais e qualitativas, não danos observados ou níveis de alerta.
+
+A região tem exposição documentada a perigos ciclónicos e de sobre-elevação meteorológica. O perfil de risco do Banco Mundial identifica Sofala entre as províncias mais afectadas por storm surge; o INAM publica avisos ao público sobre chuva intensa, vento forte, trovoadas e ciclones; e o INGD documenta a necessidade de avaliação integrada de inundações na cidade da Beira. Estas fontes contextualizam o perigo regional, mas não determinam a probabilidade no instante seleccionado.
+
+### Oportunidades
+
+- **Pescadores e Conselhos Comunitários de Pesca:** contextualizar ondas e correntes em articulação com avisos do INAM e condições locais.
+- **Protecção de artes e equipamentos:** planear observações de deriva superficial, sem inferir trajectórias apenas do vector modelado.
+- **Preparação comunitária:** integrar informação oceânica com avisos meteorológicos, dados hidrológicos e informação de exposição costeira.
+- **Investigação e gestão ambiental:** orientar a instalação/uso de bóias, ADCP, drifters e marégrafos e melhorar a cobertura observacional.
+
+Fontes complementares: [INAM — Aviso para o Público](https://inam.gov.mz/produtos/aviso-para-o-publico/); [INGD — Plano Anual de Contingência 2025–2026](https://ingd.gov.mz/wp-content/uploads/2025/10/PC-2025-26-CM.pdf); [World Bank / GFDRR — Disaster Risk Profile: Mozambique](https://documents.worldbank.org/curated/en/845611574234249644/pdf/Disaster-Risk-Profile-Mozambique.pdf); [UNDRR — Words into Action: Multi-Hazard Early Warning Systems](https://www.humanitarianlibrary.org/sites/default/files/2024/02/Words%20into%20Action%20guidelines%20Multi-hazard%20early%20warning%20systems-Public-Review-Version.pdf).
 
 ## Parecer operacional
 
