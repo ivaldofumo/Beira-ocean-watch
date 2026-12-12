@@ -333,6 +333,80 @@
           </figure>
         </div>
       </div>
+
+        <h3 class="section-subtitle">Interpretação física dos padrões observados</h3>
+        <div class="two-col">
+          <div class="text-block">
+            <h3>Geração, propagação e distribuição das ondas</h3>
+            <p>As ondas de gravidade são geradas pela transferência de energia do vento para a superfície do mar. A sua evolução depende da velocidade do vento, da duração da sua actuação e do <em>fetch</em> (extensão da superfície sobre a qual o vento sopra). Quando se afastam da região de geração, as ondas podem propagar-se como <em>swell</em>, mantendo energia mesmo quando o vento local já não sopra na mesma direcção.</p>
+            <p>O ERA5 <code>swh</code> e o Copernicus <code>VHM0</code> representam a altura significativa combinada do campo de ondas, sem separar nesta análise as componentes de ondas de vento e <em>swell</em>. Por isso, a predominância de proveniência de sudeste (54,5% no ERA5) descreve a direcção mais frequente de chegada das ondas, mas não identifica a direcção do vento gerador nem a localização da fonte de <em>swell</em>. A direcção de proveniência é também diferente da direcção de propagação: ondas provenientes de SE propagam-se aproximadamente para NW, antes de eventuais alterações por refração e transformação em águas rasas.</p>
+          </div>
+          <div class="text-block">
+            <h3>Média, percentis e sazonalidade</h3>
+            <p>A Hs média ERA5 (1,21 m) é superior à mediana (1,10 m), enquanto o P95 atinge 2,11 m. Este conjunto mostra que existem estados de mar na parte superior da distribuição que não ficam bem representados pela média isolada. O P95 é um percentil de estados de mar horários; não representa a altura máxima de uma onda individual.</p>
+            <p>A média sazonal mais elevada ocorre na Primavera austral (SON: 1,25 m), enquanto o P95 mais elevado ocorre no Inverno (JJA: 2,20 m). A diferença indica que a estação com maior média não é necessariamente a estação com os estados de mar mais elevados na cauda da distribuição. Não foi aplicado teste de significância nem foram integrados campos de vento e partições espectrais; portanto, não se atribui esta diferença a um mecanismo atmosférico específico.</p>
+          </div>
+        </div>
+
+        <div class="note-panel">
+          <strong>Comparação com literatura regional.</strong>
+          Sitoe, Hoguane e Haddout (2023), utilizando dados semanais de 2019–2021 em quadrículas costeiras seleccionadas do Canal de Moçambique, reportaram para a área de Beira uma Hs média próxima de 1,8 ± 0,6 m e ondas geralmente mais elevadas no Inverno austral. Este resultado oferece contexto regional, mas não constitui validação directa do nosso ERA5: diferem a fonte, o período, a amostragem e a extensão espacial (área costeira de vários graus versus um ponto de grelha ERA5 de 0,5°). A diferença justifica comparação futura com observações locais e produtos de maior resolução, não a substituição dos valores calculados neste projecto.
+          <a href="https://doi.org/10.2166/wcc.2022.475" target="_blank" rel="noopener">Sitoe et al. (2023), Journal of Water and Climate Change.</a>
+        </div>
+
+        <div class="two-col">
+          <div class="text-block">
+            <h3>Evolução recente do campo de ondas</h3>
+            <p>No produto Copernicus, a Hs varia entre 0,81 e 1,64 m, com máximo em 11/12 às 00:00 UTC e mínimo em 14/12 às 09:00 UTC. A subida até 11 de Dezembro e a redução posterior representam a evolução do campo modelado no ponto de referência. Podem reflectir alterações no forçamento do vento e/ou a passagem de sistemas de <em>swell</em>, mas a análise não permite distinguir essas contribuições porque não foram extraídas variáveis de vento nem as partições espectrais <code>_WW</code> e <code>_SW</code>.</p>
+            <p>A direcção média de proveniência roda de valores próximos de 141° no início para cerca de 112–117° na parte final da janela, ou seja, de um quadrante mais próximo de SE para ESE. Esta mudança caracteriza a rotação do campo direccional modelado; não identifica, por si só, o sistema meteorológico responsável.</p>
+          </div>
+          <div class="text-block">
+            <h3>Período de onda: cuidado na comparação</h3>
+            <p>O período médio <code>mwp</code> do ERA5 (6,39 s) e o período <code>VTM02</code> do Copernicus (4,76 s) não devem ser tratados como a mesma métrica. O VTM02 é calculado a partir dos momentos espectrais 0 e 2 e é próximo do período de zero-upcrossing. Assim, a diferença numérica entre 6,39 s e 4,76 s não demonstra, por si só, que as ondas ficaram temporalmente mais curtas; também reflecte definições espectrais e janelas de amostragem diferentes.</p>
+            <p>Para distinguir mar local e <em>swell</em>, seria necessário analisar variáveis particionadas do espectro, como <code>VHM0_WW</code>, <code>VHM0_SW1</code> e respectivos períodos e direcções.</p>
+          </div>
+        </div>
+
+        <h3 class="section-subtitle">Circulação superficial no Banco de Sofala</h3>
+        <div class="two-col">
+          <div class="text-block">
+            <h3>O significado das componentes SMOC</h3>
+            <p>O produto Copernicus SMOC (<em>Surface and Merged Ocean Currents</em>) combina três contribuições vectoriais: circulação oceânica geral (<code>uo</code>, <code>vo</code>), correntes de maré (<code>utide</code>, <code>vtide</code>) e deriva de Stokes associada às ondas (<code>vsdx</code>, <code>vsdy</code>). A velocidade total é obtida pela soma das componentes zonal e meridional, e não pela soma aritmética das suas magnitudes.</p>
+            <p>No instante de referência, as magnitudes são 0,149 m/s para a componente oceânica, 0,437 m/s para a maré e 0,043 m/s para Stokes; o módulo da velocidade superficial total é 0,453 m/s. A maré é a maior contribuição individual nesse instante. Na janela horária completa, as médias das magnitudes foram 0,178, 0,278 e 0,071 m/s, respectivamente. Estes resultados descrevem apenas a janela analisada e não demonstram dominância permanente da maré durante todo o ano.</p>
+          </div>
+          <div class="text-block">
+            <h3>Importância das marés na região</h3>
+            <p>O Banco de Sofala é uma plataforma continental larga e pouco profunda, com marés fortes. Chevane et al. (2016), usando o modelo ROMS, estimaram correntes barotrópicas de maré de aproximadamente 0,4–0,7 m/s durante marés vivas na região central do Banco e descreveram elipses de maré orientadas transversalmente à plataforma, bem como efeitos na mistura vertical e na formação de frentes de maré.</p>
+            <p>A componente de maré de 0,437 m/s obtida no nosso instante é da mesma ordem de grandeza, mas esta proximidade não é validação: são diferentes períodos, posições, configurações do modelo, profundidades e condições de maré. A comparação serve para mostrar que a magnitude calculada é fisicamente plausível no contexto regional, não para demonstrar precisão local.</p>
+            <a href="https://doi.org/10.2989/1814232X.2016.1236039" target="_blank" rel="noopener">Chevane et al. (2016), African Journal of Marine Science.</a>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="text-block">
+            <h3>Circulação regional e variabilidade espacial</h3>
+            <p>A circulação no Banco de Sofala resulta da combinação de correntes costeiras, marés e processos de maior escala no Canal de Moçambique. A literatura descreve uma corrente superficial costeira predominantemente para norte, presumivelmente associada aos ventos predominantes de sudeste, enquanto vórtices que se propagam para sul ao largo podem modular a circulação da plataforma e a dispersão de plumas fluviais.</p>
+            <p>Estudos de modelação mostram que a influência de vórtices depende da sua intensidade e proximidade da plataforma; em algumas configurações podem alterar a direcção das correntes e das plumas. Contudo, a circulação média modelada ao largo de Beira foi descrita como relativamente fraca e menos sensível à actividade desses vórtices do que outras partes do Banco. Assim, um vector instantâneo para NW no nosso ponto offshore não deve ser interpretado como a corrente costeira regional ou como a direcção persistente do transporte em toda a área.</p>
+            <a href="https://doi.org/10.1016/j.jmarsys.2018.05.001" target="_blank" rel="noopener">Malauene et al. (2018), Journal of Marine Systems.</a>
+          </div>
+          <div class="text-block">
+            <h3>Deriva de Stokes e transporte superficial</h3>
+            <p>A deriva de Stokes é uma velocidade média associada ao movimento orbital assimétrico das partículas sob ondas progressivas; à superfície, tende a actuar na direcção de propagação das ondas e diminui rapidamente com a profundidade. A inclusão desta componente torna o SMOC mais adequado à representação da deriva superficial do que a utilização isolada da circulação oceânica Euleriana.</p>
+            <p>Mesmo assim, o vector SMOC não é a trajectória garantida de uma rede, bóia ou embarcação. A trajectória real também depende do vento directo sobre o objecto (<em>leeway</em>), mistura turbulenta, profundidade de imersão, geometria do objecto e interacções onda-corrente que não são integralmente resolvidas por uma soma simples de componentes. A utilização de correntes de superfície e Stokes em simulações lagrangianas exige, portanto, cautela e validação específica.</p>
+            <a href="https://doi.org/10.5194/os-21-217-2025" target="_blank" rel="noopener">Rühs et al. (2025), Ocean Science.</a>
+          </div>
+        </div>
+
+        <div class="note-panel warning">
+          <strong>Síntese integrada e limite da inferência.</strong>
+          Às 00:00 UTC de 12/12/2026, as ondas provinham de 135,4° (SE) e propagavam-se aproximadamente para 315,4° (NW); a velocidade superficial total deslocava-se para 312,8° (NW). A diferença angular de cerca de 2,6° descreve um alinhamento cinemático instantâneo, não prova acoplamento dinâmico nem causalidade. A correlação exploratória entre Hs e magnitude da velocidade total nos 56 tempos coincidentes foi r ≈ 0,07, uma associação linear fraca na amostra curta. Sem campos de vento, espectros particionados, séries mais longas e observações in situ, não é possível atribuir os padrões a um mecanismo único.
+        </div>
+
+        <div class="note-panel">
+          <strong>Referência adicional sobre os mecanismos de ondas.</strong>
+          A documentação do Copernicus Marine explica que o campo total de ondas combina sistemas de ondas de vento e <em>swell</em>, e que a separação em partições é necessária quando se pretende identificar a contribuição de cada sistema.
+          <a href="https://help.marine.copernicus.eu/en/articles/6175153-how-to-describe-wave-height-period-and-direction-parameters" target="_blank" rel="noopener">Copernicus Marine — Wave height, period and direction parameters.</a>
+        </div>
     </section>
 
 
