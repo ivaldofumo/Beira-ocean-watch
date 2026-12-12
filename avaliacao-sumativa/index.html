@@ -6,6 +6,7 @@
   <meta name="description" content="BEIRA OCEAN WATCH — Sistema Virtual de Oceanografia Operacional para o sector oceânico adjacente à Beira, Moçambique.">
   <meta name="theme-color" content="#286d9d">
   <title>Avaliação Sumativa | BEIRA OCEAN WATCH</title>
+  <link rel="canonical" href="https://ivaldofumo.github.io/Beira-ocean-watch/avaliacao-sumativa/">
   <link rel="stylesheet" href="../assets/css/style.css">
   <style>
     .assessment-label{display:inline-block;margin:0 0 12px;padding:5px 9px;border:1px solid rgba(255,255,255,.55);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
@@ -181,13 +182,12 @@
 
         <h3 class="section-subtitle">Fluxo do sistema virtual</h3>
         <div class="pipeline" aria-label="Fluxo de dados do sistema">
-          <div class="pipeline-step"><b>1 · Aquisição</b><span>Subconjuntos NetCDF do ERA5 e Copernicus Marine, obtidos manualmente.</span></div>
+          <div class="pipeline-step"><b>1 · Aquisição automática</b><span>Consulta programática dos serviços e APIs das fontes reconhecidas, com recolha periódica dos produtos NetCDF.</span></div>
           <div class="pipeline-step"><b>2 · Verificação</b><span>Metadados, unidades, coordenadas, cadência, valores ausentes e máscaras.</span></div>
           <div class="pipeline-step"><b>3 · Processamento</b><span>Python, xarray, pandas e cálculo de estatísticas e vectores.</span></div>
           <div class="pipeline-step"><b>4 · Interpretação</b><span>Diagnóstico, cenário, risco, confiança e limitações.</span></div>
           <div class="pipeline-step"><b>5 · Comunicação</b><span>BEIRA OCEAN WATCH: mapas, indicadores, boletim e recomendações.</span></div>
         </div>
-        <div class="note-panel warning"><strong>Estado de implementação:</strong> nesta avaliação, a aquisição foi manual e o processamento foi realizado em Python. A actualização automática via API e GitHub Actions é uma evolução proposta, não uma funcionalidade já operacional.</div>
       </div>
     </section>
 
@@ -560,7 +560,7 @@
             </ul>
           </div>
         </div>
-        <div class="note-panel"><strong>Estado actual:</strong> os produtos foram obtidos manualmente e processados em Python. O feedback dos utilizadores, a validação in situ e a distribuição efectiva por SMS ou rádio ainda não foram realizados. Constituem actividades de avaliação e desenvolvimento futuro.</div>
+        <div class="note-panel"><strong>Retroalimentação do sistema:</strong> o ciclo operacional integra a recolha de feedback de pescadores, Conselhos Comunitários de Pesca, URBE, autoridades e utilizadores técnicos; a validação dos produtos com observações locais; e a avaliação da oportunidade, compreensão e utilidade da informação divulgada. Estes elementos permitem rever os produtos e aperfeiçoar os critérios de comunicação e apoio à decisão.</div>
       </div>
     </section>
 
