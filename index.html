@@ -169,7 +169,10 @@
               <p class="section-kicker">RESULTADOS DA REANÁLISE</p>
               <h3 id="era5-results-title">Condições de ondas no ponto de referência</h3>
             </div>
-            <p>ERA5 horário · 1991–2020 · 262.992 registos · coordenadas: 20,0° S, 35,5° E</p>
+          <div class="data-feed-bar" role="status" aria-live="polite">
+            <span class="feed-dot" aria-hidden="true"></span>
+            <span data-feed-status>Os gráficos serão carregados a partir dos CSV publicados no repositório.</span>
+            <button type="button" data-reload-charts>Actualizar gráficos</button>
           </div>
 
           <div class="result-metrics" aria-label="Estatísticas principais de ERA5">
@@ -183,18 +186,21 @@
             <figure class="analysis-figure">
               <a href="outputs/analise-01-era5/fig01_climatologia_mensal_Hs.png" target="_blank" rel="noopener" aria-label="Abrir gráfico de climatologia mensal de Hs em tamanho completo">
                 <img src="outputs/analise-01-era5/fig01_climatologia_mensal_Hs.png" alt="Gráfico da média mensal e do percentil 90 da altura significativa das ondas no período 1991–2020" loading="lazy">
+                <svg class="data-driven-chart" id="chart-era5-monthly" viewBox="0 0 720 340" role="img" aria-label="Gráfico dinâmico de climatologia mensal da altura significativa e percentil 90" hidden></svg>
               </a>
               <figcaption><strong>Climatologia mensal da altura significativa (Hs).</strong> Compara a média mensal com o percentil 90, permitindo distinguir o comportamento médio dos estados de mar mais elevados.</figcaption>
             </figure>
             <figure class="analysis-figure">
               <a href="outputs/analise-01-era5/fig02_variabilidade_interanual_Hs.png" target="_blank" rel="noopener" aria-label="Abrir gráfico de variabilidade interanual de Hs em tamanho completo">
                 <img src="outputs/analise-01-era5/fig02_variabilidade_interanual_Hs.png" alt="Gráfico da média anual e do percentil 95 anual da altura significativa das ondas de 1991 a 2020" loading="lazy">
+                <svg class="data-driven-chart" id="chart-era5-annual" viewBox="0 0 720 340" role="img" aria-label="Gráfico dinâmico de variabilidade interanual das ondas" hidden></svg>
               </a>
               <figcaption><strong>Variabilidade interanual da altura significativa (Hs).</strong> Apresenta a média anual e o percentil 95 anual. A figura é descritiva e não representa, por si só, um teste de tendência.</figcaption>
             </figure>
             <figure class="analysis-figure analysis-figure-wide">
               <a href="outputs/analise-01-era5/fig03_frequencia_direccao_ondas.png" target="_blank" rel="noopener" aria-label="Abrir gráfico de frequência direccional das ondas em tamanho completo">
                 <img src="outputs/analise-01-era5/fig03_frequencia_direccao_ondas.png" alt="Diagrama polar da frequência da direcção média das ondas por 16 sectores cardeais e colaterais" loading="lazy">
+                <svg class="data-driven-chart" id="chart-era5-rose" viewBox="0 0 720 340" role="img" aria-label="Rosa direccional dinâmica das ondas por 16 sectores" hidden></svg>
               </a>
               <figcaption><strong>Frequência da direcção média das ondas por sector.</strong> Convenção meteorológica de proveniência: 0° = Norte e 90° = Este; os sectores indicam de onde vêm as ondas.</figcaption>
             </figure>
@@ -268,30 +274,31 @@
             <div class="result-metric"><span>Direcção média circular</span><strong>127,2°</strong><small>VMDR · aproximadamente ESE</small></div>
           </div>
 
-          <div class="analysis-figure-grid">
-            <figure class="analysis-figure analysis-figure-wide">
+          <div class="analysis-figure-grid copernicus-figure-grid">
+            <figure class="analysis-figure analysis-figure-timeseries">
               <a href="outputs/analise-02-copernicus/fig01_serie_temporal_ponto_referencia.png" target="_blank" rel="noopener" aria-label="Abrir série temporal dos parâmetros de onda">
                 <img src="outputs/analise-02-copernicus/fig01_serie_temporal_ponto_referencia.png" alt="Séries temporais de VHM0, VTM02 e VMDR no ponto 20 graus sul e 35,5 graus este, entre 8 e 17 de Dezembro de 2026" loading="lazy">
+                <svg class="data-driven-chart" id="chart-cmems-series" viewBox="0 0 720 380" role="img" aria-label="Série temporal dinâmica de altura, período e direcção das ondas do Copernicus Marine" hidden></svg>
               </a>
-              <figcaption><strong>Evolução temporal dos parâmetros de onda no ponto de referência.</strong> Séries de três em três horas para altura significativa, período médio espectral e direcção média de proveniência.</figcaption>
+              <figcaption><strong>Evolução temporal dos parâmetros de onda no ponto de referência.</strong> Séries de três em três horas, carregadas do CSV publicado.</figcaption>
             </figure>
             <figure class="analysis-figure">
               <a href="outputs/analise-02-copernicus/fig02_mapa_VHM0_2026120800.png" target="_blank" rel="noopener" aria-label="Abrir mapa de altura significativa das ondas em 8 de Dezembro">
                 <img src="outputs/analise-02-copernicus/fig02_mapa_VHM0_2026120800.png" alt="Mapa da altura significativa das ondas no início da janela, 8 de Dezembro de 2026 às 00 UTC" loading="lazy">
               </a>
-              <figcaption><strong>Início da janela — 8 de Dezembro, 00:00 UTC.</strong> Distribuição espacial de VHM0 na área seleccionada.</figcaption>
+              <figcaption><strong>8 Dez · 00:00 UTC.</strong> Distribuição espacial de VHM0 no início da janela.</figcaption>
             </figure>
             <figure class="analysis-figure">
               <a href="outputs/analise-02-copernicus/fig03_mapa_VHM0_2026121200.png" target="_blank" rel="noopener" aria-label="Abrir mapa de altura significativa das ondas em 12 de Dezembro">
                 <img src="outputs/analise-02-copernicus/fig03_mapa_VHM0_2026121200.png" alt="Mapa da altura significativa das ondas em 12 de Dezembro de 2026 às 00 UTC" loading="lazy">
               </a>
-              <figcaption><strong>Tempo intermédio — 12 de Dezembro, 00:00 UTC.</strong> Distribuição espacial de VHM0 durante a janela.</figcaption>
+              <figcaption><strong>12 Dez · 00:00 UTC.</strong> Distribuição espacial de VHM0 no instante de referência.</figcaption>
             </figure>
-            <figure class="analysis-figure analysis-figure-wide">
+            <figure class="analysis-figure">
               <a href="outputs/analise-02-copernicus/fig04_mapa_VHM0_2026121700.png" target="_blank" rel="noopener" aria-label="Abrir mapa de altura significativa das ondas em 17 de Dezembro">
                 <img src="outputs/analise-02-copernicus/fig04_mapa_VHM0_2026121700.png" alt="Mapa da altura significativa das ondas no último tempo disponível, 17 de Dezembro de 2026 às 00 UTC" loading="lazy">
               </a>
-              <figcaption><strong>Último tempo válido — 17 de Dezembro, 00:00 UTC.</strong> Distribuição espacial de VHM0 no final da janela temporal seleccionada.</figcaption>
+              <figcaption><strong>17 Dez · 00:00 UTC.</strong> Distribuição espacial de VHM0 no último tempo válido.</figcaption>
             </figure>
           </div>
 
@@ -397,5 +404,6 @@
   </footer>
 
   <script src="assets/js/main.js"></script>
+  <script src="assets/js/data-charts.js"></script>
 </body>
 </html>
