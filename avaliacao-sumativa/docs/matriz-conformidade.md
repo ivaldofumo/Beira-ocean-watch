@@ -10,7 +10,7 @@
 | 5.6 Parecer operacional | Parecer para o instante de referência, confiança e recomendações | Coberto; sem go/no-go |
 | 5.7 Apoio à decisão | Utilizadores marítimos, portuários, offshore, ambientais e científicos | Coberto com limites de utilização |
 | 5.8 Feedback e melhoria | Observações adicionais, métricas de validação, indicadores e gatilhos de revisão | Coberto como plano; validação in situ ainda não realizada |
-| 5.9 Limitações e responsabilidade | Resolução, máscaras, dados modelados, ausência de observações e limites de lead time | Coberto |
+| 5.9 Limitações e responsabilidade | Limitações ERA5/Copernicus, cobertura temporal e espacial, máscaras, ausência de validação in situ, limitações estatísticas e de previsão; condições que podem alterar ondas, correntes, exposição e riscos; responsabilidade de utilização | Desenvolvido; permanece sem validação local e sem integração numérica de meteorologia, hidrologia e inundação costeira |
 | Apresentação oral (10–12 min) | Sequência sugerida: problema, sistema, diagnóstico, cenário, risco, parecer, decisões e limitações | Narrativa a ensaiar |
 
 ## Afirmações que devem ser evitadas
