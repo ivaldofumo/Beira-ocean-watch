@@ -83,13 +83,56 @@ A documentação do Banco Mundial identifica a província de Sofala entre as ár
 
 A magnitude indicada na matriz é potencial e qualitativa; não representa danos medidos nem uma estimativa monetária ou populacional. A probabilidade não foi calculada para os perigos meteorológicos e costeiros porque as variáveis, as previsões probabilísticas e os dados de exposição necessários não fazem parte da análise actual. A matriz não constitui um aviso oficial nem uma decisão de segurança.
 
-## 8. Limitações e validação necessária
+## 8. Limitações e responsabilidade técnica
 
-Os produtos são saídas de modelos/reanálise e não medições locais. Não existem observações in situ no ponto. Os ficheiros de análise/previsão contêm tempos válidos, mas não uma referência separada da inicialização da corrida nem lead time; por isso não se avaliou skill por prazo.
+### 8.1 Limitações dos dados
 
-A resolução global não resolve canais portuários, rebentação, abrigo costeiro, drenagem urbana ou resposta local à inundação. A avaliação de ciclones e inundação requer integração de vento, pressão, precipitação, nível do mar, maré meteorológica, caudais fluviais, batimetria, topografia e dados de exposição/vulnerabilidade.
+**ERA5 — ondas.** A série de 1991–2020 é uma reanálise modelada e não uma medição directa no ponto. Os parâmetros de ondas utilizados foram tratados na grelha de 0,5°, adequada ao enquadramento histórico regional, mas insuficiente para resolver processos costeiros detalhados, rebentação, canais, abrigo e condições dentro do porto.
 
-A validação futura deverá integrar bóia ondógrafo, ADCP, drifters superficiais, marégrafo, vento observado e batimetria de maior resolução. Recomenda-se comparar viés, MAE e RMSE para variáveis escalares, erro vectorial para correntes e erro angular circular para direcções.
+**Copernicus Marine — ondas.** O produto global MFWAM tem resolução horizontal nominal de 0,083° (cerca de 8–9 km) e disponibiliza parâmetros de onda em tempos de três em três horas. A resolução global não representa pormenores de batimetria, transformação junto à costa, rebentação ou abrigo local. O ficheiro utilizado contém 73 tempos válidos de 8 a 17 de Dezembro de 2026.
+
+**Copernicus Marine — correntes.** O conjunto de correntes superficiais horárias tem resolução nominal de 0,083° e profundidade representativa de aproximadamente 0,494 m. Não descreve toda a estrutura vertical nem substitui medições de correntes junto ao fundo, em canais ou em zonas costeiras rasas. A grelha contém máscaras: no instante de referência, 417 de 600 células de correntes e 425 de 625 células de ondas eram válidas. As restantes células foram preservadas como mascaradas, e não tratadas como valores zero.
+
+**Cobertura temporal e espacial.** A integração ondas–correntes utiliza 56 tempos comuns de três em três horas, entre 9 e 15 de Dezembro de 2026, num domínio regional e num ponto de referência offshore. Esta amostra curta não representa, por si só, a variabilidade sazonal ou interanual das correntes nem as condições de todas as zonas da costa da Beira.
+
+### 8.2 Limitações metodológicas
+
+- As estatísticas ERA5 são descritivas; não foi realizado um teste estatístico formal de tendência de longo prazo.
+- A janela Copernicus de 8–17 de Dezembro descreve variação intra-período, não uma climatologia.
+- A correlação entre altura significativa e magnitude da corrente (r ≈ 0,07) é exploratória, calculada em 56 tempos comuns, e não demonstra causalidade nem ausência de outros mecanismos.
+- A diferença angular de aproximadamente 2,6° entre a propagação das ondas e a direcção da corrente é uma comparação cinemática num único instante; não demonstra acoplamento dinâmico.
+- A velocidade total é uma soma vectorial de componentes; não se somam directamente as magnitudes.
+- Não foram simuladas trajectórias lagrangianas de objectos, redes ou derrames; não foi construído um modelo acoplado de ondas e correntes.
+- Não foram estimadas probabilidades de acidente ou de inundação, nem definidos limiares de segurança por tipo de embarcação ou operação.
+- Os ficheiros utilizados apresentam tempos válidos, mas não permitiram identificar de forma independente uma referência de inicialização e o lead time correspondente. Por isso, não se calculou skill por prazo de previsão.
+
+### 8.3 Incertezas associadas às conclusões
+
+A confiança é moderada para a descrição dos campos modelados à escala offshore, dentro da resolução e do período utilizados. É baixa ou não determinada para trajectórias reais de objectos, condições de rebentação e portuárias, segurança de embarcações específicas e impactos sobre comunidades.
+
+A ausência de validação independente por bóia ondógrafo, ADCP, drifters ou marégrafo impede quantificar o erro local dos produtos utilizados. A ausência de vento, pressão, precipitação, nível do mar, caudais fluviais, topografia e batimetria costeira também limita a avaliação dos perigos meteorológicos, hidrológicos e de inundação.
+
+A localização de valores máximos junto à fronteira sul/leste do domínio espacial requer cautela, pois os extremos próximos dos limites de uma grelha podem ser influenciados pela cobertura espacial e pela máscara do produto.
+
+### 8.4 Condições que podem alterar significativamente os resultados
+
+| Condição / informação nova | Resultados ou interpretações susceptíveis de alteração |
+|---|---|
+| Nova corrida ou actualização dos produtos Copernicus | Altura, período e direcção das ondas; velocidade e direcção das correntes no instante e domínio analisados. |
+| Vento forte, rajadas, alterações de pressão ou aproximação de ciclone tropical | Geração e evolução das ondas, circulação superficial, exposição marítima e perigos combinados. |
+| Precipitação extrema, subida de caudais ou falhas de drenagem | Cheias, inundação urbana/costeira, acessos e exposição de comunidades e locais de desembarque. |
+| Maré, sobre-elevação meteorológica ou variação anormal do nível do mar | Nível total da água, galgamento, erosão e potencial de inundação costeira. |
+| Novas observações in situ ou comunitárias que contradigam os produtos | Confiança nos campos modelados, interpretação local e recomendações. |
+| Alteração da batimetria, linha de costa, abrigo, uso da área ou tipo de embarcação/operação | Transformação das ondas, correntes locais, exposição e severidade potencial dos impactos. |
+| Alteração de versão, grelha, variáveis, metadados ou método de processamento | Comparabilidade entre ciclos, estatísticas derivadas e consistência dos mapas e indicadores. |
+
+Perante qualquer destas condições, os dados e metadados devem ser verificados e o diagnóstico e parecer revistos quando a alteração for material. Avisos de tempo severo devem ser consultados nos canais oficiais do INAM e a informação sobre cheias e resposta a desastres articulada com o INGD.
+
+### 8.5 Responsabilidade técnica
+
+O BEIRA OCEAN WATCH é um protótipo académico de apoio à interpretação oceanográfica. Os produtos apresentados são reanálises e saídas de modelos, não observações locais nem avisos oficiais. Não devem ser usados isoladamente para declarar uma situação segura ou perigosa, autorizar uma saída de pesca, estabelecer limites operacionais, ordenar evacuações ou substituir previsões e avisos do INAM e orientações das autoridades competentes.
+
+Quando os dados forem insuficientes, contraditórios ou estiverem desactualizados, a incerteza deve ser comunicada e o parecer revisto. A aplicação a uma operação específica requer observações locais, informação sobre a embarcação ou actividade, critérios técnicos adequados e validação pelos responsáveis competentes.
 
 ## 9. Evolução operacional
 
