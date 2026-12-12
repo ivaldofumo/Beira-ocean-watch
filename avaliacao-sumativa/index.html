@@ -557,20 +557,85 @@
     <section class="content-section" id="limitacoes">
       <div class="container">
         <div class="section-heading">
-          <div><p class="section-kicker">5.9 · LIMITAÇÕES E RESPONSABILIDADE</p><h2>O que os dados permitem — e o que não permitem</h2></div>
-          <p>A utilidade de um sistema operacional depende da comunicação transparente da escala de validade, incerteza, qualidade e condições que podem alterar a interpretação.</p>
+          <div><p class="section-kicker">5.9 · LIMITAÇÕES E RESPONSABILIDADE</p><h2>Limites dos dados, incerteza e condições de revisão</h2></div>
+          <p>Os resultados devem ser interpretados dentro da escala espacial e temporal dos produtos utilizados, dos métodos aplicados e da evidência disponível. As limitações abaixo definem o alcance técnico do parecer e as condições que podem alterar a sua interpretação.</p>
         </div>
+
+        <h3 class="section-subtitle">Limitações dos dados</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Fonte / conjunto</th><th>Limitação identificada</th><th>Consequência para a interpretação</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><strong>ERA5 · ondas</strong><small>1991–2020 · 262.992 registos horários</small></td>
+                <td>Reanálise modelada, não observação directa no local; os parâmetros de ondas usados foram tratados na grelha de 0,5°.</td>
+                <td>A escala é adequada ao contexto histórico regional, mas não resolve a transformação das ondas junto à costa, rebentação, canais, abrigo ou condições dentro do porto. Não substitui medições locais.</td>
+              </tr>
+              <tr>
+                <td><strong>Copernicus Marine · Waves</strong><small>0,083° · 73 tempos de 3 em 3 horas</small></td>
+                <td>Produto numérico global com resolução aproximada de 8–9 km. O ficheiro utilizado contém tempos válidos, mas não uma referência independente à inicialização da corrida nem <em>lead time</em>.</td>
+                <td>Descreve o campo modelado à escala offshore. Não permite avaliar a skill por antecedência nem afirmar a hora de emissão e o prazo de cada previsão.</td>
+              </tr>
+              <tr>
+                <td><strong>Copernicus Marine · Surface currents</strong><small>0,083° · 169 tempos horários</small></td>
+                <td>Campo modelado/mesclado representativo de cerca de 0,494 m de profundidade; não descreve a estrutura vertical completa da corrente. A grelha contém células mascaradas.</td>
+                <td>Não representa, por si só, correntes junto ao fundo, em canais, dentro do porto ou na zona de rebentação. No instante de referência, 417/600 células de correntes e 425/625 células de ondas tinham valores válidos; as restantes são áreas mascaradas, não velocidades nulas.</td>
+              </tr>
+              <tr>
+                <td><strong>Conjunto integrado</strong><small>Área 19–21° S; 34,5–36,5° E</small></td>
+                <td>A integração ondas–correntes usa 56 tempos coincidentes de 3 em 3 horas, numa janela curta, e um ponto de referência offshore.</td>
+                <td>Os resultados não descrevem toda a variabilidade sazonal, todos os habitats ou todas as zonas costeiras da Beira e do Banco de Sofala.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="section-subtitle">Limitações metodológicas</h3>
         <div class="two-col">
           <div class="text-block">
-            <h3>Limitações dos dados e métodos</h3>
-            <p>ERA5 é uma reanálise e os parâmetros de ondas utilizados têm resolução de 0,5°, insuficiente para resolver processos costeiros detalhados. Os produtos Copernicus Marine têm resolução nominal aproximada de 0,083° (~8–9 km), mas continuam a ser campos de modelo/assimilação, não medições locais.</p>
-            <p>As máscaras espaciais foram preservadas: no instante de referência, 417/600 células de correntes e 425/625 células de ondas tinham valores válidos. As restantes células não foram tratadas como zeros. O máximo espacial de Hs ocorre na fronteira sul/leste da área e requer cautela como extremo de fronteira do domínio.</p>
+            <h3>Âmbito das análises</h3>
+            <ul>
+              <li>As estatísticas ERA5 são descritivas; não foi aplicado um teste formal de tendência de longo prazo.</li>
+              <li>A janela Copernicus de 8–17 de Dezembro é curta e não constitui uma climatologia nem caracteriza a sazonalidade.</li>
+              <li>A comparação ondas–correntes limita-se aos 56 tempos coincidentes e ao ponto de referência definido.</li>
+              <li>Não foi realizada validação independente com bóia ondógrafo, ADCP, drifters ou marégrafo.</li>
+            </ul>
           </div>
           <div class="text-block">
-            <h3>Incertezas e validação</h3>
-            <p>Não existe validação independente por bóia ondógrafo, ADCP, drifter ou marégrafo no ponto. O ficheiro não contém o instante da corrida de previsão nem lead time; não é possível avaliar skill por antecedência. A janela de integração tem apenas 56 tempos comuns.</p>
-            <p>A direcção das ondas indica de onde vêm; a direcção da corrente indica para onde a água se desloca. A soma das componentes é vectorial. Correlação baixa ou alinhamento instantâneo não demonstram causalidade nem substituem modelos acoplados ou trajectórias lagrangianas.</p>
+            <h3>Processos não representados</h3>
+            <ul>
+              <li>Não foram integrados vento, rajadas, pressão atmosférica, precipitação, caudais fluviais ou avisos meteorológicos no processamento numérico.</li>
+              <li>Não foi desenvolvido um modelo acoplado de ondas–correntes nem simulação lagrangiana de trajectórias ou derrames.</li>
+              <li>Não foram calculadas probabilidades de acidente, limiares de segurança por tipo de embarcação ou probabilidades de inundação.</li>
+              <li>Não foram modeladas a batimetria e topografia costeiras com resolução adequada à avaliação local de galgamento e inundação.</li>
+            </ul>
           </div>
+        </div>
+
+        <h3 class="section-subtitle">Incertezas associadas às conclusões</h3>
+        <div class="note-panel">
+          <strong>Confiança nos campos modelados não equivale a confiança nos impactos.</strong>
+          A confiança é moderada para a descrição dos campos de ondas e correntes à escala offshore, mas baixa ou não determinada para trajectórias reais de objectos, segurança de embarcações específicas, condições portuárias, inundação costeira e efeitos de ciclones. A correlação exploratória fraca entre altura das ondas e velocidade da corrente (r ≈ 0,07) e o alinhamento direccional num único instante não demonstram causalidade nem relação física acoplada.
+        </div>
+
+        <h3 class="section-subtitle">Condições que podem alterar significativamente os resultados</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Nova informação ou condição</th><th>O que pode alterar</th><th>Resposta técnica necessária</th></tr></thead>
+            <tbody>
+              <tr><td>Nova corrida ou actualização dos produtos Copernicus</td><td>Altura, período, direcção das ondas e velocidade/direcção das correntes no tempo e local analisados.</td><td>Actualizar o diagnóstico, verificar a data de emissão, tempos válidos, metadados e consistência com o ciclo anterior.</td></tr>
+              <tr><td>Ventos fortes, rajadas, alteração da pressão ou aproximação de ciclone tropical</td><td>Geração e evolução das ondas, circulação superficial, exposição marítima e perigos combinados.</td><td>Integrar previsões e avisos oficiais do INAM; reavaliar o parecer sem inferir ciclones a partir apenas de ondas e correntes.</td></tr>
+              <tr><td>Precipitação extrema, subida dos caudais fluviais ou falhas de drenagem</td><td>Cheias, inundação urbana/costeira, acessos e exposição de comunidades e locais de desembarque.</td><td>Incorporar dados meteorológicos e hidrológicos, informação do INGD e observações locais.</td></tr>
+              <tr><td>Maré, sobre-elevação meteorológica ou variação anormal do nível do mar</td><td>Nível total da água e potencial de inundação, galgamento ou erosão costeira.</td><td>Combinar marégrafo, previsão de maré, pressão/vento, batimetria, topografia e estado da costa.</td></tr>
+              <tr><td>Novas observações in situ ou comunitárias que contradigam os produtos</td><td>Confiança no campo modelado, interpretação local e recomendações a utilizadores.</td><td>Verificar localização, tempo, qualidade e representatividade; documentar a discrepância e rever o parecer quando material.</td></tr>
+              <tr><td>Alteração da batimetria, linha de costa, abrigo, uso da área ou tipo de embarcação/operação</td><td>Transformação das ondas, correntes locais, exposição e severidade potencial dos impactos.</td><td>Actualizar a caracterização da área e avaliar com dados e critérios específicos da actividade.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="note-panel warning">
+          <strong>Responsabilidade técnica e utilização.</strong>
+          O BEIRA OCEAN WATCH é um protótipo académico de apoio à interpretação oceanográfica. Os produtos apresentados não são observações locais nem avisos oficiais. Não devem ser usados isoladamente para declarar uma situação segura ou perigosa, autorizar uma saída de pesca, definir um limite de operação, ordenar evacuações ou substituir previsões e avisos do INAM e orientações das autoridades competentes. Quando a informação for insuficiente, contraditória ou estiver desactualizada, a conclusão deve ser assinalada como incerta e o parecer revisto.
         </div>
       </div>
     </section>
