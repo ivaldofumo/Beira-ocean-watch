@@ -20,12 +20,12 @@
     .metric-card span{display:block;color:#5b707c;font-size:12px;line-height:1.45}
     .metric-card strong{display:block;margin:5px 0 2px;color:#17496b;font-size:26px;line-height:1.15;font-weight:600}
     .metric-card small{color:#768893;font-size:11px}
-    .figure-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:22px 0 26px}
-    .figure-card{margin:0;border:1px solid #dce5ea;background:#fff;min-width:0}
-    .figure-card svg{display:block;width:100%;height:auto;background:#fff}
-    .figure-card figcaption{padding:12px 14px 14px;border-top:1px solid #e4ebef;color:#5c707c;font-size:12px;line-height:1.65}
+    .figure-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0 22px}
+    .figure-card{margin:0;border:1px solid #dce5ea;background:#fff;min-width:0;align-self:start}
+    .figure-card svg{display:block;width:100%;height:auto;max-height:330px;object-fit:contain;background:#fff}
+    .figure-card figcaption{padding:10px 12px 12px;border-top:1px solid #e4ebef;color:#5c707c;font-size:12px;line-height:1.6}
     .figure-card figcaption strong{color:#244f69}
-    .figure-wide{grid-column:1/-1}
+    .figure-wide{grid-column:auto}
     .figure-title{margin:0;padding:13px 15px 0;color:#17496b;font-size:15px;font-weight:700}
     .text-block{margin:21px 0}
     .text-block h3{margin:0 0 10px;color:#17496b;font-size:19px;font-weight:600}
@@ -444,13 +444,15 @@
         <h3 class="section-subtitle">Utilizadores e decisões que a informação pode apoiar</h3>
         <div class="table-wrap">
           <table class="data-table">
-            <thead><tr><th>Utilizador</th><th>Decisão / uso apoiado</th><th>Limite</th></tr></thead>
+            <thead><tr><th>Utilizador</th><th>Informação e riscos de interesse</th><th>Utilização e comunicação</th></tr></thead>
             <tbody>
-              <tr><td>Autoridades marítimas e gestores portuários</td><td>Contextualizar o estado offshore e solicitar/verificar informação complementar.</td><td>Não substitui sistemas oficiais nem previsões de maior resolução para o porto.</td></tr>
-              <tr><td>Operadores offshore</td><td>Planear monitorização e verificação meteo-oceanográfica antes de tarefas.</td><td>Não substitui limites operacionais específicos.</td></tr>
-              <tr><td>Equipas de resposta à poluição marinha</td><td>Enquadrar a direcção do transporte superficial e planear observações.</td><td>Não substitui modelo de trajectória de derrame.</td></tr>
-              <tr><td>Gestores ambientais e equipas científicas</td><td>Planear campanhas, bóias, drifters e recolha de dados.</td><td>Não substitui medições in situ.</td></tr>
-              <tr><td>Comunidades de pesca artesanal</td><td>Contextualização educativa do estado offshore.</td><td>Não usar para decidir segurança de pequenas embarcações ou saída para o mar.</td></tr>
+              <tr><td>Pescadores artesanais e Conselhos Comunitários de Pesca</td><td>Estado do mar, ondas adversas, vento forte, tempestades, ciclones, correntes e possível deslocamento de redes ou equipamentos; inundação costeira e cheias quando existirem avisos oficiais.</td><td>Preparação das actividades, protecção de embarcações e artes de pesca e consulta de avisos. Divulgação através dos Conselhos Comunitários de Pesca, URBE, associações, autoridades locais, rádio comunitária, SMS e mensagens de voz. A informação actual do sistema não determina se é seguro sair para o mar.</td></tr>
+              <tr><td>Mulheres e outros intervenientes da cadeia de valor da pesca</td><td>Tempestades, ciclones, inundação, interrupção de desembarque, danos em locais de processamento e perturbações no transporte e comercialização do pescado.</td><td>Preparação do processamento, conservação, armazenamento e comercialização; comunicação por associações, estruturas comunitárias e autoridades locais.</td></tr>
+              <tr><td>Autoridades marítimas e gestores portuários</td><td>Ondas, correntes, vento, condições costeiras e avisos marítimos.</td><td>Contextualizar o estado offshore e solicitar/verificar informação complementar. Não substitui sistemas oficiais nem previsões locais de maior resolução.</td></tr>
+              <tr><td>Operadores offshore e marítimos</td><td>Altura e período das ondas, direcção, correntes, vento e condições meteorológicas adversas.</td><td>Planear monitorização e verificação meteo-oceanográfica antes das tarefas; aplicar os critérios operacionais próprios.</td></tr>
+              <tr><td>Protecção civil e autoridades locais</td><td>Ciclones, precipitação intensa, sobre-elevação meteorológica, inundação costeira e cheias.</td><td>Articular a informação oceanográfica com avisos do INAM, dados hidrológicos e procedimentos oficiais de preparação e resposta. O sistema não emite alertas nem determina evacuações.</td></tr>
+              <tr><td>Equipas de resposta à poluição marinha</td><td>Correntes superficiais, ondas, vento e possível transporte de materiais flutuantes.</td><td>Enquadrar a direcção do transporte superficial e planear observações; não substitui um modelo validado de trajectória de derrame.</td></tr>
+              <tr><td>Gestores ambientais e equipas científicas</td><td>Variabilidade de ondas e correntes, transporte superficial e incerteza dos produtos.</td><td>Planear campanhas, bóias, drifters e recolha de dados; complementar os produtos com medições in situ.</td></tr>
             </tbody>
           </table>
         </div>
@@ -482,81 +484,83 @@
     <section class="content-section section-muted" id="melhoria">
       <div class="container">
         <div class="section-heading">
-          <div><p class="section-kicker">5.8 · RETROALIMENTAÇÃO E MELHORIA CONTÍNUA</p><h2>Da informação oceanográfica à comunicação útil</h2></div>
-          <p>O sistema transforma os resultados do diagnóstico em produtos de informação que podem ser adaptados aos diferentes utilizadores e canais de comunicação. A melhoria contínua depende da validação local e do feedback dos futuros utilizadores.</p>
+          <div><p class="section-kicker">5.8 · RETROALIMENTAÇÃO E MELHORIA CONTÍNUA</p><h2>Informação operacional, comunicação e validação</h2></div>
+          <p>Os produtos do sistema fornecem informação sobre o estado do mar e os riscos que podem afectar as actividades marítimas e costeiras. A sua utilidade deve ser acompanhada pelo feedback dos utilizadores e pela comparação futura com observações locais.</p>
         </div>
 
         <div class="snapshot-note">
-          <strong>Exemplo demonstrativo de produto de informação.</strong>
-          Síntese derivada dos produtos modelados para 12/12/2026 às 00:00 UTC, no ponto offshore de referência (20,0° S; 35,5° E). Trata-se de um exemplo académico de comunicação, não de um aviso actual nem de um alerta oficial.
+          <strong>Produto demonstrativo — 12/12/2026 às 00:00 UTC.</strong>
+          Dados modelados no ponto offshore de referência (20,0° S; 35,5° E). O exemplo documenta como a informação pode ser comunicada; não é um aviso actual nem um alerta oficial.
         </div>
 
         <div class="two-col">
           <div class="text-block">
-            <h3>Síntese técnica do estado do mar</h3>
+            <h3>Informação relevante para pescadores</h3>
             <ul>
-              <li>Altura significativa das ondas: <strong>1,32 m</strong>.</li>
-              <li>Período médio espectral: <strong>5,35 s</strong>.</li>
-              <li>Ondas provenientes de sudeste, com propagação aproximada para noroeste.</li>
-              <li>Corrente superficial total modelada: <strong>0,453 m/s</strong>, para noroeste.</li>
+              <li>Ondas com altura significativa modelada de cerca de <strong>1,32 m</strong>, provenientes de sudeste.</li>
+              <li>Corrente superficial total modelada de cerca de <strong>0,45 m/s</strong>, para noroeste.</li>
+              <li>Ondas e correntes podem condicionar actividades no mar e contribuir para o deslocamento de redes, bóias e outros equipamentos flutuantes.</li>
+              <li>Vento forte, tempestades, ciclones e inundação costeira devem ser acompanhados através dos avisos oficiais e de informação meteorológica e hidrológica actualizada.</li>
             </ul>
-            <p>Os valores caracterizam o campo modelado offshore no instante indicado. Não descrevem directamente a zona de rebentação, as condições junto à praia ou a segurança de uma embarcação específica.</p>
+            <p>Os valores representam o campo modelado offshore. Não caracterizam directamente a rebentação junto à praia nem permitem concluir se é seguro uma embarcação artesanal sair para o mar.</p>
           </div>
           <div class="text-block">
-            <h3>Mensagem comunitária — linguagem simples</h3>
-            <p>“Na zona do mar ao largo da Beira, a informação modelada para 12 de Dezembro de 2026, às 00:00 UTC, indica ondas que chegam de sudeste, com altura significativa estimada em cerca de 1,3 metros. A corrente superficial estimada desloca-se para noroeste. Esta informação é apenas para a zona offshore e não indica se é seguro sair para pescar. Consulte os avisos do INAM e confirme as condições locais.”</p>
-            <p>Antes de qualquer divulgação real, a mensagem deve ser actualizada, validada quanto à sua localização e validade temporal e articulada com os avisos oficiais.</p>
+            <h3>Mensagem de informação marítima</h3>
+            <p>“Ao largo da Beira, para o instante de referência de 12 de Dezembro de 2026, às 00:00 UTC, os produtos modelados indicam ondas provenientes de sudeste, com altura significativa próxima de 1,3 metros, e corrente superficial para noroeste, próxima de 0,45 m/s. Estas condições podem influenciar actividades no mar e o deslocamento de equipamentos flutuantes. Esta informação não determina se é seguro sair para pescar. Consulte os avisos do INAM e confirme as condições locais.”</p>
+            <p>A divulgação operacional deve indicar sempre a zona, a data/hora de validade, a fonte e as limitações da informação.</p>
           </div>
         </div>
 
-        <h3 class="section-subtitle">Adaptação do mesmo produto aos canais de comunicação</h3>
+        <h3 class="section-subtitle">Canais e intervenientes para divulgação</h3>
         <div class="two-col">
           <div class="note-panel">
-            <strong>Exemplo de SMS curto</strong>
-            <p>BEIRA OCEAN WATCH — Exemplo para 12/12/2026, 00h UTC: ao largo da Beira, modelo indica ondas vindas de SE (~1,3 m) e corrente para NW (~0,45 m/s). Informação offshore; não é aviso de segurança. Consulte o INAM.</p>
+            <strong>SMS / mensagem curta</strong>
+            <p>BEIRA OCEAN WATCH — Exemplo retrospectivo: ao largo da Beira (12/12/2026, 00 UTC), modelo indica ondas de SE (~1,3 m) e corrente para NW (~0,45 m/s). Pode condicionar actividades e equipamentos no mar. Não é aviso de segurança. Consulte o INAM.</p>
           </div>
           <div class="note-panel">
-            <strong>Exemplo de mensagem para rádio comunitária</strong>
-            <p>“Informação do estado do mar ao largo da Beira, válida para o instante indicado: os produtos modelados apontam ondas provenientes de sudeste, com altura significativa próxima de 1,3 metros, e corrente superficial para noroeste. Esta informação não é um aviso de segurança. Para decidir sobre actividades no mar, acompanhe os avisos do INAM e as orientações locais.”</p>
+            <strong>Rádio comunitária / comunicação oral</strong>
+            <p>“Informação sobre o mar ao largo da Beira: no tempo de referência indicado, os produtos modelados apontam ondas vindas de sudeste e corrente superficial para noroeste. Estas condições podem afectar actividades marítimas e equipamentos de pesca. A informação não é um aviso de segurança. Acompanhe os avisos do INAM e as orientações das autoridades.”</p>
           </div>
         </div>
+        <p>Os produtos e avisos relevantes podem ser partilhados com os <strong>Conselhos Comunitários de Pesca, URBE, associações de pescadores, autoridades locais, rádios comunitárias e outros intervenientes</strong>, em coordenação com os canais oficiais de informação meteorológica e de protecção civil.</p>
+
         <div class="note-panel warning">
-          <strong>Limite de comunicação:</strong> a mensagem acima é uma demonstração baseada num instante de referência passado do exercício. Não deve ser retransmitida como aviso em vigor. Para comunicar riscos de vento forte, tempestade, ciclone ou inundação, é necessário utilizar a informação meteorológica, hidrológica e costeira actualizada e os avisos oficiais.
+          <strong>Limite de utilização:</strong> as mensagens acima são exemplos baseados num instante passado do exercício e não devem ser retransmitidas como avisos em vigor. Para comunicar riscos de vento forte, tempestade, ciclone ou inundação, é necessário utilizar informação actualizada e os avisos oficiais. O BEIRA OCEAN WATCH não emite alertas oficiais.
         </div>
 
-        <h3 class="section-subtitle">Retroalimentação e validação a desenvolver</h3>
+        <h3 class="section-subtitle">Feedback dos utilizadores e validação local</h3>
         <div class="two-col">
           <div class="text-block">
-            <h3>Feedback dos utilizadores</h3>
-            <p>Após um teste-piloto com pescadores, associações locais, mulheres envolvidas na cadeia de valor da pesca, autoridades e utilizadores técnicos, o sistema deverá recolher feedback sobre a clareza, a relevância, a confiança e a utilidade das mensagens. A compreensão deverá ser testada com perguntas simples, entrevistas e discussão comunitária, respeitando as línguas e os canais preferidos em cada local.</p>
+            <h3>Feedback</h3>
+            <p>O feedback deverá ser recolhido junto de pescadores, Conselhos Comunitários de Pesca, URBE, associações, autoridades e utilizadores técnicos. A avaliação deverá registar se a informação recebida foi compreendida, se era relevante para a actividade, se chegou a tempo e que decisões ou dificuldades foram identificadas.</p>
           </div>
           <div class="text-block">
-            <h3>Validação local futura</h3>
-            <p>A comparação com observações independentes deverá incluir bóia ondógrafo para ondas, ADCP para correntes, drifters para transporte superficial, marégrafo para nível do mar e estação meteorológica para vento e precipitação. Estas medições ainda não foram recolhidas para validar os resultados desta avaliação.</p>
+            <h3>Validação com observações locais</h3>
+            <p>A validação futura deverá comparar ondas com medições de bóia ondógrafo, correntes com ADCP, transporte com drifters, nível do mar com marégrafos e vento e precipitação com estações meteorológicas. Estas observações ainda não foram recolhidas para validar os resultados desta avaliação.</p>
           </div>
         </div>
 
         <div class="two-col">
           <div class="text-block">
-            <h3>Indicadores de sucesso</h3>
+            <h3>Indicadores de desempenho</h3>
             <ul>
-              <li>Percentagem de dados válidos e disponibilidade dos produtos.</li>
+              <li>Disponibilidade, latência de actualização e percentagem de dados válidos.</li>
               <li>Viés, MAE e RMSE para variáveis escalares; erro vectorial e angular para correntes e direcções.</li>
-              <li>Compreensão das mensagens e adequação da língua e do canal.</li>
-              <li>Utilidade percebida e decisões apoiadas, documentadas através do feedback dos utilizadores.</li>
+              <li>Alcance, compreensão, relevância e oportunidade das mensagens.</li>
+              <li>Feedback recebido e decisões apoiadas, quando documentadas.</li>
             </ul>
           </div>
           <div class="text-block">
-            <h3>Quando rever a informação</h3>
+            <h3>Condições para rever o parecer</h3>
             <ul>
-              <li>Quando novos produtos ou observações alterarem materialmente o diagnóstico.</li>
-              <li>Quando observações locais contradisserem os resultados modelados.</li>
-              <li>Perante avisos oficiais, eventos extremos ou mudanças relevantes nas condições costeiras.</li>
-              <li>Quando forem detectadas falhas, atrasos ou alterações nos dados e metadados.</li>
+              <li>Novos produtos ou observações alterarem materialmente o diagnóstico.</li>
+              <li>Observações locais contradizerem os resultados modelados.</li>
+              <li>Avisos oficiais, eventos extremos ou mudanças relevantes nas condições costeiras.</li>
+              <li>Falhas, atrasos ou alterações nos dados e metadados.</li>
             </ul>
           </div>
         </div>
-        <div class="note-panel"><strong>Estado actual:</strong> esta avaliação apresenta um produto demonstrativo derivado de dados reais de modelação. O feedback de utilizadores, a validação in situ e a distribuição efectiva por SMS ou rádio ainda não foram realizados. A automatização da aquisição e publicação é uma melhoria técnica possível, mas não constitui uma funcionalidade implementada nem uma exigência explícita do ponto 5.8.</div>
+        <div class="note-panel"><strong>Estado actual:</strong> os produtos foram obtidos manualmente e processados em Python. O feedback dos utilizadores, a validação in situ e a distribuição efectiva por SMS ou rádio ainda não foram realizados. Constituem actividades de avaliação e desenvolvimento futuro.</div>
       </div>
     </section>
 
