@@ -36,6 +36,47 @@ Ondas Copernicus na janela de 8–17 de Dezembro: VHM0 média 1,238 m (mínimo 0
 
 Correntes no ponto ao longo dos 169 registos: velocidade superficial total média 0,339 m s⁻¹, mediana 0,343 m s⁻¹ e P95 0,564 m s⁻¹. As magnitudes médias da componente oceânica, maré e Stokes foram, respectivamente, 0,178, 0,278 e 0,071 m s⁻¹. A contribuição de maré foi a maior das três em média nesta janela curta; esta conclusão não deve ser generalizada para outras épocas.
 
+### 4.1 Interpretação física dos padrões observados
+
+#### Ondas: geração, propagação e distribuição
+
+As ondas de gravidade são geradas pela transferência de energia do vento para a superfície do mar. O crescimento do campo de ondas depende da velocidade do vento, da duração da sua actuação e do fetch (extensão da superfície sobre a qual o vento sopra). As ondas que se afastam da região de geração podem propagar-se como swell e manter energia mesmo quando o vento local já não sopra na mesma direcção.
+
+A variável ERA5 `swh` e a variável Copernicus `VHM0` descrevem a altura significativa combinada do campo de ondas. Não se separaram neste exercício as componentes de ondas de vento e swell. Assim, a frequência de proveniência de sudeste no ERA5 (54,5%) caracteriza a direcção mais frequente de chegada das ondas, mas não identifica a direcção do vento gerador nem a localização da fonte de swell. A direcção de proveniência deve ser distinguida da direcção de propagação: ondas provenientes de SE propagam-se aproximadamente para NW, antes de alterações por refração e transformação em águas rasas.
+
+A altura significativa média ERA5 foi 1,21 m, a mediana 1,10 m e o P95 2,11 m. A média superior à mediana e a distância até ao P95 mostram que a média isolada não descreve adequadamente a parte superior da distribuição. O P95 representa o percentil dos estados de mar horários e não a altura máxima de uma onda individual.
+
+A média sazonal mais elevada ocorreu na Primavera austral (SON: 1,25 m), enquanto o P95 sazonal mais elevado ocorreu no Inverno (JJA: 2,20 m). A estação com maior média não coincide, portanto, com a estação em que a cauda superior da distribuição apresenta o maior valor. Não foi aplicado teste de significância nem foram integrados campos de vento ou partições espectrais; a diferença não é atribuída a um mecanismo atmosférico específico.
+
+Sitoe, Hoguane e Haddout (2023) analisaram dados semanais de 2019–2021 em dez áreas costeiras seleccionadas do Canal de Moçambique, incluindo uma quadrícula costeira de Beira, e reportaram maior altura de onda no Inverno austral, com média aproximada de 1,8 ± 0,6 m na área de Beira. Esse resultado constitui contexto regional, mas não é validação directa do ERA5 utilizado aqui: diferem a fonte de dados, o período, a amostragem e a extensão espacial (quadrícula costeira de vários graus versus um ponto da grelha ERA5 de 0,5°). A comparação recomenda validação futura com observações e produtos de maior resolução, mas não justifica substituir os resultados do presente conjunto.
+
+#### Ondas recentes: evolução temporal e período
+
+No produto Copernicus, VHM0 variou entre 0,81 e 1,64 m, com máximo em 11/12 às 00:00 UTC e mínimo em 14/12 às 09:00 UTC. A subida até 11 de Dezembro e a redução posterior descrevem a evolução do campo modelado no ponto de referência. Podem reflectir mudanças no forçamento do vento e/ou a passagem de sistemas de swell, mas a análise não permite distinguir essas contribuições porque não foram extraídas variáveis de vento nem partições espectrais de wind sea e swell.
+
+A direcção média de proveniência roda de valores próximos de 141° no início para cerca de 112–117° na parte final da janela, caracterizando uma rotação do campo direccional de um quadrante mais próximo de SE para ESE. Esta mudança não identifica, por si só, o sistema meteorológico responsável.
+
+O período médio ERA5 (`mwp`, média de 6,39 s) e o período Copernicus `VTM02` (média de 4,76 s) não devem ser tratados como métricas idênticas. O VTM02 é calculado a partir dos momentos espectrais 0 e 2 e é próximo do período de zero-upcrossing. A diferença numérica entre 6,39 s e 4,76 s não demonstra, por si só, que as ondas se tornaram temporalmente mais curtas; também reflecte definições espectrais e janelas de amostragem diferentes. A distinção entre wind sea e swell exigiria variáveis particionadas, por exemplo `VHM0_WW`, `VHM0_SW1`, os respectivos períodos e direcções.
+
+#### Correntes superficiais: componentes e dinâmica regional
+
+O produto Copernicus SMOC (Surface and Merged Ocean Currents) combina três contribuições vectoriais: circulação oceânica geral (`uo`, `vo`), correntes de maré (`utide`, `vtide`) e deriva de Stokes associada às ondas (`vsdx`, `vsdy`). A velocidade superficial total resulta da soma das componentes zonal e meridional:
+
+`utotal = uo + utide + vsdx`  
+`vtotal = vo + vtide + vsdy`
+
+No instante de referência, as magnitudes foram 0,149 m/s para a componente oceânica, 0,437 m/s para a maré e 0,043 m/s para Stokes; o módulo da velocidade superficial total foi 0,453 m/s. A maré foi a maior contribuição individual nesse instante. Na janela horária completa, as médias das magnitudes foram 0,178, 0,278 e 0,071 m/s, respectivamente. Estas estatísticas descrevem a janela analisada e não demonstram dominância permanente da maré durante o ano.
+
+O Banco de Sofala é uma plataforma continental larga e pouco profunda, com marés fortes. Chevane et al. (2016), usando ROMS, estimaram correntes barotrópicas de maré de aproximadamente 0,4–0,7 m/s durante marés vivas na região central do Banco e descreveram elipses de maré orientadas transversalmente à plataforma, bem como efeitos na mistura vertical e na formação de frentes de maré. A componente de maré de 0,437 m/s no nosso instante é da mesma ordem de grandeza, mas a comparação não constitui validação: são diferentes períodos, posições, configurações de modelo, profundidades e condições de maré.
+
+A circulação regional do Banco de Sofala resulta da combinação de correntes costeiras, marés e processos de maior escala no Canal de Moçambique. A literatura descreve uma corrente superficial costeira predominantemente para norte, presumivelmente associada aos ventos predominantes de sudeste, e a influência de vórtices que se propagam para sul ao largo. Estudos de modelação mostram que a influência dos vórtices sobre a circulação da plataforma e a direcção das plumas fluviais depende da sua intensidade e proximidade da margem. A circulação média ao largo de Beira foi descrita como relativamente fraca e menos sensível a esses vórtices do que noutras partes do Banco. Por isso, o vector instantâneo para NW no ponto offshore seleccionado não deve ser interpretado como a corrente costeira regional nem como a direcção persistente do transporte em toda a área.
+
+A deriva de Stokes representa uma velocidade média associada ao movimento orbital assimétrico das partículas sob ondas progressivas; à superfície, tende a actuar na direcção de propagação das ondas e diminui com a profundidade. A inclusão desta componente torna o SMOC mais adequado à representação da deriva superficial do que a utilização isolada da circulação oceânica Euleriana. No entanto, o vector SMOC não é a trajectória garantida de uma rede, bóia ou embarcação. A trajectória real depende também do vento directo sobre o objecto (leeway), mistura turbulenta, profundidade de imersão, geometria e interacções onda-corrente não integralmente resolvidas por uma soma simples de componentes.
+
+#### Síntese integrada e limites da inferência
+
+Às 00:00 UTC de 12/12/2026, as ondas provinham de 135,4° (SE) e propagavam-se aproximadamente para 315,4° (NW); a velocidade superficial total deslocava-se para 312,8° (NW). A diferença angular de cerca de 2,6° descreve um alinhamento cinemático instantâneo, não prova acoplamento dinâmico nem causalidade. A correlação exploratória entre Hs e magnitude da velocidade total nos 56 tempos coincidentes foi r ≈ 0,07, uma associação linear fraca na amostra curta. Sem campos de vento, espectros particionados, séries mais longas e observações in situ, não é possível atribuir os padrões a um mecanismo único.
+
 ## 5. Diagnóstico no instante de referência
 
 Em 12/12/2026 às 00:00 UTC, no ponto de referência:
@@ -143,7 +184,13 @@ A arquitectura do sistema prevê aquisição programática via Copernicus Marine
 
 - Copernicus Climate Change Service (C3S), ERA5 hourly time-series data on single levels, DOI: [10.24381/1cf1ad76](https://doi.org/10.24381/1cf1ad76).
 - Copernicus Marine, Global Ocean Waves Analysis and Forecast, DOI: [10.48670/moi-00017](https://doi.org/10.48670/moi-00017).
-- Copernicus Marine, Global Ocean Physics Analysis and Forecast, DOI: [10.48670/moi-00016](https://doi.org/10.48670/moi-00016).
+- Copernicus Marine, Global Ocean Physics Analysis and Forecast, DOI: [10.48670/moi-00016](https://doi.org/10.48670/moi-00016); Product User Manual and Quality Information Document for the SMOC dataset.
+- Copernicus Marine Help Center, [How to describe wave height, period and direction parameters](https://help.marine.copernicus.eu/en/articles/6175153-how-to-describe-wave-height-period-and-direction-parameters).
+- Chevane, C. M., Penven, P., Nehama, F. P. J., & Reason, C. J. C. (2016). [Modelling the tides and their impacts on the vertical stratification over the Sofala Bank, Mozambique](https://doi.org/10.2989/1814232X.2016.1236039). African Journal of Marine Science, 38(4), 465–479.
+- Machaieie, H. A., Nehama, F. P. J., Silva, C. G., & Oliveira, E. N. (2022). [Satellite assessment of coastal plume variability and its relation to environmental variables in the Sofala Bank](https://doi.org/10.3389/fmars.2022.897429). Frontiers in Marine Science, 9, 897429.
+- Malauene, B. S., Moloney, C. L., Lett, C., Marsac, F., & Penven, P. (2018). [Impact of offshore eddies on shelf circulation and river plumes of the Sofala Bank, Mozambique Channel](https://doi.org/10.1016/j.jmarsys.2018.05.001). Journal of Marine Systems, 185, 1–12.
+- Sitoe, A. F., Hoguane, A. M., & Haddout, S. (2023). [Preliminary assessment of near-shore wave energy potential in the Mozambique Channel](https://doi.org/10.2166/wcc.2022.475). Journal of Water and Climate Change, 14(1), 330–349.
+- Rühs, S., van den Bremer, T., Clementi, E., Denes, M. C., Moulin, A., & van Sebille, E. (2025). [Non-negligible impact of Stokes drift and wave-driven Eulerian currents on simulated surface particle dispersal in the Mediterranean Sea](https://doi.org/10.5194/os-21-217-2025). Ocean Science, 21, 217–240.
 - INAM, [Aviso para o Público](https://inam.gov.mz/produtos/aviso-para-o-publico/) e [Serviços de Previsão do Tempo](https://inam.gov.mz/servi%C3%A7os/previs%C3%A3o-do-tempo/).
 - INGD, [Plano Anual de Contingência 2025–2026](https://ingd.gov.mz/wp-content/uploads/2025/10/PC-2025-26-CM.pdf).
 - World Bank / GFDRR, [Disaster Risk Profile: Mozambique](https://documents.worldbank.org/curated/en/845611574234249644/pdf/Disaster-Risk-Profile-Mozambique.pdf), July 2019.
