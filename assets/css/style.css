@@ -287,7 +287,7 @@ h1, h2, h3, p { margin-top: 0; }
 
 /* Compact, responsive data visualisations and visible CSV refresh state. */
 .analysis-results .analysis-figure-grid {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
   margin: 16px 0 20px;
 }
@@ -301,7 +301,7 @@ h1, h2, h3, p { margin-top: 0; }
   overflow: hidden;
 }
 .analysis-results .analysis-figure-timeseries {
-  grid-column: 1 / -1;
+  grid-column: auto;
 }
 .analysis-results .analysis-figure > a {
   height: 214px;
@@ -387,7 +387,7 @@ h1, h2, h3, p { margin-top: 0; }
 
 @media (max-width: 1100px) {
   .analysis-results .analysis-figure-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .analysis-results .analysis-figure-timeseries { grid-column: 1 / -1; }
+  .analysis-results .analysis-figure-timeseries { grid-column: auto; }
 }
 @media (max-width: 680px) {
   .analysis-results .analysis-figure-grid { grid-template-columns: 1fr; gap: 11px; }
