@@ -6,7 +6,7 @@
 | 5.2 Diagnóstico oceanográfico | Climatologia ERA5 1991–2020; ondas Copernicus; correntes superficiais | Coberto com múltiplas análises |
 | 5.3 Cenário futuro/prospectiva | Tempo válido de 12/12/2026 às 00:00 UTC nos produtos de análise/previsão | Coberto com reserva: inicialização e lead time não disponíveis nos NetCDF |
 | 5.4 Integração de fontes | Hs, VTM02, VMDR, componentes oceânicas, de maré e Stokes, velocidade total | Coberto; direcção de onda (de onde vem) distinguida da corrente (para onde vai) |
-| 5.5 Risco e incerteza | Matriz qualitativa de deriva, exposição às ondas e limites costeiros | Coberto como triagem; sem probabilidades numéricas |
+| 5.5 Risco e incerteza | Matriz multirriscos: ondas adversas, correntes/deriva, ventos e tempestades, ciclones, sobre-elevação/inundação costeira e chuva/cheias; inclui pescadores, comunidades costeiras e sectores marítimos | Estruturado; probabilidade específica não estimada sem previsão probabilística e dados de exposição/vulnerabilidade; severidade/magnitude potencial descritas qualitativamente |
 | 5.6 Parecer operacional | Parecer para o instante de referência, confiança e recomendações | Coberto; sem go/no-go |
 | 5.7 Apoio à decisão | Utilizadores marítimos, portuários, offshore, ambientais e científicos | Coberto com limites de utilização |
 | 5.8 Feedback e melhoria | Observações adicionais, métricas de validação, indicadores e gatilhos de revisão | Coberto como plano; validação in situ ainda não realizada |
