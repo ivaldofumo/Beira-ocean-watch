@@ -217,9 +217,14 @@ O BEIRA OCEAN WATCH é um protótipo académico de apoio à interpretação ocea
 
 Quando os dados forem insuficientes, contraditórios ou estiverem desactualizados, a incerteza deve ser comunicada e o parecer revisto. A aplicação a uma operação específica requer observações locais, informação sobre a embarcação ou actividade, critérios técnicos adequados e validação pelos responsáveis competentes.
 
-## 9. Evolução operacional
+## 9. Evolução operacional e estado da automatização
 
-A arquitectura do sistema prevê aquisição programática via Copernicus Marine Toolbox/API, execução agendada (por exemplo, GitHub Actions), controlo automático de qualidade e publicação de resultados. A automatização ainda não está implementada. As credenciais devem ser protegidas e a frequência de execução deve acompanhar o ciclo real de disponibilização de cada produto.
+Foi criado no repositório um fluxo de trabalho `.github/workflows/update-ocean-data.yml` e o script `scripts/update_copernicus_products.py`. O fluxo está preparado para execução manual e agendamento diário às 14:30 UTC (16:30 em Moçambique), depois do ciclo de disponibilização dos produtos. O script consulta o catálogo Copernicus Marine para identificar as versões activas dos produtos de ondas e SMOC, descarrega subconjuntos regionais, verifica variáveis/coordenadas/tempos válidos, gera séries CSV, mapas SVG, gráficos SVG e um manifesto de proveniência. Os NetCDF originais permanecem no espaço temporário do runner; apenas produtos derivados são guardados no repositório.
+
+**Estado de implementação à data deste relatório:** o código e o workflow estão no repositório, mas a aquisição automática ainda não foi demonstrada numa execução bem-sucedida. Para a activar, são necessários os Secrets `COPERNICUSMARINE_SERVICE_USERNAME` e `COPERNICUSMARINE_SERVICE_PASSWORD`, a selecção de **GitHub Actions** como fonte de publicação em Settings → Pages e uma primeira execução manual validada. Até essa execução terminar com sucesso, os produtos que fundamentam a avaliação continuam a ser os subconjuntos anteriormente adquiridos e processados; não se afirma actualização operacional contínua.
+
+A frequência diária proposta não é a resolução temporal dos campos: os dados de ondas têm tempos de três em três horas e o SMOC é horário. A aquisição programada recolhe uma janela móvel de 24 horas anteriores até 72 horas posteriores ao momento da execução, sujeita à disponibilidade efectiva dos tempos válidos. O produto de ondas tem ciclos de actualização publicados pelo Copernicus Marine; a execução foi colocada após o ciclo diário do produto físico/SMOC. A frequência poderá ser revista depois de observar a latência real do catálogo.
+
 
 ## 10. Fontes
 
