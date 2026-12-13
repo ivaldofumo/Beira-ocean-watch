@@ -384,44 +384,25 @@ def main():
             currents_ds["vo"]+currents_ds["vtide"]+currents_ds[current_vars["vs"]]
         )
         # Render the two current/wave regional fields at a common valid time.
-        render_map(
-            OUT/"waves_map_latest.svg","Altura significativa e propagação das ondas",
-            waves_ds,common_time,"VHM0","m",None,wave_coords,
-        )
-        # Add wave-propagation arrows separately using the +180-degree direction convention.
+        # Wave direction is a "coming from" direction; convert to propagation "towards".
         w_t,w_lat,w_lon=names(waves_ds)
         w_dir=waves_ds["VMDR"].sel({w_t:common_time.to_datetime64()},method="nearest").squeeze(drop=True).transpose(w_lat,w_lon)
         w_to=(np.asarray(w_dir.values,dtype=float)+180)%360
-        waves_ds=waves_ds.assign(
-            _wave_u=(("latitude","longitude"),np.sin(np.deg2rad(w_to))),
-            _wave_v=(("latitude","longitude"),np.cos(np.deg2rad(w_to))),
+        waves_ds=waves_ds.assign({
+            "_wave_u": ((w_lat,w_lon), np.sin(np.deg2rad(w_to))),
+            "_wave_v": ((w_lat,w_lon), np.cos(np.deg2rad(w_to))),
+        })
+        render_map(
+            OUT/"waves_map_latest.svg","Altura significativa e propagação das ondas",
+            waves_ds,common_time,"VHM0","m",("_wave_u","_wave_v"),wave_coords,
         )
-        # Re-render the waves map with propagation vectors when standard grid dimensions are used.
-        if w_lat=="latitude" and w_lon=="longitude":
-            render_map(
-                OUT/"waves_map_latest.svg","Altura significativa e propagação das ondas",
-                waves_ds,common_time,"VHM0","m",("_wave_u","_wave_v"),wave_coords,
-            )
 
         currents_ds=currents_ds.assign(_total_u=current_u,_total_v=current_v)
+        currents_ds=currents_ds.assign(_speed_total=np.hypot(current_u,current_v))
         render_map(
             OUT/"currents_map_latest.svg","Velocidade e direcção da corrente superficial total",
-            currents_ds,common_time,
-            "_speed_total" if "_speed_total" in currents_ds.data_vars else "utotal",
-            "m/s",("_total_u","_total_v"),current_coords,
-        ) if "utotal" in currents_ds.data_vars else None
-        if "utotal" not in currents_ds.data_vars:
-            currents_ds=currents_ds.assign(_speed_total=np.hypot(current_u,current_v))
-            render_map(
-                OUT/"currents_map_latest.svg","Velocidade e direcção da corrente superficial total",
-                currents_ds,common_time,"_speed_total","m/s",("_total_u","_total_v"),current_coords,
-            )
-        else:
-            currents_ds=currents_ds.assign(_speed_total=np.hypot(current_u,current_v))
-            render_map(
-                OUT/"currents_map_latest.svg","Velocidade e direcção da corrente superficial total",
-                currents_ds,common_time,"_speed_total","m/s",("_total_u","_total_v"),current_coords,
-            )
+            currents_ds,common_time,"_speed_total","m/s",("_total_u","_total_v"),current_coords,
+        )
 
         wave_csv=wave_df.copy()
         wave_csv.insert(0,"time_utc",wave_csv.index.strftime("%Y-%m-%dT%H:%M:%SZ"))
