@@ -101,7 +101,7 @@
     } catch (error) {
       if (status) {
         status.textContent =
-          "A primeira execução automática ainda não publicou dados. Configure as credenciais Copernicus Marine em GitHub Secrets, seleccione GitHub Actions como fonte do Pages e execute o workflow manualmente em Actions.";
+          "Não foi possível carregar a última actualização. Verifique a ligação e tente novamente; os produtos disponíveis e a hora da última execução podem ser consultados no GitHub Actions.";
       }
     } finally {
       if (button) {
