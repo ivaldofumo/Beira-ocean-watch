@@ -64,6 +64,15 @@
     .key-dot{width:10px;height:10px;display:inline-block;border-radius:50%}
     .source-links li{margin:0 0 10px;color:#536a78;font-size:13px;line-height:1.65}
     .source-links a{font-weight:600}
+    .latest-status-panel{display:grid;gap:8px}
+    .latest-status-meta{display:flex;flex-wrap:wrap;gap:8px 26px;color:#657985;font-size:12px}
+    .latest-status-meta strong{color:#17496b}
+    .latest-refresh{justify-self:start;padding:7px 12px;border:1px solid #b8cbd6;background:#fff;color:#285d7d;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+    .latest-refresh:hover{background:#eaf3f7}
+    .latest-product-image{display:block;width:100%;height:220px;object-fit:contain;background:#fff}
+    .latest-product-image[hidden]{display:none!important}
+    .latest-product-grid .figure-card{overflow:hidden}
+    .latest-product-grid .figure-card figcaption{min-height:58px}
     .assessment-footer{padding:20px 0;border-top:1px solid #d9e2e8;color:#637985;font-size:12px}
     @media(max-width:900px){.metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pipeline{grid-template-columns:repeat(2,minmax(0,1fr))}.pipeline-step:after{display:none!important}}
     @media(max-width:680px){.page-intro .intro-grid{grid-template-columns:1fr}.figure-grid,.two-col{grid-template-columns:1fr}.figure-wide{grid-column:auto}.metric-card{min-height:100px;padding:12px}.metric-card strong{font-size:22px}.pipeline{grid-template-columns:1fr}.assessment-nav{gap:8px 13px}.assessment-nav a{font-size:12px}}
@@ -97,6 +106,7 @@
         <a href="#sistema">Sistema</a>
         <a href="#diagnostico">Diagnóstico</a>
         <a href="#mapas-regionais">Mapas regionais</a>
+        <a href="#produtos-automaticos">Dados recentes</a>
         <a href="#cenario">Cenário</a>
         <a href="#risco">Risco</a>
         <a href="#parecer">Parecer</a>
@@ -140,6 +150,7 @@
         <a href="#enquadramento">Enquadramento</a>
         <a href="#sistema">Sistema de observação</a>
         <a href="#diagnostico">Diagnóstico</a>
+        <a href="#produtos-automaticos">Dados recentes</a>
         <a href="#cenario">Cenário prospectivo</a>
         <a href="#integracao">Integração</a>
         <a href="#risco">Risco</a>
@@ -444,6 +455,72 @@
           </figure>
         </div>
         <div class="note-panel"><strong>Leitura cartográfica:</strong> os campos usam as grelhas nativas de cada produto. O ponto de referência (20,0°S; 35,5°E) está assinalado a âmbar. A resolução de cerca de 8–9 km é adequada apenas a interpretação regional offshore e não resolve pormenores portuários ou de rebentação.</div>
+      </div>
+    </section>
+
+    <section class="content-section section-muted" id="produtos-automaticos">
+      <div class="container">
+        <div class="section-heading">
+          <div><p class="section-kicker">PRODUTOS ACTUALIZÁVEIS · COPERNICUS MARINE</p><h2>Dados mais recentes de ondas e correntes</h2></div>
+          <p>Produtos derivados da aquisição programática dos campos de ondas e correntes superficiais SMOC para o sector oceânico adjacente à Beira. O painel apresenta a última execução bem-sucedida e os tempos válidos efectivamente devolvidos pelas fontes.</p>
+        </div>
+
+        <div class="snapshot-note latest-status-panel" role="status" aria-live="polite">
+          <strong>Estado da aquisição automática</strong>
+          <span data-latest-status>Aguardando a primeira execução do workflow e a configuração das credenciais Copernicus Marine e da publicação GitHub Pages.</span>
+          <div class="latest-status-meta">
+            <span>Última execução: <strong data-latest-generated>—</strong></span>
+            <span>Tempo comum dos mapas: <strong data-latest-reference>—</strong></span>
+          </div>
+          <button class="latest-refresh" type="button" data-latest-refresh>Actualizar painel</button>
+        </div>
+
+        <div class="metric-grid latest-metrics">
+          <div class="metric-card"><span>Última altura significativa disponível</span><strong data-latest-hs>—</strong><small data-latest-wave-time>VHM0 · tempo válido</small></div>
+          <div class="metric-card"><span>Último período espectral disponível</span><strong data-latest-period>—</strong><small>VTM02 · tempo válido</small></div>
+          <div class="metric-card"><span>Última corrente superficial total</span><strong data-latest-current>—</strong><small data-latest-current-time>SMOC · módulo vectorial</small></div>
+          <div class="metric-card"><span>Tempos coincidentes</span><strong data-latest-common-count>—</strong><small>Ondas e correntes · ponto de referência</small></div>
+        </div>
+
+        <h3 class="section-subtitle">Mapas e séries temporais actualizáveis</h3>
+        <div class="figure-grid latest-product-grid">
+          <figure class="figure-card">
+            <h3 class="figure-title">Altura significativa e propagação das ondas</h3>
+            <img class="latest-product-image" data-latest-image="waves_map_latest.svg" alt="Mapa automático da altura significativa e propagação das ondas" hidden>
+            <figcaption>Campo VHM0 e setas no sentido de propagação (direcção de proveniência convertida em direcção para onde as ondas se deslocam).</figcaption>
+          </figure>
+          <figure class="figure-card">
+            <h3 class="figure-title">Corrente superficial total</h3>
+            <img class="latest-product-image" data-latest-image="currents_map_latest.svg" alt="Mapa automático da velocidade e direcção da corrente superficial total" hidden>
+            <figcaption>Módulo de (utotal, vtotal) e direcção de deslocamento. Células mascaradas mantêm-se sem valor.</figcaption>
+          </figure>
+          <figure class="figure-card">
+            <h3 class="figure-title">Evolução temporal das ondas</h3>
+            <img class="latest-product-image" data-latest-image="waves_timeseries_latest.svg" alt="Série temporal automática de altura, período e direcção das ondas" hidden>
+            <figcaption>Altura significativa, período espectral e direcção de proveniência no ponto de referência.</figcaption>
+          </figure>
+          <figure class="figure-card">
+            <h3 class="figure-title">Componentes da circulação SMOC</h3>
+            <img class="latest-product-image" data-latest-image="currents_components_latest.svg" alt="Séries das componentes oceânica, de maré, Stokes e corrente total" hidden>
+            <figcaption>Magnitudes das componentes oceânica, de maré e deriva de Stokes, e velocidade superficial total.</figcaption>
+          </figure>
+          <figure class="figure-card">
+            <h3 class="figure-title">Série integrada de ondas e correntes</h3>
+            <img class="latest-product-image" data-latest-image="integrated_timeseries_latest.svg" alt="Série temporal integrada de ondas e correntes coincidentes" hidden>
+            <figcaption>Altura significativa e velocidade da corrente total em tempos coincidentes; os painéis usam escalas próprias.</figcaption>
+          </figure>
+        </div>
+
+        <div class="download-list" aria-label="Descarregar dados automáticos">
+          <a data-latest-download="waves_point_latest.csv" href="data/latest/waves_point_latest.csv" hidden>CSV · Ondas no ponto</a>
+          <a data-latest-download="currents_point_latest.csv" href="data/latest/currents_point_latest.csv" hidden>CSV · Correntes no ponto</a>
+          <a data-latest-download="integrated_waves_currents_latest.csv" href="data/latest/integrated_waves_currents_latest.csv" hidden>CSV · Série integrada</a>
+          <a data-latest-manifest href="data/latest/manifest.json" hidden>JSON · Metadados e proveniência da última execução</a>
+        </div>
+
+        <div class="note-panel warning">
+          <strong>Âmbito de utilização:</strong> estes produtos são resultados de modelos de análise/previsão, não observações locais nem avisos oficiais. A automatização melhora a actualização dos dados, mas não substitui validação com bóias, ADCP, drifters ou avisos do INAM/INGD, nem determina a segurança de embarcações.
+        </div>
       </div>
     </section>
 
@@ -1054,5 +1131,6 @@
 </script>
 
   <script src="../assets/js/main.js"></script>
+  <script src="assets/js/latest-products.js"></script>
 </body>
 </html>
