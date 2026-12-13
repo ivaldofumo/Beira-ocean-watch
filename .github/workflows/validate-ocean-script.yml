@@ -1,0 +1,30 @@
+name: Validate ocean data automation
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/update_copernicus_products.py"
+      - ".github/workflows/validate-ocean-script.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "scripts/update_copernicus_products.py"
+      - ".github/workflows/validate-ocean-script.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  python-syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile-check acquisition script
+        run: python -m py_compile scripts/update_copernicus_products.py
