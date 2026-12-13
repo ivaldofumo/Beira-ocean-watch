@@ -386,11 +386,10 @@ def main():
         # Render the two current/wave regional fields at a common valid time.
         # Wave direction is a "coming from" direction; convert to propagation "towards".
         w_t,w_lat,w_lon=names(waves_ds)
-        w_dir=waves_ds["VMDR"].sel({w_t:common_time.to_datetime64()},method="nearest").squeeze(drop=True).transpose(w_lat,w_lon)
-        w_to=(np.asarray(w_dir.values,dtype=float)+180)%360
+        w_to=(waves_ds["VMDR"]+180.0)%360.0
         waves_ds=waves_ds.assign({
-            "_wave_u": ((w_lat,w_lon), np.sin(np.deg2rad(w_to))),
-            "_wave_v": ((w_lat,w_lon), np.cos(np.deg2rad(w_to))),
+            "_wave_u": np.sin(np.deg2rad(w_to)),
+            "_wave_v": np.cos(np.deg2rad(w_to)),
         })
         render_map(
             OUT/"waves_map_latest.svg","Altura significativa e propagação das ondas",
