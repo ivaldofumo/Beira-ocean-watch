@@ -77,6 +77,17 @@ A deriva de Stokes representa uma velocidade média associada ao movimento orbit
 
 Às 00:00 UTC de 12/12/2026, as ondas provinham de 135,4° (SE) e propagavam-se aproximadamente para 315,4° (NW); a velocidade superficial total deslocava-se para 312,8° (NW). A diferença angular de cerca de 2,6° descreve um alinhamento cinemático instantâneo, não prova acoplamento dinâmico nem causalidade. A correlação exploratória entre Hs e magnitude da velocidade total nos 56 tempos coincidentes foi r ≈ 0,07, uma associação linear fraca na amostra curta. Sem campos de vento, espectros particionados, séries mais longas e observações in situ, não é possível atribuir os padrões a um mecanismo único.
 
+### 4.2 Produtos gráficos complementares
+
+Para tornar a variabilidade mais legível e permitir leitura em diferentes escalas, foram acrescentadas quatro visualizações derivadas dos CSV originais:
+
+1. **Climatologia mensal de Hs:** média mensal e P90, calculados a partir dos 262.992 registos horários ERA5 de 1991–2020.
+2. **Variabilidade interanual de Hs:** média anual e P95 para cada ano de 1991 a 2020; a figura é descritiva e não representa um teste de tendência.
+3. **Rosa direccional de ondas:** frequência por 16 sectores, com predominância de SE (54,54%), seguida de SSE (17,72%) e ESE (12,58%).
+4. **Série integrada ondas–correntes:** 56 tempos coincidentes, de três em três horas, entre 9 e 15 de Dezembro de 2026, com dois painéis de escalas independentes: VHM0 (m) e magnitude da corrente superficial total (m s⁻¹).
+
+Os gráficos são produzidos a partir dos ficheiros derivados publicados no repositório; os respectivos CSV permanecem disponíveis para consulta e reutilização. As quatro figuras ampliam a apresentação dos dados existentes, não introduzem novas observações nem alteram os valores calculados.
+
 ## 5. Diagnóstico no instante de referência
 
 Em 12/12/2026 às 00:00 UTC, no ponto de referência:
