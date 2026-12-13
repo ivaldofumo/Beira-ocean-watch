@@ -2,7 +2,7 @@
 
 | Requisito | Evidência publicada nesta página | Estado / ressalva |
 |---|---|---|
-| 5.1 Sistema de observação | ERA5, Copernicus Marine Waves e Surface Currents; variáveis, resoluções, cadências e coberturas | Coberto; sem observações locais |
+| 5.1 Sistema de observação | ERA5, Copernicus Marine Waves e SMOC; variáveis, resoluções, cobertura e cadência temporal; workflow GitHub Actions e script de aquisição/controlo de qualidade preparados | Fontes e escalas documentadas; automatização configurada em código, mas Secrets, fonte Pages e primeira execução bem-sucedida ainda pendentes; sem observações locais |
 | 5.2 Diagnóstico oceanográfico | Três análises complementares; gráficos adicionais de climatologia mensal, série interanual, rosa de ondas em 16 sectores e série integrada de 56 tempos; interpretação de vento/fetch/swell, sazonalidade média versus P95, períodos espectrais, marés, circulação regional, vórtices e deriva de Stokes | Coberto com dados derivados, visualizações e interpretação física; mecanismos específicos do período não são atribuídos sem vento, partições espectrais ou validação in situ |
 | 5.3 Cenário futuro/prospectiva | Tempo válido de 12/12/2026 às 00:00 UTC nos produtos de análise/previsão | Coberto com reserva: inicialização e lead time não disponíveis nos NetCDF |
 | 5.4 Integração de fontes | Hs, VTM02, VMDR, componentes oceânicas, de maré e Stokes, velocidade total | Coberto; direcção de onda (de onde vem) distinguida da corrente (para onde vai) |
@@ -15,7 +15,7 @@
 
 ## Afirmações que devem ser evitadas
 
-1. A plataforma não actualiza automaticamente nesta versão; as descargas foram manuais.
+1. O workflow e o script de aquisição foram preparados, mas a actualização automática ainda não foi comprovada com uma execução bem-sucedida; os dados usados nos resultados da avaliação foram previamente descarregados e processados.
 2. Não foi calculada skill por lead time.
 3. Não se pode classificar o ponto como seguro/perigoso para navegação nem emitir autorização go/no-go.
 4. Não se atribui causalidade a alinhamento vectorial ou correlação fraca.
