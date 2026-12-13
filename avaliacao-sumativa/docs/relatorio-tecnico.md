@@ -124,6 +124,37 @@ A documentação do Banco Mundial identifica a província de Sofala entre as ár
 
 A magnitude indicada na matriz é potencial e qualitativa; não representa danos medidos nem uma estimativa monetária ou populacional. A probabilidade não foi calculada para os perigos meteorológicos e costeiros porque as variáveis, as previsões probabilísticas e os dados de exposição necessários não fazem parte da análise actual. A matriz não constitui um aviso oficial nem uma decisão de segurança.
 
+### 7.1 Parecer operacional (requisito 5.6)
+
+**Instante de referência:** 12 de Dezembro de 2026, 00:00 UTC; ponto offshore 20,0° S; 35,5° E. Os valores são campos modelados válidos para o instante e não observações directas em tempo real.
+
+| Elemento | Resultado / interpretação |
+|---|---|
+| Situação das ondas | VHM0 = 1,32 m; VTM02 = 5,35 s; proveniência de 135,4° (SE). |
+| Corrente superficial total | 0,453 m s⁻¹, para 312,8° (NW); a componente de maré tem magnitude 0,437 m s⁻¹. |
+| Relação direccional | Propagação das ondas 315,4° (NW) e corrente 312,8° (NW); diferença de cerca de 2,6°, apenas cinemática e instantânea. |
+| Evolução posterior indicada pelo produto | Médias diárias de VHM0: 1,04 m (13/12), 0,97 m (14/12), 1,07 m (15/12) e 1,36 m (16/12). Em 17/12 existe apenas um tempo válido às 00:00 UTC (1,44 m), não uma média diária. |
+| Grau de confiança | Moderado para a descrição dos campos offshore; baixo para trajectórias reais e condições costeiras/segurança específica; não avaliado para ciclones, cheias e inundação neste conjunto. |
+
+A sequência de ondas indica redução da altura significativa até 14 de Dezembro, seguida de recuperação. O ficheiro não inclui referência independente à inicialização nem lead time; por isso, não se avalia a antecedência exacta nem a skill por prazo. Não foram extrapolados campos de correntes depois de 15/12 às 21:00 UTC.
+
+**Riscos e recomendações.** A configuração modelada é relevante para contextualizar agitação e circulação superficial, planear observações e considerar possível deslocamento de equipamentos flutuantes. Não permite calcular probabilidade de acidente, perda de artes ou trajectória de embarcação. Para operações marítimas e offshore, os produtos devem ser combinados com observações locais, actualizações, avisos e critérios operacionais próprios. Para pescadores, a informação serve apenas de contexto complementar; decisões de saída para o mar devem considerar avisos do INAM, condições locais e orientações das estruturas competentes. Para ciclones, cheias e inundação, devem ser consultados os avisos oficiais do INAM e do INGD e informação meteorológica/hidrológica específica.
+
+**Parecer consolidado.** No instante de referência, os produtos modelados indicam ondas de 1,32 m provenientes de sudeste e corrente superficial total de 0,453 m s⁻¹ para noroeste. A sequência temporal de ondas indica redução até 14 de Dezembro e recuperação posterior. A confiança é moderada na descrição dos campos offshore, mas baixa ou não determinada para impactos locais e segurança de actividades específicas. Recomenda-se a utilização da informação para contextualização, planeamento de observações e comunicação técnica, em articulação com observações locais e avisos oficiais. O sistema não emite alertas nem decisões go/no-go.
+
+### 7.2 Apoio à decisão (requisito 5.7)
+
+| Utilizador / sector | Informação e riscos de interesse | Decisões que pode apoiar | Comunicação |
+|---|---|---|---|
+| Pescadores artesanais e Conselhos Comunitários de Pesca | Estado do mar, ondas adversas, vento forte, tempestades, ciclones, correntes, deslocamento de redes/equipamentos, inundação costeira e cheias quando existirem avisos oficiais. | Preparar actividades, proteger embarcações e artes de pesca, consultar avisos antes da saída e organizar preparação comunitária. | Conselhos Comunitários de Pesca, URBE, associações, autoridades locais, rádio comunitária, SMS e mensagens de voz, em articulação com avisos oficiais. |
+| Mulheres e intervenientes da cadeia de valor da pesca | Tempestades, ciclones, inundação, interrupção do desembarque, danos em locais de processamento e perturbações no transporte/comercialização. | Preparar processamento, conservação, armazenamento, transporte e comercialização; proteger meios de subsistência. | Associações, estruturas comunitárias, mercados e autoridades locais. |
+| Autoridades marítimas e gestores portuários | Ondas, correntes, vento, condições costeiras e avisos marítimos. | Contextualizar o estado offshore, priorizar monitorização e solicitar informação local complementar. | Boletins técnicos, mapas, séries temporais e canais institucionais. |
+| Operadores offshore e marítimos | Altura/período de ondas, direcção, correntes, vento e condições meteorológicas adversas. | Planear tarefas e campanhas e comparar condições com critérios operacionais próprios. | Boletins técnicos, tabelas, mapas e canais institucionais. |
+| Protecção civil e autoridades locais | Ciclones, precipitação intensa, sobre-elevação meteorológica, inundação costeira e cheias. | Articular contexto oceânico com avisos oficiais, dados hidrológicos e procedimentos de preparação e resposta. | INAM, INGD, autoridades locais, estruturas comunitárias, rádio e mecanismos oficiais de alerta. |
+| Equipas de resposta à poluição marinha | Correntes superficiais, ondas, vento e transporte potencial de materiais flutuantes. | Enquadrar observações e recolha de dados; não substituir modelos de trajectória de derrame. | Boletins técnicos, mapas vectoriais e equipas de campo. |
+| Gestores ambientais e equipas científicas | Variabilidade de ondas/correntes, transporte superficial, máscaras e incertezas. | Planear campanhas, bóias, ADCP, drifters e recolha de dados. | Website, ficheiros de dados, relatórios e documentação metodológica. |
+
+A comunicação deve identificar zona, validade temporal, fonte e limitações. Os avisos e orientações de segurança permanecem sob responsabilidade das entidades oficiais.
 ## 8. Limitações e responsabilidade técnica
 
 ### 8.1 Limitações dos dados
