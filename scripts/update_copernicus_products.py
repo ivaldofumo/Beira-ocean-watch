@@ -435,8 +435,10 @@ def main():
             ],height=370,
         )
 
-        wave_times=pd.to_datetime(waves_ds[time_name(waves_ds)].values,utc=True)
-        current_times=pd.to_datetime(currents_ds[time_name(currents_ds)].values,utc=True)
+        wave_time_coord=names(waves_ds)[0]
+        current_time_coord=names(currents_ds)[0]
+        wave_times=pd.to_datetime(waves_ds[wave_time_coord].values,utc=True)
+        current_times=pd.to_datetime(currents_ds[current_time_coord].values,utc=True)
         generated=datetime.now(timezone.utc)
         manifest={
             "generated_at_utc":generated.isoformat(),
