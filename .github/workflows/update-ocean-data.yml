@@ -44,6 +44,9 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install -r requirements-ocean-update.txt
 
+      - name: Validar sintaxe do script de aquisição
+        run: python -m py_compile scripts/update_copernicus_products.py
+
       - name: Adquirir, verificar e processar ondas e correntes
         run: python scripts/update_copernicus_products.py
 
