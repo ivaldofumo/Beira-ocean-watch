@@ -55,13 +55,17 @@ Para o sector offshore representado, a configuração justifica atenção à pot
 
 **Este sistema académico não emite avisos oficiais, não declara condições seguras/inseguras e não fornece autorização go/no-go.**
 
-## Utilizadores e aplicações
+## Utilizadores e apoio à decisão
 
-- **Autoridades marítimas e gestores portuários:** contextualização do estado offshore e pedido de informação complementar.
-- **Operadores offshore:** preparação da monitorização meteo-oceanográfica antes de tarefas.
-- **Equipas de resposta à poluição marinha:** enquadramento direccional inicial do transporte superficial, não trajectórias de derrame.
-- **Gestores ambientais e equipas científicas:** planeamento de campanhas, bóias e drifters.
-- **Comunidades de pesca artesanal:** contextualização educativa; não usar para decidir a segurança de pequenas embarcações.
+- **Pescadores artesanais e Conselhos Comunitários de Pesca:** informação sobre estado do mar, ondas adversas e correntes, complementada por avisos de vento forte, tempestades, ciclones, cheias e inundação costeira. Pode apoiar a preparação da actividade, a protecção de embarcações e artes de pesca e a consulta de avisos antes da saída. A partilha pode ocorrer através dos Conselhos Comunitários de Pesca, URBE, associações, autoridades locais, rádio comunitária, SMS e mensagens de voz. Os valores offshore desta plataforma não determinam se é seguro sair para o mar.
+- **Mulheres e intervenientes da cadeia de valor da pesca:** informação sobre tempestades, ciclones, inundação, interrupção de desembarque, processamento, transporte e comercialização do pescado.
+- **Autoridades marítimas e gestores portuários:** contextualização de ondas e correntes offshore, para apoiar monitorização e solicitação de dados locais de maior resolução.
+- **Operadores offshore e marítimos:** planeamento de tarefas e campanhas com base nos campos de ondas e correntes, em articulação com observações locais e critérios operacionais próprios.
+- **Protecção civil e autoridades locais:** articulação do contexto oceânico com avisos do INAM, dados hidrológicos, informação do INGD e procedimentos oficiais de preparação/resposta.
+- **Equipas de resposta à poluição marinha:** enquadramento inicial da circulação superficial e planeamento de observações, sem substituir um modelo validado de trajectória de derrame.
+- **Gestores ambientais e equipas científicas:** planeamento de campanhas e observações com bóias, ADCP, drifters e marégrafos.
+
+A comunicação deve identificar a área, data/hora de validade, fonte e limitações. A plataforma não emite avisos oficiais nem recomenda decisões de segurança isoladamente.
 
 ## Observações adicionais e validação
 
