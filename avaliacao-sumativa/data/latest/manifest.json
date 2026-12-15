@@ -1,6 +1,6 @@
 {
-  "generated_at_utc": "2026-12-14T05:16:09.960776+00:00",
-  "reference_time_utc": "2026-12-14T06:00:00+00:00",
+  "generated_at_utc": "2026-12-15T11:37:53.455874+00:00",
+  "reference_time_utc": "2026-12-15T12:00:00+00:00",
   "reference_point": {
     "requested": {
       "latitude": -20.0,
@@ -18,25 +18,25 @@
   "waves": {
     "product_id": "GLOBAL_ANALYSISFORECAST_WAV_001_027",
     "dataset_id": "cmems_mod_glo_wav_anfc_0.083deg_PT3H-i",
-    "time_start_utc": "2026-12-13T06:00:00+00:00",
-    "time_end_utc": "2026-12-17T03:00:00+00:00",
+    "time_start_utc": "2026-12-14T12:00:00+00:00",
+    "time_end_utc": "2026-12-18T09:00:00+00:00",
     "valid_times": 32,
     "point_records": 32,
-    "last_time_utc": "2026-12-17T03:00:00+00:00",
+    "last_time_utc": "2026-12-18T09:00:00+00:00",
     "latest": {
-      "VHM0_m": 1.4199999682605267,
-      "VTM02_s": 5.619999874383211,
-      "VMDR_from_deg": 140.52000088244677
+      "VHM0_m": 1.459999967366457,
+      "VTM02_s": 8.189999816939235,
+      "VMDR_from_deg": 138.82000092044473
     }
   },
   "currents": {
     "product_id": "GLOBAL_ANALYSISFORECAST_PHY_001_024",
     "dataset_id": "cmems_mod_glo_phy_anfc_merged-uv_PT1H-i",
-    "time_start_utc": "2026-12-13T05:00:00+00:00",
-    "time_end_utc": "2026-12-17T05:00:00+00:00",
+    "time_start_utc": "2026-12-14T11:00:00+00:00",
+    "time_end_utc": "2026-12-18T11:00:00+00:00",
     "valid_times": 97,
     "point_records": 97,
-    "last_time_utc": "2026-12-17T05:00:00+00:00",
+    "last_time_utc": "2026-12-18T11:00:00+00:00",
     "variable_mapping": {
       "uo": "uo",
       "vo": "vo",
@@ -47,25 +47,25 @@
       "total_velocity_source": "published utotal/vtotal"
     },
     "latest": {
-      "uo_m_s": 0.216796875,
-      "vo_m_s": 0.2294921875,
-      "utide_m_s": -0.1337890625,
-      "vtide_m_s": 0.015625,
+      "uo_m_s": 0.3173828125,
+      "vo_m_s": -0.009765625,
+      "utide_m_s": 0.1884765625,
+      "vtide_m_s": -0.0712890625,
       "stokes_u_m_s": -0.009765625,
-      "stokes_v_m_s": 0.0595703125,
-      "utotal_m_s": 0.0732421875,
-      "vtotal_m_s": 0.3046875,
-      "speed_oceanic_m_s": 0.31570167743187677,
-      "speed_tide_m_s": 0.13469838109505589,
-      "speed_stokes_m_s": 0.06036546664267809,
-      "speed_total_m_s": 0.31336702233329394,
-      "direction_total_towards_deg": 13.516568108791319
+      "stokes_v_m_s": 0.009765625,
+      "utotal_m_s": 0.49609375,
+      "vtotal_m_s": -0.0712890625,
+      "speed_oceanic_m_s": 0.3175330173415842,
+      "speed_tide_m_s": 0.20150817612182717,
+      "speed_stokes_m_s": 0.013810679320049757,
+      "speed_total_m_s": 0.5011897237785222,
+      "direction_total_towards_deg": 98.17746727545216
     }
   },
   "integration": {
     "coincident_records": 32,
-    "time_start_utc": "2026-12-13T06:00:00+00:00",
-    "time_end_utc": "2026-12-17T03:00:00+00:00"
+    "time_start_utc": "2026-12-14T12:00:00+00:00",
+    "time_end_utc": "2026-12-18T09:00:00+00:00"
   },
   "files": [
     "waves_point_latest.csv",
