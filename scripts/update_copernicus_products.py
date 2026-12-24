@@ -10,6 +10,7 @@ import html
 import json
 import math
 import os
+import re
 import shutil
 import sys
 import tempfile
@@ -196,11 +197,22 @@ def write_frame(df, path):
 
 
 def svg_text(x, y, text, attrs=""):
-    return (
-        f'<text x="{x:.1f}" y="{y:.1f}" fill="#536b79" '
-        f'font-family="Arial,sans-serif" font-size="12" {attrs}>'
-        f'{html.escape(str(text))}</text>'
+    # Merge caller attributes into defaults. SVG/XML rejects duplicate
+    # attribute names, so font-size/fill must never be emitted twice.
+    merged = {
+        "x": f"{x:.1f}",
+        "y": f"{y:.1f}",
+        "fill": "#536b79",
+        "font-family": "Arial,sans-serif",
+        "font-size": "12",
+    }
+    for name, value in re.findall(r'([A-Za-z_:][A-Za-z0-9_.:-]*)="([^"]*)"', attrs):
+        merged[name] = value
+    rendered = " ".join(
+        f'{name}="{html.escape(value, quote=True)}"'
+        for name, value in merged.items()
     )
+    return f'<text {rendered}>{html.escape(str(text))}</text>'
 
 
 def colour(value, low, high):
