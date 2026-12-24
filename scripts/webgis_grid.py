@@ -34,6 +34,14 @@ def export_grid(waves, currents, target, sources):
     data = dict(times=[pd.Timestamp(t).isoformat()+'Z' for t in times],
                 sources=sources, wave=extract(waves,['VHM0','VTM02','VMDR']),
                 flow=extract(currents,['utotal','vtotal']))
+    try:
+        if __package__:
+            from .webgis_weather import weather
+        else:
+            from webgis_weather import weather
+        data['met'] = weather(data['times'])
+    except Exception as exc:
+        print(f"::warning::Atmosfera indisponível, mantendo produtos oceânicos: {exc}")
     tmp = target.with_suffix('.tmp')
     tmp.write_text(json.dumps(data, separators=(',',':'),allow_nan=False))
     tmp.replace(target)

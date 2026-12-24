@@ -4,19 +4,41 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#edf3f6;color:#102f49;font:15px Arial,sans-serif}header,.row,nav,.tools{display:flex;align-items:center;gap:10px}header{background:#082941;color:white;padding:17px 4%;letter-spacing:1px}header svg{width:42px}header span{color:#63dfda}header small{margin-left:auto;color:#c6e3ef}main{max-width:1450px;margin:auto;padding:20px 3%}h1,h2,p{margin:0}h1{font-size:25px}h2{font-size:19px}nav{justify-content:space-between;margin-bottom:15px;flex-wrap:wrap}small,footer,summary{font-size:13px;line-height:1.55}small,footer{color:#526b80}#status{font-size:13px;background:#fff1cc;color:#714909;padding:8px 12px;border-radius:6px}.layout{display:grid;grid-template-columns:1fr 333px;gap:16px}section,aside{background:white;border:1px solid #d3e0e6;border-radius:14px;overflow:hidden;min-width:0}aside{padding:20px}.tools{padding:12px;flex-wrap:wrap}button,select{border:1px solid #ccdae1;border-radius:7px;background:white;padding:9px 12px;color:inherit;font-weight:bold;cursor:pointer}button:hover,button.active{background:#07566a;color:white}label{font-size:14px;cursor:pointer}input{accent-color:#087985}#map{position:relative;height:clamp(410px,57vh,700px);background:#dcecf4}canvas{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair}.zoom{position:absolute;right:12px;top:12px;display:grid;gap:5px}.zoom button{font-size:18px}.legend{position:absolute;bottom:12px;left:12px;background:#fffffff2;padding:10px 13px;border-radius:8px;min-width:175px;font-size:12px}.bar{height:8px;border-radius:4px;margin:6px 0}.ticks,.split{display:flex;justify-content:space-between;align-items:center}.time{padding:14px}.time input{flex:1;min-width:60px;width:100%}.time .row{margin-top:8px}#coord{font-size:21px;margin:7px 0}.eyebrow{font-size:11px;letter-spacing:1.5px;color:#087783;font-weight:700}.metric{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #e0eaed;font-size:14px}.metric b{font-size:16px}#graph{width:100%;display:block;margin:8px 0}aside p{margin-top:20px}#download{width:100%;margin-top:14px;background:#076976;color:white}footer{padding:15px 2px}details{margin-top:8px;overflow-wrap:anywhere}summary{cursor:pointer;font-weight:bold}a{color:#08617a}
 @media(max-width:860px){.layout{grid-template-columns:1fr}header small{display:none}h1{font-size:21px}.tools{gap:5px}.tools button{padding:9px}#map{height:430px}.time{font-size:13px}#graph{max-width:400px}main{padding:14px 2%}}
+
+[hidden]{display:none!important}.tabs{display:flex;gap:8px;margin-bottom:16px}.tabs button{border-radius:22px}
+.tabs button[aria-pressed=true]{background:#082941;color:white}
+#metcell{display:block;color:#006d76;margin-top:8px}.tools{gap:6px}.tools button{padding:9px}.metric{padding:9px 0}
+#compare{padding:20px;margin-top:16px}#compare svg{width:100%;max-height:270px;cursor:pointer}
+#history svg{width:100%;max-height:66vh;background:#dcecf4;display:block}
+#history select{width:100%;margin:14px 0;font-size:16px}
+#history p{line-height:1.5;margin:14px 0}
+#history .caption{padding:12px 18px;display:block}
+#history h2{font-size:24px}#history aside{line-height:1.5}
+#history .metric{flex-wrap:wrap;gap:6px}
+@media(max-width:600px){.tabs button{font-size:12px;padding:10px}#compare{padding:12px}.tools button{font-size:12px}.tools{padding:9px}.layout{gap:10px}#map{height:410px}}
 </style>
-<header><svg viewBox="0 0 44 36" fill="none" stroke="#53dfd5" stroke-width="3"><path id="w" d="M1 10Q11 0 22 10T43 10"/><use href="#w" y="8"/><use href="#w" y="16"/></svg><b>BEIRA <span>OCEAN WATCH</span></b><small>WEBGIS &nbsp; / &nbsp; MOÇAMBIQUE</small></header>
+<header><svg viewBox="0 0 44 36" fill="none" stroke="#53dfd5" stroke-width="3"><path id="w" d="M1 10Q11 0 22 10T43 10"/><use href="#w" y="8"/><use href="#w" y="16"/></svg><b>BEIRA <span>OCEAN WATCH</span></b><small>WEBGIS 2.0 &nbsp; / &nbsp; MOÇAMBIQUE</small></header>
 <main><nav><h1>Banco de Sofala · Beira</h1><div id="status" role="status">A carregar dados…</div></nav>
-<div class="layout"><section>
-<div class="tools"><button data-k="0" class="active">Altura das ondas</button><button data-k="1">Período</button><button data-k="2">Corrente total</button><label><input type="checkbox" id="vectors" checked> Setas</label></div>
+<div class="tabs"><button id="oceanTab" aria-pressed="true">Oceano e atmosfera</button><button id="stormTab" aria-pressed="false">Sistemas tropicais · 1991–2020</button></div>
+<div id="ocean"><div class="layout"><section>
+<div class="tools"><button data-k="0" class="active">Altura das ondas</button><button data-k="1">Período</button><button data-k="2">Corrente total</button><button data-k="5">Vento a 10 m</button><button data-k="6">Pressão</button><label><input type="checkbox" id="vectors" checked> Setas</label></div>
 <div id="map"><canvas aria-label="Mapa oceanográfico. Use as setas do teclado para mudar de célula." tabindex="0"></canvas>
 <div class="zoom"><button id="plus" aria-label="Aproximar">+</button><button id="minus" aria-label="Afastar">−</button><button id="home" aria-label="Repor vista">⌂</button></div>
 <div class="legend"><b id="key"></b><div class="bar"></div><div class="ticks"></div></div></div>
 <div class="time"><div class="split"><b id="date"></b><small>Maputo · UTC+2</small></div>
 <div class="row"><button id="play" aria-label="Reproduzir ou pausar">▶</button><button id="prev" aria-label="Anterior">‹</button><input id="slider" type="range" min="0" aria-label="Instante"><button id="next" aria-label="Seguinte">›</button></div></div></section>
 <aside><div class="eyebrow">PONTO DE CONSULTA</div><h2 id="coord"></h2><small>Toque no mapa para mudar de célula.</small>
-<div id="stats"></div><p class="eyebrow" id="series"></p><svg id="graph" viewBox="0 0 300 115"></svg>
+<div id="stats"></div><small id="metcell"></small><p class="eyebrow" id="series"></p><svg id="graph" viewBox="0 0 300 115"></svg>
 <small id="info"></small><button id="download">↓ &nbsp; Exportar série em CSV</button></aside></div>
-<footer><b>Copernicus Marine · Produto experimental.</b> Dados de análise e previsão de modelos. Não utilizar para navegação ou emissão de alertas.
-<details><summary>Fontes, resolução e interpretação</summary><p id="sources"></p>Grelhas de 1/12°. Célula mais próxima, sem interpolação. Azul claro de fundo indica ausência de cobertura ou de dados. Setas de comprimento fixo mostram o sentido de propagação das ondas ou de escoamento da corrente. Direcções em graus a partir do norte, no sentido horário. O horário é o de validade do modelo. O mapa não representa o canal de navegação. Costa generalizada de Wessel e Smith, <a href="https://www.soest.hawaii.edu/pwessel/gshhg/">GSHHG</a>, recorte via Basemap, <a href="https://www.gnu.org/licenses/lgpl-3.0.html">LGPL 3.0</a>.</details></footer></main>
-<script src="coast.js"></script><script src="app.js"></script></html>
+<section id="compare"><div class="eyebrow">INTERACÇÃO OCEANO–ATMOSFERA</div><h2>Ondas e vento no ponto seleccionado</h2><small>Os dois gráficos usam os mesmos horários e escalas verticais independentes. Seleccione um instante para o localizar no mapa.</small>
+<div id="plots"></div><small id="relation"></small></section></div>
+<div class="layout" id="history" hidden>
+<section><svg id="tracksMap" viewBox="0 0 760 540" role="img" aria-label="Trajectórias históricas junto à Beira"></svg><small class="caption">A linha a tracejado delimita aproximadamente 200 km. A linha destacada representa o trajecto do sistema escolhido. O ponto laranja assinala a posição tropical registada mais próxima.</small></section>
+<aside><div class="eyebrow">ARQUIVO · NOAA IBTrACS</div><h2>Passagens junto à Beira</h2>
+<select id="storm" aria-label="Sistema tropical"></select><div id="pass"></div>
+<p id="method"></p><label><input type="checkbox" id="others" checked> Mostrar as outras trajectórias</label>
+<p><small>As distâncias referem-se ao centro do sistema e à referência da Beira (19,83° S · 34,84° E). A proximidade não demonstra impacto local nem implica que o sistema tenha atingido intensidade ciclónica.</small></p>
+<button id="saveTrack">↓ Exportar trajecto regional</button></aside></div>
+<footer><b>Beira Ocean Watch · Produto experimental.</b> Dados de análise e previsão de modelos. Não utilizar para navegação ou emissão de alertas.
+<details><summary>Fontes, resolução e interpretação</summary><p id="sources"></p>Ondas e correntes Copernicus Marine a 1/12°. Vento e pressão ao nível médio do mar do ECMWF IFS a 0,25° via <a href="https://open-meteo.com/">Open-Meteo</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), extraídos a cada três horas e convertidos para mapas e séries. Na vista de pressão as setas mostram o vento. As direcções na tabela indicam a proveniência das ondas e do vento. Trajectórias regionais do <a href="https://www.ncei.noaa.gov/products/international-best-track-archive">NOAA IBTrACS v04r01</a> (SI, Knapp et al., DOI 10.25921/82ty-9e16). Célula mais próxima, sem interpolação. Azul claro de fundo indica ausência de cobertura ou de dados. Setas de comprimento fixo indicam para onde se propagam as ondas ou para onde se deslocam o ar e a água. Direcções em graus a partir do norte, no sentido horário. O horário é o de validade do modelo. O mapa não representa o canal de navegação. Costa generalizada de Wessel e Smith, <a href="https://www.soest.hawaii.edu/pwessel/gshhg/">GSHHG</a>, recorte via Basemap, <a href="https://www.gnu.org/licenses/lgpl-3.0.html">LGPL 3.0</a>.</details></footer></main>
+<script src="coast.js"></script><script src="tracks.js"></script><script src="views.js"></script><script src="app.js"></script></html>
