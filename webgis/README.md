@@ -17,3 +17,25 @@ O mapa acrescenta vento a 10 m (m/s, direcção de proveniência em graus) e pre
 A vista histórica é independente dos produtos de Dezembro de 2026. Dados de Knapp et al., NOAA/NCEI IBTrACS SI v04r01, DOI 10.25921/82ty-9e16. Fonte consultada em 24/12/2026: https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.SI.list.v04r01.csv
 
 Reprodução: python scripts/webgis_tracks.py ibtracs.SI.list.v04r01.csv. Filtro por data UTC de 1991 a 2020, trajectória principal, pelo menos uma posição NATURE=TS a até 200 km de 19,83° S, 34,84° E. A categoria de natureza tropical não impõe um limiar de intensidade. Distância esférica (raio de 6371 km), agrupamento por SID, mínimo entre posições tropicais do arquivo, sem estimação entre registos. Visualização e CSV incluem posições de outras fases num raio de 550 km. O arquivo contém 14 sistemas segundo este critério. A contagem não representa desembarques, impactos ou ocorrências de vento ciclónico na Beira.
+
+## WebGIS 3.0 · Idai
+
+A vista inicial é exclusivamente histórica. A animação percorre 88 instantes de 10 a 20 de Março de 2019 UTC. A caixa de 34–38° E e 22–18° S amplia a área de estudo. O passo temporal é de 3 h, com uma análise OISST por dia UTC. As outras vistas conservam os respectivos calendários. A automatização de ondas e correntes continua separada deste arquivo.
+
+Para regenerar na raiz com Python, numpy, xarray, h5netcdf, h5py e eccodes, execute:
+
+```
+python scripts/fetch_idai.py /tmp/idai-cache
+python scripts/idai.py /tmp/idai-cache
+python scripts/portable_idai.py
+```
+
+As ligações de aquisição estão no primeiro script. A disponibilidade dos servidores externos e as revisões de dados podem alterar resultados. A imagem gebco_latest depende da data da descarga. Versão consultada em 24 de Dezembro de 2026.
+
+- Reanálise ERA5 (Copernicus Climate Change Service via Open-Meteo, CC BY 4.0), 289 pontos. Amostragem horária reduzida a cada três horas.
+- NOAA/NCEP WAVEWATCH III multi_1, grelha glo_30m, altura significativa a cada 3 h. A grelha de 0,5° é grosseira para a zona costeira.
+- NOAA/NCEI OISST v2.1 (Huang et al., 2021), análise diária. O valor repetido em oito linhas de CSV deve ser contabilizado uma única vez por dia. Empates entre centros equidistantes seleccionam o centro a norte e a leste.
+- HYCOM + NCODA GOFS 3.1 GLBy0.08/expt_93.0 (HYCOM Consortium). Camada superior a 0 m. Campos subamostrados a cada dois pontos em longitude e cinco em latitude. Valores codificados -30000 preservados como ausentes. Escala 0,001 e soma de 20 apenas na salinidade. Velocidade calculada por hipotenusa das componentes horizontais. A elevação do modelo não estima directamente a maré de tempestade nem a inundação.
+- NOAA IBTrACS e GEBCO WMS como referências espaciais. Sem batimetria numérica. Não utilizar para navegação.
+
+No ponto 20° S, 35,5° E o teste de 14/03 às 18 UTC deve produzir 9,59 m de Hs, pressão de 982 hPa e vento a 10 m de 17,89 m/s. O gráfico acompanha a camada escolhida. As coordenadas efectivas constam no CSV, arredondadas a 0,001°. Nenhuma lacuna é substituída por zero. Os máximos são da série amostrada e não são medições locais.

@@ -91,7 +91,7 @@ function start(){
  $('#prev').onclick=()=>move(t-1);$('#next').onclick=()=>move(t+1);
  $('#play').onclick=()=>{if(timer){clearInterval(timer);timer=null}else timer=setInterval(()=>move(t+1),800);$('#play').textContent=timer?'Ⅱ':'▶'};
  $('#vectors').onchange=draw;
- document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{$('.active').classList.remove('active');b.classList.add('active');k=+b.dataset.k;render()});
+ document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{$('[data-k].active').classList.remove('active');b.classList.add('active');k=+b.dataset.k;render()});
  $('#plus').onclick=()=>zoom(1.4);$('#minus').onclick=()=>zoom(1/1.4);
  $('#home').onclick=()=>{cx=35.5;cy=-20;z=1;select(cx,cy)};
  canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,cx,cy]};
@@ -115,7 +115,7 @@ function start(){
    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/csv'}));a.download='beira_'+lon.toFixed(4)+'_'+lat.toFixed(4)+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
  };
  $('#sources').textContent=data.sources.join(' · ')+' · '+data.times.length+' instantes comuns. ';
- window.onresize=()=>{if(!$('#ocean').hidden)render()};render();
+ window.casePauseOcean=()=>{if(timer)$('#play').click()};window.onresize=()=>{if(!$('#ocean').hidden)render()};render();
 }
 async function load(){
  let archive=true;

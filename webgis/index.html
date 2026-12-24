@@ -16,10 +16,23 @@
 #history h2{font-size:24px}#history aside{line-height:1.5}
 #history .metric{flex-wrap:wrap;gap:6px}
 @media(max-width:600px){.tabs button{font-size:12px;padding:10px}#compare{padding:12px}.tools button{font-size:12px}.tools{padding:9px}.layout{gap:10px}#map{height:410px}}
+
+.tabs{flex-wrap:wrap}#idaiPanel{display:grid;grid-template-columns:230px minmax(0,1fr) 330px;gap:12px;align-items:start}
+#layers{display:grid;gap:5px;margin:15px 0}
+#layers button{text-align:left;padding:10px;font-size:14px}
+#idaiPanel aside{padding:16px}#idaiPanel h2{margin:6px 0 10px}#idaiPanel small{display:block;margin:9px 0}
+#caseMap{height:auto;max-height:64vh;max-width:100%;width:auto;aspect-ratio:752/800;margin:auto;touch-action:pan-y}
+#casePlot{width:100%;cursor:pointer}#caseCsv{background:#07566a;color:white;width:100%;margin-top:8px}
+#caseBar{height:10px;margin-top:7px;border-radius:5px}#caseTicks{font-size:12px}#opacity{width:100%}
+.caseFrame{background:#dcecf4}#caseSources{grid-column:1/-1;padding:15px;line-height:1.6;font-size:14px}
+#caseSources details{margin:0}#caseSources p{margin:8px 0}
+#idata{padding:14px 16px 0}#caseLegend{font-size:14px}
+@media(max-width:1100px){#idaiPanel{grid-template-columns:minmax(0,1fr) 315px}#controls{grid-column:1/-1}#layers{display:flex;flex-wrap:wrap}#controls small{display:inline}#opacity{width:110px;vertical-align:middle}#controls label{margin-right:12px}}
+@media(max-width:760px){#idaiPanel{grid-template-columns:1fr}#layers button{font-size:12px;padding:7px}#caseMap{width:100%;max-height:none}#casePlot{max-height:170px}.tabs{gap:5px}#caseTime{font-size:13px}}
 </style>
-<header><svg viewBox="0 0 44 36" fill="none" stroke="#53dfd5" stroke-width="3"><path id="w" d="M1 10Q11 0 22 10T43 10"/><use href="#w" y="8"/><use href="#w" y="16"/></svg><b>BEIRA <span>OCEAN WATCH</span></b><small>WEBGIS 2.0 &nbsp; / &nbsp; MOÇAMBIQUE</small></header>
+<header><svg viewBox="0 0 44 36" fill="none" stroke="#53dfd5" stroke-width="3"><path id="w" d="M1 10Q11 0 22 10T43 10"/><use href="#w" y="8"/><use href="#w" y="16"/></svg><b>BEIRA <span>OCEAN WATCH</span></b><small>WEBGIS 3.0 &nbsp; / &nbsp; MOÇAMBIQUE</small></header>
 <main><nav><h1>Banco de Sofala · Beira</h1><div id="status" role="status">A carregar dados…</div></nav>
-<div class="tabs"><button id="oceanTab" aria-pressed="true">Oceano e atmosfera</button><button id="stormTab" aria-pressed="false">Sistemas tropicais · 1991–2020</button></div>
+<div class="tabs"><button id="idaiTab" aria-pressed="false">Idai · Março de 2019</button><button id="oceanTab" aria-pressed="true">Oceano e atmosfera</button><button id="stormTab" aria-pressed="false">Sistemas tropicais · 1991–2020</button></div>
 <div id="ocean"><div class="layout"><section>
 <div class="tools"><button data-k="0" class="active">Altura das ondas</button><button data-k="1">Período</button><button data-k="2">Corrente total</button><button data-k="5">Vento a 10 m</button><button data-k="6">Pressão</button><label><input type="checkbox" id="vectors" checked> Setas</label></div>
 <div id="map"><canvas aria-label="Mapa oceanográfico. Use as setas do teclado para mudar de célula." tabindex="0"></canvas>
@@ -39,6 +52,26 @@
 <p id="method"></p><label><input type="checkbox" id="others" checked> Mostrar as outras trajectórias</label>
 <p><small>As distâncias referem-se ao centro do sistema e à referência da Beira (19,83° S · 34,84° E). A proximidade não demonstra impacto local nem implica que o sistema tenha atingido intensidade ciclónica.</small></p>
 <button id="saveTrack">↓ Exportar trajecto regional</button></aside></div>
+<div id="idaiPanel" hidden>
+<aside id="controls"><div class="eyebrow">ESTUDO DE CASO</div><h2>Ciclone Idai</h2><small>10–20 de Março de 2019 · UTC</small>
+<div id="layers"></div>
+<label><input type="checkbox" id="route" checked> Trajectória do Idai</label>
+<p><label for="opacity">Opacidade da camada</label> <input id="opacity" type="range" min="0" max="100" value="82"></p>
+<small>Reduza para 0% para ver o relevo GEBCO. O fundo é uma imagem sem consulta de profundidade.</small>
+<button id="resetCase">Repor ponto e hora</button></aside>
+<section><div class="caseFrame"><canvas width="752" height="800" id="caseMap" aria-label="Mapa do ciclone Idai. Clique para escolher um ponto."></canvas></div>
+<div id="idata"><b id="caseLegend"></b><div id="caseBar"></div><div id="caseTicks" class="split"></div></div>
+<div class="time"><div class="split"><b id="caseTime"></b><small>UTC · passo de 3 h</small></div><div class="row"><button id="casePlay" aria-label="Animar ou pausar">▶</button><input type="range" min="0" max="87" id="caseStep" aria-label="Hora da reconstrução"></div>
+<small>O círculo azul indica o ponto de consulta. O vermelho indica a posição do centro do Idai quando está no mapa.</small></div></section>
+<aside><div class="eyebrow">CONSULTA · TOQUE NO MAPA</div><h2 id="casePoint"></h2><small id="gridPoint"></small>
+<div id="caseStats"></div><small>* Análise diária, repetida nos oito horários UTC do dia. O traço indica ausência de dados.</small>
+<p class="eyebrow" id="caseSeries"></p><svg id="casePlot" viewBox="0 0 320 115"></svg><small id="extremes"></small>
+<button id="caseCsv">↓ Exportar 88 horários em CSV</button></aside>
+<section id="caseSources"><b>Reconstrução histórica experimental.</b> Os valores resultam de análises e modelos. A elevação do HYCOM não equivale à inundação costeira nem a uma leitura de marégrafo.
+<details><summary>Fontes, grelhas e limitações do estudo do Idai</summary>
+<p>Vento a 10 m e pressão média ao nível do mar da reanálise ERA5 via <a href="https://open-meteo.com/en/docs/historical-weather-api">Open-Meteo</a> (CC BY 4.0), a 0,25°. Ondas do <a href="https://polar.ncep.noaa.gov/waves/hindcasts/multi_1/201903/gribs/">NOAA/NCEP WAVEWATCH III multi_1</a> a 0,5°. Temperatura da análise diária <a href="https://www.ncei.noaa.gov/products/optimum-interpolation-sst">NOAA OISST v2.1</a>, a 0,25°.</p>
+<p>Correntes e salinidade a 0 m e elevação do <a href="https://www.hycom.org/dataserver/gofs-3pt1/analysis">HYCOM + NCODA GOFS 3.1</a>, experiência 93.0. Subamostragem a 0,16° de longitude e 0,20° de latitude. O CSV identifica as células mais próximas de cada produto, sem interpolação. As setas mostram o sentido do movimento. A resolução pode atenuar extremos e as máscaras costeiras diferem.</p>
+<p>Trajectória do NOAA IBTrACS SI v04r01. Relevo de <a href="https://www.gebco.net/data-products/gebco-web-services/web-map-service">GEBCO WMS</a>, camada gebco_latest consultada em 24/12/2026. A linha de costa generalizada pode diferir da imagem. A paleta da legenda representa a variável seleccionada a 100% de opacidade.</p></details></section></div>
 <footer><b>Beira Ocean Watch · Produto experimental.</b> Dados de análise e previsão de modelos. Não utilizar para navegação ou emissão de alertas.
-<details><summary>Fontes, resolução e interpretação</summary><p id="sources"></p>Ondas e correntes Copernicus Marine a 1/12°. Vento e pressão ao nível médio do mar do ECMWF IFS a 0,25° via <a href="https://open-meteo.com/">Open-Meteo</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), extraídos a cada três horas e convertidos para mapas e séries. Na vista de pressão as setas mostram o vento. As direcções na tabela indicam a proveniência das ondas e do vento. Trajectórias regionais do <a href="https://www.ncei.noaa.gov/products/international-best-track-archive">NOAA IBTrACS v04r01</a> (SI, Knapp et al., DOI 10.25921/82ty-9e16). Célula mais próxima, sem interpolação. Azul claro de fundo indica ausência de cobertura ou de dados. Setas de comprimento fixo indicam para onde se propagam as ondas ou para onde se deslocam o ar e a água. Direcções em graus a partir do norte, no sentido horário. O horário é o de validade do modelo. O mapa não representa o canal de navegação. Costa generalizada de Wessel e Smith, <a href="https://www.soest.hawaii.edu/pwessel/gshhg/">GSHHG</a>, recorte via Basemap, <a href="https://www.gnu.org/licenses/lgpl-3.0.html">LGPL 3.0</a>.</details></footer></main>
-<script src="coast.js"></script><script src="tracks.js"></script><script src="views.js"></script><script src="app.js"></script></html>
+<details><summary>Fontes das vistas oceânicas e do arquivo de sistemas tropicais</summary><p id="sources"></p>Ondas e correntes Copernicus Marine a 1/12°. Vento e pressão ao nível médio do mar do ECMWF IFS a 0,25° via <a href="https://open-meteo.com/">Open-Meteo</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), extraídos a cada três horas e convertidos para mapas e séries. Na vista de pressão as setas mostram o vento. As direcções na tabela indicam a proveniência das ondas e do vento. Trajectórias regionais do <a href="https://www.ncei.noaa.gov/products/international-best-track-archive">NOAA IBTrACS v04r01</a> (SI, Knapp et al., DOI 10.25921/82ty-9e16). Célula mais próxima, sem interpolação. Azul claro de fundo indica ausência de cobertura ou de dados. Setas de comprimento fixo indicam para onde se propagam as ondas ou para onde se deslocam o ar e a água. Direcções em graus a partir do norte, no sentido horário. O horário é o de validade do modelo. O mapa não representa o canal de navegação. Costa generalizada de Wessel e Smith, <a href="https://www.soest.hawaii.edu/pwessel/gshhg/">GSHHG</a>, recorte via Basemap, <a href="https://www.gnu.org/licenses/lgpl-3.0.html">LGPL 3.0</a>.</details></footer></main>
+<script src="coast.js"></script><script src="tracks.js"></script><script src="views.js"></script><script src="app.js"></script><script src="idai.js"></script><script src="relief.js"></script><script src="water_u.js"></script><script src="water_v.js"></script><script src="salinity.js"></script><script src="surf_el.js"></script><script src="case.js"></script><script>initCase();document.getElementById("idaiTab").click()</script></html>

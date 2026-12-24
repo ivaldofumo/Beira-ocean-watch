@@ -1,0 +1,7 @@
+from pathlib import Path
+import re
+p=Path('webgis')
+s=(p/'index.html').read_text()
+s=s.replace('<script src="coast.js">','<script>window.snapshot='+(p/'archive.json').read_text()+';</script><script src="coast.js">')
+s=re.sub(r'<script src="([a-z_]+.js)"></script>',lambda m:'<script>'+(p/m[1]).read_text()+'</script>',s)
+Path('Beira_Ocean_Watch_WebGIS_v3.html').write_text(s)
