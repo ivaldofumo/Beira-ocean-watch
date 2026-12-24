@@ -452,6 +452,14 @@ def main():
         wave_times=pd.to_datetime(waves_ds[wave_time_coord].values,utc=True)
         current_times=pd.to_datetime(currents_ds[current_time_coord].values,utc=True)
         generated=datetime.now(timezone.utc)
+        # Isolate optional WebGIS failures from the academic products.
+        try:
+            from webgis_grid import export_grid
+            export_grid(waves_ds, currents_ds, OUT/"grid.json", [wave_dataset,current_dataset])
+        except Exception as error:
+            (OUT/"grid.json").unlink(missing_ok=True)
+            print(f"::warning::WebGIS indisponível neste ciclo: {error}")
+
         manifest={
             "generated_at_utc":generated.isoformat(),
             "reference_time_utc":common_time.isoformat(),
@@ -512,3 +520,4 @@ if __name__=="__main__":
     except Exception as exc:
         print(f"ERROR: {exc}",file=sys.stderr)
         raise
+
