@@ -5,22 +5,22 @@
 <line x1="78" y1="174.0" x2="730" y2="174.0" stroke="#e4ecef"/>
 <text x="69.0" y="178.0" fill="#536b79" font-family="Arial,sans-serif" font-size="10" text-anchor="end">0.00</text>
 <line x1="78" y1="112.0" x2="730" y2="112.0" stroke="#e4ecef"/>
-<text x="69.0" y="116.0" fill="#536b79" font-family="Arial,sans-serif" font-size="10" text-anchor="end">1.54</text>
+<text x="69.0" y="116.0" fill="#536b79" font-family="Arial,sans-serif" font-size="10" text-anchor="end">1.16</text>
 <line x1="78" y1="50.0" x2="730" y2="50.0" stroke="#e4ecef"/>
-<text x="69.0" y="54.0" fill="#536b79" font-family="Arial,sans-serif" font-size="10" text-anchor="end">3.09</text>
-<polyline points="78.0,63.6 99.0,53.6 120.1,50.0 141.1,50.8 162.1,57.2 183.2,59.6 204.2,60.0 225.2,70.5 246.3,80.9 267.3,89.7 288.3,95.3 309.4,99.8 330.4,104.6 351.4,110.2 372.5,113.4 393.5,115.8 414.5,118.2 435.5,119.8 456.6,121.0 477.6,121.0 498.6,121.4 519.7,122.2 540.7,120.2 561.7,119.0 582.8,117.8 603.8,118.6 624.8,121.4 645.9,124.6 666.9,128.3 687.9,130.7 709.0,129.1 730.0,125.0" fill="none" stroke="#1688b4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="78.0" y="191.0" fill="#536b79" font-family="Arial,sans-serif" font-size="10" text-anchor="middle">24/12 21h</text>
-<text x="414.5" y="191.0" fill="#536b79" font-family="Arial,sans-serif" font-size="10" text-anchor="middle">26/12 21h</text>
-<text x="730.0" y="191.0" fill="#536b79" font-family="Arial,sans-serif" font-size="10" text-anchor="middle">28/12 18h</text>
+<text x="69.0" y="54.0" fill="#536b79" font-family="Arial,sans-serif" font-size="10" text-anchor="end">2.32</text>
+<polyline points="78.0,50.0 99.0,61.8 120.1,69.2 141.1,75.1 162.1,81.5 183.2,89.0 204.2,93.3 225.2,96.5 246.3,99.7 267.3,101.8 288.3,103.4 309.4,103.4 330.4,104.0 351.4,105.1 372.5,102.4 393.5,100.8 414.5,99.2 435.5,100.2 456.6,104.0 477.6,108.3 498.6,113.1 519.7,116.3 540.7,114.1 561.7,108.8 582.8,108.8 603.8,108.8 624.8,112.0 645.9,116.3 666.9,121.1 687.9,124.3 709.0,121.1 730.0,113.6" fill="none" stroke="#1688b4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="78.0" y="191.0" fill="#536b79" font-family="Arial,sans-serif" font-size="10" text-anchor="middle">25/12 21h</text>
+<text x="414.5" y="191.0" fill="#536b79" font-family="Arial,sans-serif" font-size="10" text-anchor="middle">27/12 21h</text>
+<text x="730.0" y="191.0" fill="#536b79" font-family="Arial,sans-serif" font-size="10" text-anchor="middle">29/12 18h</text>
 <text x="78.0" y="183.0" fill="#244e69" font-family="Arial,sans-serif" font-size="12" font-weight="700">Corrente superficial total (m/s)</text>
 <line x1="78" y1="315.0" x2="730" y2="315.0" stroke="#e4ecef"/>
 <text x="69.0" y="319.0" fill="#536b79" font-family="Arial,sans-serif" font-size="10" text-anchor="end">0.00</text>
 <line x1="78" y1="253.0" x2="730" y2="253.0" stroke="#e4ecef"/>
-<text x="69.0" y="257.0" fill="#536b79" font-family="Arial,sans-serif" font-size="10" text-anchor="end">0.36</text>
+<text x="69.0" y="257.0" fill="#536b79" font-family="Arial,sans-serif" font-size="10" text-anchor="end">0.37</text>
 <line x1="78" y1="191.0" x2="730" y2="191.0" stroke="#e4ecef"/>
-<text x="69.0" y="195.0" fill="#536b79" font-family="Arial,sans-serif" font-size="10" text-anchor="end">0.72</text>
-<polyline points="78.0,200.3 99.0,191.7 120.1,221.1 141.1,191.0 162.1,208.5 183.2,193.0 204.2,265.3 225.2,222.7 246.3,245.5 267.3,203.1 288.3,291.9 309.4,219.3 330.4,240.0 351.4,191.9 372.5,275.9 393.5,239.1 414.5,265.5 435.5,214.5 456.6,287.5 477.6,218.6 498.6,242.3 519.7,242.6 540.7,257.5 561.7,261.0 582.8,283.1 603.8,236.6 624.8,235.8 645.9,194.7 666.9,198.5 687.9,297.2 709.0,263.5 730.0,268.5" fill="none" stroke="#285d7d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="78.0" y="332.0" fill="#536b79" font-family="Arial,sans-serif" font-size="10" text-anchor="middle">24/12 21h</text>
-<text x="414.5" y="332.0" fill="#536b79" font-family="Arial,sans-serif" font-size="10" text-anchor="middle">26/12 21h</text>
-<text x="730.0" y="332.0" fill="#536b79" font-family="Arial,sans-serif" font-size="10" text-anchor="middle">28/12 18h</text>
+<text x="69.0" y="195.0" fill="#536b79" font-family="Arial,sans-serif" font-size="10" text-anchor="end">0.74</text>
+<polyline points="78.0,251.5 99.0,205.3 120.1,295.8 141.1,223.0 162.1,244.3 183.2,198.0 204.2,281.5 225.2,242.7 246.3,268.0 267.3,220.4 288.3,291.5 309.4,220.5 330.4,248.1 351.4,250.2 372.5,262.9 393.5,262.6 414.5,283.0 435.5,236.0 456.6,237.0 477.6,199.6 498.6,204.8 519.7,298.0 540.7,258.4 561.7,271.5 582.8,270.1 603.8,275.3 624.8,248.5 645.9,219.1 666.9,191.0 687.9,270.2 709.0,271.2 730.0,278.2" fill="none" stroke="#285d7d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="78.0" y="332.0" fill="#536b79" font-family="Arial,sans-serif" font-size="10" text-anchor="middle">25/12 21h</text>
+<text x="414.5" y="332.0" fill="#536b79" font-family="Arial,sans-serif" font-size="10" text-anchor="middle">27/12 21h</text>
+<text x="730.0" y="332.0" fill="#536b79" font-family="Arial,sans-serif" font-size="10" text-anchor="middle">29/12 18h</text>
 </svg>

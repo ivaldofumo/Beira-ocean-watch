@@ -4,502 +4,502 @@
 <rect width="100%" height="100%" fill="#fff"/>
 <text x="360.0" y="24.0" fill="#17496b" font-family="Arial,sans-serif" font-size="16" text-anchor="middle" font-weight="700">Velocidade e direcção da corrente superficial total</text>
 <rect x="70" y="48" width="570" height="335" fill="#f7fafb" stroke="#bbcbd4"/>
-<rect x="249.55" y="376.86" width="20.90" height="12.28" fill="#abccdb" stroke="#fff" stroke-width=".5"><title>35.167°E, -21.000°: 0.421 m/s</title></rect>
-<rect x="273.30" y="376.86" width="20.90" height="12.28" fill="#a8cad9" stroke="#fff" stroke-width=".5"><title>35.250°E, -21.000°: 0.443 m/s</title></rect>
-<rect x="297.05" y="376.86" width="20.90" height="12.28" fill="#84b2c8" stroke="#fff" stroke-width=".5"><title>35.333°E, -21.000°: 0.669 m/s</title></rect>
-<rect x="320.80" y="376.86" width="20.90" height="12.28" fill="#8db8cc" stroke="#fff" stroke-width=".5"><title>35.417°E, -21.000°: 0.612 m/s</title></rect>
-<rect x="344.55" y="376.86" width="20.90" height="12.28" fill="#6ea4bd" stroke="#fff" stroke-width=".5"><title>35.500°E, -21.000°: 0.813 m/s</title></rect>
-<rect x="368.30" y="376.86" width="20.90" height="12.28" fill="#9ec4d4" stroke="#fff" stroke-width=".5"><title>35.583°E, -21.000°: 0.503 m/s</title></rect>
-<rect x="392.05" y="376.86" width="20.90" height="12.28" fill="#cee3eb" stroke="#fff" stroke-width=".5"><title>35.667°E, -21.000°: 0.203 m/s</title></rect>
-<rect x="415.80" y="376.86" width="20.90" height="12.28" fill="#c3dbe6" stroke="#fff" stroke-width=".5"><title>35.750°E, -21.000°: 0.274 m/s</title></rect>
-<rect x="439.55" y="376.86" width="20.90" height="12.28" fill="#8fb9cd" stroke="#fff" stroke-width=".5"><title>35.833°E, -21.000°: 0.604 m/s</title></rect>
-<rect x="463.30" y="376.86" width="20.90" height="12.28" fill="#6ba2bc" stroke="#fff" stroke-width=".5"><title>35.917°E, -21.000°: 0.830 m/s</title></rect>
-<rect x="487.05" y="376.86" width="20.90" height="12.28" fill="#4d8eae" stroke="#fff" stroke-width=".5"><title>36.000°E, -21.000°: 1.019 m/s</title></rect>
-<rect x="510.80" y="376.86" width="20.90" height="12.28" fill="#357ea2" stroke="#fff" stroke-width=".5"><title>36.083°E, -21.000°: 1.175 m/s</title></rect>
-<rect x="534.55" y="376.86" width="20.90" height="12.28" fill="#25749a" stroke="#fff" stroke-width=".5"><title>36.167°E, -21.000°: 1.275 m/s</title></rect>
-<rect x="558.30" y="376.86" width="20.90" height="12.28" fill="#1b6d96" stroke="#fff" stroke-width=".5"><title>36.250°E, -21.000°: 1.339 m/s</title></rect>
-<rect x="582.05" y="376.86" width="20.90" height="12.28" fill="#186b94" stroke="#fff" stroke-width=".5"><title>36.333°E, -21.000°: 1.358 m/s</title></rect>
-<rect x="605.80" y="376.86" width="20.90" height="12.28" fill="#1b6d96" stroke="#fff" stroke-width=".5"><title>36.417°E, -21.000°: 1.341 m/s</title></rect>
-<rect x="629.55" y="376.86" width="20.90" height="12.28" fill="#217299" stroke="#fff" stroke-width=".5"><title>36.500°E, -21.000°: 1.300 m/s</title></rect>
-<rect x="249.55" y="362.90" width="20.90" height="12.28" fill="#9dc3d4" stroke="#fff" stroke-width=".5"><title>35.167°E, -20.917°: 0.509 m/s</title></rect>
-<rect x="273.30" y="362.90" width="20.90" height="12.28" fill="#accddb" stroke="#fff" stroke-width=".5"><title>35.250°E, -20.917°: 0.414 m/s</title></rect>
-<rect x="297.05" y="362.90" width="20.90" height="12.28" fill="#a1c5d6" stroke="#fff" stroke-width=".5"><title>35.333°E, -20.917°: 0.487 m/s</title></rect>
-<rect x="320.80" y="362.90" width="20.90" height="12.28" fill="#a5c8d7" stroke="#fff" stroke-width=".5"><title>35.417°E, -20.917°: 0.463 m/s</title></rect>
-<rect x="344.55" y="362.90" width="20.90" height="12.28" fill="#7cadc4" stroke="#fff" stroke-width=".5"><title>35.500°E, -20.917°: 0.724 m/s</title></rect>
-<rect x="368.30" y="362.90" width="20.90" height="12.28" fill="#9ec3d4" stroke="#fff" stroke-width=".5"><title>35.583°E, -20.917°: 0.506 m/s</title></rect>
-<rect x="392.05" y="362.90" width="20.90" height="12.28" fill="#bdd7e3" stroke="#fff" stroke-width=".5"><title>35.667°E, -20.917°: 0.311 m/s</title></rect>
-<rect x="415.80" y="362.90" width="20.90" height="12.28" fill="#d1e5ed" stroke="#fff" stroke-width=".5"><title>35.750°E, -20.917°: 0.179 m/s</title></rect>
-<rect x="439.55" y="362.90" width="20.90" height="12.28" fill="#98c0d2" stroke="#fff" stroke-width=".5"><title>35.833°E, -20.917°: 0.542 m/s</title></rect>
-<rect x="463.30" y="362.90" width="20.90" height="12.28" fill="#73a7c0" stroke="#fff" stroke-width=".5"><title>35.917°E, -20.917°: 0.778 m/s</title></rect>
-<rect x="487.05" y="362.90" width="20.90" height="12.28" fill="#5594b2" stroke="#fff" stroke-width=".5"><title>36.000°E, -20.917°: 0.969 m/s</title></rect>
-<rect x="510.80" y="362.90" width="20.90" height="12.28" fill="#3b82a5" stroke="#fff" stroke-width=".5"><title>36.083°E, -20.917°: 1.135 m/s</title></rect>
-<rect x="534.55" y="362.90" width="20.90" height="12.28" fill="#2a779d" stroke="#fff" stroke-width=".5"><title>36.167°E, -20.917°: 1.245 m/s</title></rect>
-<rect x="558.30" y="362.90" width="20.90" height="12.28" fill="#1d6f97" stroke="#fff" stroke-width=".5"><title>36.250°E, -20.917°: 1.323 m/s</title></rect>
-<rect x="582.05" y="362.90" width="20.90" height="12.28" fill="#186b94" stroke="#fff" stroke-width=".5"><title>36.333°E, -20.917°: 1.358 m/s</title></rect>
-<rect x="605.80" y="362.90" width="20.90" height="12.28" fill="#176b94" stroke="#fff" stroke-width=".5"><title>36.417°E, -20.917°: 1.367 m/s</title></rect>
-<rect x="629.55" y="362.90" width="20.90" height="12.28" fill="#1a6d95" stroke="#fff" stroke-width=".5"><title>36.500°E, -20.917°: 1.343 m/s</title></rect>
-<rect x="202.05" y="348.94" width="20.90" height="12.28" fill="#edf7fa" stroke="#fff" stroke-width=".5"><title>35.000°E, -20.833°: 0.004 m/s</title></rect>
-<rect x="225.80" y="348.94" width="20.90" height="12.28" fill="#b9d5e1" stroke="#fff" stroke-width=".5"><title>35.083°E, -20.833°: 0.334 m/s</title></rect>
-<rect x="249.55" y="348.94" width="20.90" height="12.28" fill="#a2c6d6" stroke="#fff" stroke-width=".5"><title>35.167°E, -20.833°: 0.483 m/s</title></rect>
-<rect x="273.30" y="348.94" width="20.90" height="12.28" fill="#adcddb" stroke="#fff" stroke-width=".5"><title>35.250°E, -20.833°: 0.411 m/s</title></rect>
-<rect x="297.05" y="348.94" width="20.90" height="12.28" fill="#aecedc" stroke="#fff" stroke-width=".5"><title>35.333°E, -20.833°: 0.406 m/s</title></rect>
-<rect x="320.80" y="348.94" width="20.90" height="12.28" fill="#acccdb" stroke="#fff" stroke-width=".5"><title>35.417°E, -20.833°: 0.420 m/s</title></rect>
-<rect x="344.55" y="348.94" width="20.90" height="12.28" fill="#8fbacd" stroke="#fff" stroke-width=".5"><title>35.500°E, -20.833°: 0.598 m/s</title></rect>
-<rect x="368.30" y="348.94" width="20.90" height="12.28" fill="#84b2c8" stroke="#fff" stroke-width=".5"><title>35.583°E, -20.833°: 0.670 m/s</title></rect>
-<rect x="392.05" y="348.94" width="20.90" height="12.28" fill="#9fc4d5" stroke="#fff" stroke-width=".5"><title>35.667°E, -20.833°: 0.501 m/s</title></rect>
-<rect x="415.80" y="348.94" width="20.90" height="12.28" fill="#d9eaf1" stroke="#fff" stroke-width=".5"><title>35.750°E, -20.833°: 0.129 m/s</title></rect>
-<rect x="439.55" y="348.94" width="20.90" height="12.28" fill="#a9cad9" stroke="#fff" stroke-width=".5"><title>35.833°E, -20.833°: 0.438 m/s</title></rect>
-<rect x="463.30" y="348.94" width="20.90" height="12.28" fill="#7fafc6" stroke="#fff" stroke-width=".5"><title>35.917°E, -20.833°: 0.701 m/s</title></rect>
-<rect x="487.05" y="348.94" width="20.90" height="12.28" fill="#609bb7" stroke="#fff" stroke-width=".5"><title>36.000°E, -20.833°: 0.900 m/s</title></rect>
-<rect x="510.80" y="348.94" width="20.90" height="12.28" fill="#4488a9" stroke="#fff" stroke-width=".5"><title>36.083°E, -20.833°: 1.078 m/s</title></rect>
-<rect x="534.55" y="348.94" width="20.90" height="12.28" fill="#2f7ba0" stroke="#fff" stroke-width=".5"><title>36.167°E, -20.833°: 1.208 m/s</title></rect>
-<rect x="558.30" y="348.94" width="20.90" height="12.28" fill="#227299" stroke="#fff" stroke-width=".5"><title>36.250°E, -20.833°: 1.294 m/s</title></rect>
-<rect x="582.05" y="348.94" width="20.90" height="12.28" fill="#1a6d95" stroke="#fff" stroke-width=".5"><title>36.333°E, -20.833°: 1.345 m/s</title></rect>
-<rect x="605.80" y="348.94" width="20.90" height="12.28" fill="#146993" stroke="#fff" stroke-width=".5"><title>36.417°E, -20.833°: 1.381 m/s</title></rect>
-<rect x="629.55" y="348.94" width="20.90" height="12.28" fill="#156993" stroke="#fff" stroke-width=".5"><title>36.500°E, -20.833°: 1.378 m/s</title></rect>
-<rect x="202.05" y="334.98" width="20.90" height="12.28" fill="#b2d0de" stroke="#fff" stroke-width=".5"><title>35.000°E, -20.750°: 0.379 m/s</title></rect>
-<rect x="225.80" y="334.98" width="20.90" height="12.28" fill="#c0d9e4" stroke="#fff" stroke-width=".5"><title>35.083°E, -20.750°: 0.292 m/s</title></rect>
-<rect x="249.55" y="334.98" width="20.90" height="12.28" fill="#a9cbda" stroke="#fff" stroke-width=".5"><title>35.167°E, -20.750°: 0.434 m/s</title></rect>
-<rect x="273.30" y="334.98" width="20.90" height="12.28" fill="#a9cad9" stroke="#fff" stroke-width=".5"><title>35.250°E, -20.750°: 0.437 m/s</title></rect>
-<rect x="297.05" y="334.98" width="20.90" height="12.28" fill="#b2d0de" stroke="#fff" stroke-width=".5"><title>35.333°E, -20.750°: 0.380 m/s</title></rect>
-<rect x="320.80" y="334.98" width="20.90" height="12.28" fill="#b0cfdd" stroke="#fff" stroke-width=".5"><title>35.417°E, -20.750°: 0.394 m/s</title></rect>
-<rect x="344.55" y="334.98" width="20.90" height="12.28" fill="#9ac1d2" stroke="#fff" stroke-width=".5"><title>35.500°E, -20.750°: 0.533 m/s</title></rect>
-<rect x="368.30" y="334.98" width="20.90" height="12.28" fill="#81b0c6" stroke="#fff" stroke-width=".5"><title>35.583°E, -20.750°: 0.691 m/s</title></rect>
-<rect x="392.05" y="334.98" width="20.90" height="12.28" fill="#8db8cc" stroke="#fff" stroke-width=".5"><title>35.667°E, -20.750°: 0.616 m/s</title></rect>
-<rect x="415.80" y="334.98" width="20.90" height="12.28" fill="#c7dee8" stroke="#fff" stroke-width=".5"><title>35.750°E, -20.750°: 0.243 m/s</title></rect>
-<rect x="439.55" y="334.98" width="20.90" height="12.28" fill="#b9d5e1" stroke="#fff" stroke-width=".5"><title>35.833°E, -20.750°: 0.331 m/s</title></rect>
-<rect x="463.30" y="334.98" width="20.90" height="12.28" fill="#8bb7cb" stroke="#fff" stroke-width=".5"><title>35.917°E, -20.750°: 0.629 m/s</title></rect>
-<rect x="487.05" y="334.98" width="20.90" height="12.28" fill="#6da3bd" stroke="#fff" stroke-width=".5"><title>36.000°E, -20.750°: 0.817 m/s</title></rect>
-<rect x="510.80" y="334.98" width="20.90" height="12.28" fill="#4f90af" stroke="#fff" stroke-width=".5"><title>36.083°E, -20.750°: 1.005 m/s</title></rect>
-<rect x="534.55" y="334.98" width="20.90" height="12.28" fill="#3881a4" stroke="#fff" stroke-width=".5"><title>36.167°E, -20.750°: 1.151 m/s</title></rect>
-<rect x="558.30" y="334.98" width="20.90" height="12.28" fill="#29779c" stroke="#fff" stroke-width=".5"><title>36.250°E, -20.750°: 1.251 m/s</title></rect>
-<rect x="582.05" y="334.98" width="20.90" height="12.28" fill="#1c6e96" stroke="#fff" stroke-width=".5"><title>36.333°E, -20.750°: 1.329 m/s</title></rect>
-<rect x="605.80" y="334.98" width="20.90" height="12.28" fill="#156a93" stroke="#fff" stroke-width=".5"><title>36.417°E, -20.750°: 1.376 m/s</title></rect>
-<rect x="629.55" y="334.98" width="20.90" height="12.28" fill="#126891" stroke="#fff" stroke-width=".5"><title>36.500°E, -20.750°: 1.397 m/s</title></rect>
-<rect x="178.30" y="321.02" width="20.90" height="12.28" fill="#c5dde7" stroke="#fff" stroke-width=".5"><title>34.917°E, -20.667°: 0.256 m/s</title></rect>
-<rect x="202.05" y="321.02" width="20.90" height="12.28" fill="#bcd7e2" stroke="#fff" stroke-width=".5"><title>35.000°E, -20.667°: 0.318 m/s</title></rect>
-<rect x="225.80" y="321.02" width="20.90" height="12.28" fill="#b5d2df" stroke="#fff" stroke-width=".5"><title>35.083°E, -20.667°: 0.360 m/s</title></rect>
-<rect x="249.55" y="321.02" width="20.90" height="12.28" fill="#afcedc" stroke="#fff" stroke-width=".5"><title>35.167°E, -20.667°: 0.400 m/s</title></rect>
-<rect x="273.30" y="321.02" width="20.90" height="12.28" fill="#aecedc" stroke="#fff" stroke-width=".5"><title>35.250°E, -20.667°: 0.404 m/s</title></rect>
-<rect x="297.05" y="321.02" width="20.90" height="12.28" fill="#b4d1df" stroke="#fff" stroke-width=".5"><title>35.333°E, -20.667°: 0.368 m/s</title></rect>
-<rect x="320.80" y="321.02" width="20.90" height="12.28" fill="#b4d2df" stroke="#fff" stroke-width=".5"><title>35.417°E, -20.667°: 0.367 m/s</title></rect>
-<rect x="344.55" y="321.02" width="20.90" height="12.28" fill="#a5c8d8" stroke="#fff" stroke-width=".5"><title>35.500°E, -20.667°: 0.462 m/s</title></rect>
-<rect x="368.30" y="321.02" width="20.90" height="12.28" fill="#91bbce" stroke="#fff" stroke-width=".5"><title>35.583°E, -20.667°: 0.586 m/s</title></rect>
-<rect x="392.05" y="321.02" width="20.90" height="12.28" fill="#679fba" stroke="#fff" stroke-width=".5"><title>35.667°E, -20.667°: 0.857 m/s</title></rect>
-<rect x="415.80" y="321.02" width="20.90" height="12.28" fill="#96bed0" stroke="#fff" stroke-width=".5"><title>35.750°E, -20.667°: 0.558 m/s</title></rect>
-<rect x="439.55" y="321.02" width="20.90" height="12.28" fill="#d2e5ed" stroke="#fff" stroke-width=".5"><title>35.833°E, -20.667°: 0.175 m/s</title></rect>
-<rect x="463.30" y="321.02" width="20.90" height="12.28" fill="#a5c8d7" stroke="#fff" stroke-width=".5"><title>35.917°E, -20.667°: 0.463 m/s</title></rect>
-<rect x="487.05" y="321.02" width="20.90" height="12.28" fill="#7daec5" stroke="#fff" stroke-width=".5"><title>36.000°E, -20.667°: 0.715 m/s</title></rect>
-<rect x="510.80" y="321.02" width="20.90" height="12.28" fill="#5d99b5" stroke="#fff" stroke-width=".5"><title>36.083°E, -20.667°: 0.920 m/s</title></rect>
-<rect x="534.55" y="321.02" width="20.90" height="12.28" fill="#4388a9" stroke="#fff" stroke-width=".5"><title>36.167°E, -20.667°: 1.084 m/s</title></rect>
-<rect x="558.30" y="321.02" width="20.90" height="12.28" fill="#307ba0" stroke="#fff" stroke-width=".5"><title>36.250°E, -20.667°: 1.207 m/s</title></rect>
-<rect x="582.05" y="321.02" width="20.90" height="12.28" fill="#237399" stroke="#fff" stroke-width=".5"><title>36.333°E, -20.667°: 1.289 m/s</title></rect>
-<rect x="605.80" y="321.02" width="20.90" height="12.28" fill="#196c95" stroke="#fff" stroke-width=".5"><title>36.417°E, -20.667°: 1.350 m/s</title></rect>
-<rect x="629.55" y="321.02" width="20.90" height="12.28" fill="#116791" stroke="#fff" stroke-width=".5"><title>36.500°E, -20.667°: 1.402 m/s</title></rect>
-<rect x="130.80" y="307.07" width="20.90" height="12.28" fill="#e5f2f6" stroke="#fff" stroke-width=".5"><title>34.750°E, -20.583°: 0.056 m/s</title></rect>
-<rect x="154.55" y="307.07" width="20.90" height="12.28" fill="#e1eff4" stroke="#fff" stroke-width=".5"><title>34.833°E, -20.583°: 0.077 m/s</title></rect>
-<rect x="178.30" y="307.07" width="20.90" height="12.28" fill="#c3dbe6" stroke="#fff" stroke-width=".5"><title>34.917°E, -20.583°: 0.273 m/s</title></rect>
-<rect x="202.05" y="307.07" width="20.90" height="12.28" fill="#c1dae5" stroke="#fff" stroke-width=".5"><title>35.000°E, -20.583°: 0.282 m/s</title></rect>
-<rect x="225.80" y="307.07" width="20.90" height="12.28" fill="#bbd6e2" stroke="#fff" stroke-width=".5"><title>35.083°E, -20.583°: 0.323 m/s</title></rect>
-<rect x="249.55" y="307.07" width="20.90" height="12.28" fill="#b6d3e0" stroke="#fff" stroke-width=".5"><title>35.167°E, -20.583°: 0.356 m/s</title></rect>
-<rect x="273.30" y="307.07" width="20.90" height="12.28" fill="#aecedc" stroke="#fff" stroke-width=".5"><title>35.250°E, -20.583°: 0.405 m/s</title></rect>
-<rect x="297.05" y="307.07" width="20.90" height="12.28" fill="#b3d1de" stroke="#fff" stroke-width=".5"><title>35.333°E, -20.583°: 0.370 m/s</title></rect>
-<rect x="320.80" y="307.07" width="20.90" height="12.28" fill="#b3d1de" stroke="#fff" stroke-width=".5"><title>35.417°E, -20.583°: 0.374 m/s</title></rect>
-<rect x="344.55" y="307.07" width="20.90" height="12.28" fill="#afcedc" stroke="#fff" stroke-width=".5"><title>35.500°E, -20.583°: 0.400 m/s</title></rect>
-<rect x="368.30" y="307.07" width="20.90" height="12.28" fill="#9ec3d4" stroke="#fff" stroke-width=".5"><title>35.583°E, -20.583°: 0.505 m/s</title></rect>
-<rect x="392.05" y="307.07" width="20.90" height="12.28" fill="#4d8eae" stroke="#fff" stroke-width=".5"><title>35.667°E, -20.583°: 1.018 m/s</title></rect>
-<rect x="415.80" y="307.07" width="20.90" height="12.28" fill="#67a0ba" stroke="#fff" stroke-width=".5"><title>35.750°E, -20.583°: 0.853 m/s</title></rect>
-<rect x="439.55" y="307.07" width="20.90" height="12.28" fill="#b3d1de" stroke="#fff" stroke-width=".5"><title>35.833°E, -20.583°: 0.372 m/s</title></rect>
-<rect x="463.30" y="307.07" width="20.90" height="12.28" fill="#b6d3e0" stroke="#fff" stroke-width=".5"><title>35.917°E, -20.583°: 0.354 m/s</title></rect>
-<rect x="487.05" y="307.07" width="20.90" height="12.28" fill="#90bace" stroke="#fff" stroke-width=".5"><title>36.000°E, -20.583°: 0.595 m/s</title></rect>
-<rect x="510.80" y="307.07" width="20.90" height="12.28" fill="#6ea4bd" stroke="#fff" stroke-width=".5"><title>36.083°E, -20.583°: 0.812 m/s</title></rect>
-<rect x="534.55" y="307.07" width="20.90" height="12.28" fill="#5291b0" stroke="#fff" stroke-width=".5"><title>36.167°E, -20.583°: 0.991 m/s</title></rect>
-<rect x="558.30" y="307.07" width="20.90" height="12.28" fill="#3a82a5" stroke="#fff" stroke-width=".5"><title>36.250°E, -20.583°: 1.141 m/s</title></rect>
-<rect x="582.05" y="307.07" width="20.90" height="12.28" fill="#2b789d" stroke="#fff" stroke-width=".5"><title>36.333°E, -20.583°: 1.236 m/s</title></rect>
-<rect x="605.80" y="307.07" width="20.90" height="12.28" fill="#207198" stroke="#fff" stroke-width=".5"><title>36.417°E, -20.583°: 1.307 m/s</title></rect>
-<rect x="629.55" y="307.07" width="20.90" height="12.28" fill="#166a93" stroke="#fff" stroke-width=".5"><title>36.500°E, -20.583°: 1.372 m/s</title></rect>
-<rect x="130.80" y="293.11" width="20.90" height="12.28" fill="#e0eff4" stroke="#fff" stroke-width=".5"><title>34.750°E, -20.500°: 0.084 m/s</title></rect>
-<rect x="154.55" y="293.11" width="20.90" height="12.28" fill="#d4e7ee" stroke="#fff" stroke-width=".5"><title>34.833°E, -20.500°: 0.162 m/s</title></rect>
-<rect x="178.30" y="293.11" width="20.90" height="12.28" fill="#c2dbe6" stroke="#fff" stroke-width=".5"><title>34.917°E, -20.500°: 0.274 m/s</title></rect>
-<rect x="202.05" y="293.11" width="20.90" height="12.28" fill="#c1dae5" stroke="#fff" stroke-width=".5"><title>35.000°E, -20.500°: 0.286 m/s</title></rect>
-<rect x="225.80" y="293.11" width="20.90" height="12.28" fill="#c0d9e4" stroke="#fff" stroke-width=".5"><title>35.083°E, -20.500°: 0.293 m/s</title></rect>
-<rect x="249.55" y="293.11" width="20.90" height="12.28" fill="#c1dae5" stroke="#fff" stroke-width=".5"><title>35.167°E, -20.500°: 0.284 m/s</title></rect>
-<rect x="273.30" y="293.11" width="20.90" height="12.28" fill="#b5d2df" stroke="#fff" stroke-width=".5"><title>35.250°E, -20.500°: 0.360 m/s</title></rect>
-<rect x="297.05" y="293.11" width="20.90" height="12.28" fill="#a9cbda" stroke="#fff" stroke-width=".5"><title>35.333°E, -20.500°: 0.434 m/s</title></rect>
-<rect x="320.80" y="293.11" width="20.90" height="12.28" fill="#b0cfdd" stroke="#fff" stroke-width=".5"><title>35.417°E, -20.500°: 0.392 m/s</title></rect>
-<rect x="344.55" y="293.11" width="20.90" height="12.28" fill="#a7c9d9" stroke="#fff" stroke-width=".5"><title>35.500°E, -20.500°: 0.450 m/s</title></rect>
-<rect x="368.30" y="293.11" width="20.90" height="12.28" fill="#8eb9cd" stroke="#fff" stroke-width=".5"><title>35.583°E, -20.500°: 0.608 m/s</title></rect>
-<rect x="392.05" y="293.11" width="20.90" height="12.28" fill="#7fafc6" stroke="#fff" stroke-width=".5"><title>35.667°E, -20.500°: 0.703 m/s</title></rect>
-<rect x="415.80" y="293.11" width="20.90" height="12.28" fill="#307ba0" stroke="#fff" stroke-width=".5"><title>35.750°E, -20.500°: 1.205 m/s</title></rect>
-<rect x="439.55" y="293.11" width="20.90" height="12.28" fill="#d5e7ef" stroke="#fff" stroke-width=".5"><title>35.833°E, -20.500°: 0.155 m/s</title></rect>
-<rect x="463.30" y="293.11" width="20.90" height="12.28" fill="#c7dee8" stroke="#fff" stroke-width=".5"><title>35.917°E, -20.500°: 0.245 m/s</title></rect>
-<rect x="487.05" y="293.11" width="20.90" height="12.28" fill="#a4c7d7" stroke="#fff" stroke-width=".5"><title>36.000°E, -20.500°: 0.467 m/s</title></rect>
-<rect x="510.80" y="293.11" width="20.90" height="12.28" fill="#81b1c7" stroke="#fff" stroke-width=".5"><title>36.083°E, -20.500°: 0.688 m/s</title></rect>
-<rect x="534.55" y="293.11" width="20.90" height="12.28" fill="#629cb8" stroke="#fff" stroke-width=".5"><title>36.167°E, -20.500°: 0.887 m/s</title></rect>
-<rect x="558.30" y="293.11" width="20.90" height="12.28" fill="#488bab" stroke="#fff" stroke-width=".5"><title>36.250°E, -20.500°: 1.052 m/s</title></rect>
-<rect x="582.05" y="293.11" width="20.90" height="12.28" fill="#3881a4" stroke="#fff" stroke-width=".5"><title>36.333°E, -20.500°: 1.152 m/s</title></rect>
-<rect x="605.80" y="293.11" width="20.90" height="12.28" fill="#2a779d" stroke="#fff" stroke-width=".5"><title>36.417°E, -20.500°: 1.244 m/s</title></rect>
-<rect x="629.55" y="293.11" width="20.90" height="12.28" fill="#1e6f97" stroke="#fff" stroke-width=".5"><title>36.500°E, -20.500°: 1.322 m/s</title></rect>
-<rect x="130.80" y="279.15" width="20.90" height="12.28" fill="#e1eff4" stroke="#fff" stroke-width=".5"><title>34.750°E, -20.417°: 0.080 m/s</title></rect>
-<rect x="154.55" y="279.15" width="20.90" height="12.28" fill="#d1e5ed" stroke="#fff" stroke-width=".5"><title>34.833°E, -20.417°: 0.179 m/s</title></rect>
-<rect x="178.30" y="279.15" width="20.90" height="12.28" fill="#c8dfe8" stroke="#fff" stroke-width=".5"><title>34.917°E, -20.417°: 0.237 m/s</title></rect>
-<rect x="202.05" y="279.15" width="20.90" height="12.28" fill="#c3dce6" stroke="#fff" stroke-width=".5"><title>35.000°E, -20.417°: 0.269 m/s</title></rect>
-<rect x="225.80" y="279.15" width="20.90" height="12.28" fill="#c6dee8" stroke="#fff" stroke-width=".5"><title>35.083°E, -20.417°: 0.249 m/s</title></rect>
-<rect x="249.55" y="279.15" width="20.90" height="12.28" fill="#c6dee7" stroke="#fff" stroke-width=".5"><title>35.167°E, -20.417°: 0.251 m/s</title></rect>
-<rect x="273.30" y="279.15" width="20.90" height="12.28" fill="#b6d3e0" stroke="#fff" stroke-width=".5"><title>35.250°E, -20.417°: 0.352 m/s</title></rect>
-<rect x="297.05" y="279.15" width="20.90" height="12.28" fill="#acccdb" stroke="#fff" stroke-width=".5"><title>35.333°E, -20.417°: 0.420 m/s</title></rect>
-<rect x="320.80" y="279.15" width="20.90" height="12.28" fill="#adcddb" stroke="#fff" stroke-width=".5"><title>35.417°E, -20.417°: 0.413 m/s</title></rect>
-<rect x="344.55" y="279.15" width="20.90" height="12.28" fill="#b0cfdd" stroke="#fff" stroke-width=".5"><title>35.500°E, -20.417°: 0.390 m/s</title></rect>
-<rect x="368.30" y="279.15" width="20.90" height="12.28" fill="#adcddc" stroke="#fff" stroke-width=".5"><title>35.583°E, -20.417°: 0.408 m/s</title></rect>
-<rect x="392.05" y="279.15" width="20.90" height="12.28" fill="#96bed1" stroke="#fff" stroke-width=".5"><title>35.667°E, -20.417°: 0.554 m/s</title></rect>
-<rect x="415.80" y="279.15" width="20.90" height="12.28" fill="#80afc6" stroke="#fff" stroke-width=".5"><title>35.750°E, -20.417°: 0.698 m/s</title></rect>
-<rect x="439.55" y="279.15" width="20.90" height="12.28" fill="#4e8fae" stroke="#fff" stroke-width=".5"><title>35.833°E, -20.417°: 1.011 m/s</title></rect>
-<rect x="463.30" y="279.15" width="20.90" height="12.28" fill="#a7c9d9" stroke="#fff" stroke-width=".5"><title>35.917°E, -20.417°: 0.447 m/s</title></rect>
-<rect x="487.05" y="279.15" width="20.90" height="12.28" fill="#c5dde7" stroke="#fff" stroke-width=".5"><title>36.000°E, -20.417°: 0.259 m/s</title></rect>
-<rect x="510.80" y="279.15" width="20.90" height="12.28" fill="#99c0d2" stroke="#fff" stroke-width=".5"><title>36.083°E, -20.417°: 0.535 m/s</title></rect>
-<rect x="534.55" y="279.15" width="20.90" height="12.28" fill="#76a9c1" stroke="#fff" stroke-width=".5"><title>36.167°E, -20.417°: 0.762 m/s</title></rect>
-<rect x="558.30" y="279.15" width="20.90" height="12.28" fill="#5a97b4" stroke="#fff" stroke-width=".5"><title>36.250°E, -20.417°: 0.935 m/s</title></rect>
-<rect x="582.05" y="279.15" width="20.90" height="12.28" fill="#468aaa" stroke="#fff" stroke-width=".5"><title>36.333°E, -20.417°: 1.063 m/s</title></rect>
-<rect x="605.80" y="279.15" width="20.90" height="12.28" fill="#367fa3" stroke="#fff" stroke-width=".5"><title>36.417°E, -20.417°: 1.166 m/s</title></rect>
-<rect x="629.55" y="279.15" width="20.90" height="12.28" fill="#29779c" stroke="#fff" stroke-width=".5"><title>36.500°E, -20.417°: 1.250 m/s</title></rect>
-<rect x="130.80" y="265.19" width="20.90" height="12.28" fill="#e4f1f6" stroke="#fff" stroke-width=".5"><title>34.750°E, -20.333°: 0.060 m/s</title></rect>
-<rect x="154.55" y="265.19" width="20.90" height="12.28" fill="#d4e7ee" stroke="#fff" stroke-width=".5"><title>34.833°E, -20.333°: 0.160 m/s</title></rect>
-<rect x="178.30" y="265.19" width="20.90" height="12.28" fill="#cce1ea" stroke="#fff" stroke-width=".5"><title>34.917°E, -20.333°: 0.215 m/s</title></rect>
-<rect x="202.05" y="265.19" width="20.90" height="12.28" fill="#c4dce6" stroke="#fff" stroke-width=".5"><title>35.000°E, -20.333°: 0.266 m/s</title></rect>
-<rect x="225.80" y="265.19" width="20.90" height="12.28" fill="#c4dce7" stroke="#fff" stroke-width=".5"><title>35.083°E, -20.333°: 0.262 m/s</title></rect>
-<rect x="249.55" y="265.19" width="20.90" height="12.28" fill="#c2dbe6" stroke="#fff" stroke-width=".5"><title>35.167°E, -20.333°: 0.277 m/s</title></rect>
-<rect x="273.30" y="265.19" width="20.90" height="12.28" fill="#b2d1de" stroke="#fff" stroke-width=".5"><title>35.250°E, -20.333°: 0.377 m/s</title></rect>
-<rect x="297.05" y="265.19" width="20.90" height="12.28" fill="#a9cad9" stroke="#fff" stroke-width=".5"><title>35.333°E, -20.333°: 0.439 m/s</title></rect>
-<rect x="320.80" y="265.19" width="20.90" height="12.28" fill="#adcddb" stroke="#fff" stroke-width=".5"><title>35.417°E, -20.333°: 0.412 m/s</title></rect>
-<rect x="344.55" y="265.19" width="20.90" height="12.28" fill="#abccdb" stroke="#fff" stroke-width=".5"><title>35.500°E, -20.333°: 0.423 m/s</title></rect>
-<rect x="368.30" y="265.19" width="20.90" height="12.28" fill="#a0c4d5" stroke="#fff" stroke-width=".5"><title>35.583°E, -20.333°: 0.495 m/s</title></rect>
-<rect x="392.05" y="265.19" width="20.90" height="12.28" fill="#9ec3d4" stroke="#fff" stroke-width=".5"><title>35.667°E, -20.333°: 0.507 m/s</title></rect>
-<rect x="415.80" y="265.19" width="20.90" height="12.28" fill="#8db8cc" stroke="#fff" stroke-width=".5"><title>35.750°E, -20.333°: 0.615 m/s</title></rect>
-<rect x="439.55" y="265.19" width="20.90" height="12.28" fill="#5d98b5" stroke="#fff" stroke-width=".5"><title>35.833°E, -20.333°: 0.921 m/s</title></rect>
-<rect x="463.30" y="265.19" width="20.90" height="12.28" fill="#79abc3" stroke="#fff" stroke-width=".5"><title>35.917°E, -20.333°: 0.739 m/s</title></rect>
-<rect x="487.05" y="265.19" width="20.90" height="12.28" fill="#cae0e9" stroke="#fff" stroke-width=".5"><title>36.000°E, -20.333°: 0.228 m/s</title></rect>
-<rect x="510.80" y="265.19" width="20.90" height="12.28" fill="#b0cfdd" stroke="#fff" stroke-width=".5"><title>36.083°E, -20.333°: 0.394 m/s</title></rect>
-<rect x="534.55" y="265.19" width="20.90" height="12.28" fill="#8cb8cc" stroke="#fff" stroke-width=".5"><title>36.167°E, -20.333°: 0.620 m/s</title></rect>
-<rect x="558.30" y="265.19" width="20.90" height="12.28" fill="#70a5be" stroke="#fff" stroke-width=".5"><title>36.250°E, -20.333°: 0.798 m/s</title></rect>
-<rect x="582.05" y="265.19" width="20.90" height="12.28" fill="#5895b3" stroke="#fff" stroke-width=".5"><title>36.333°E, -20.333°: 0.951 m/s</title></rect>
-<rect x="605.80" y="265.19" width="20.90" height="12.28" fill="#4689aa" stroke="#fff" stroke-width=".5"><title>36.417°E, -20.333°: 1.068 m/s</title></rect>
-<rect x="629.55" y="265.19" width="20.90" height="12.28" fill="#3780a3" stroke="#fff" stroke-width=".5"><title>36.500°E, -20.333°: 1.163 m/s</title></rect>
-<rect x="130.80" y="251.23" width="20.90" height="12.28" fill="#e7f3f7" stroke="#fff" stroke-width=".5"><title>34.750°E, -20.250°: 0.043 m/s</title></rect>
-<rect x="154.55" y="251.23" width="20.90" height="12.28" fill="#d5e7ef" stroke="#fff" stroke-width=".5"><title>34.833°E, -20.250°: 0.155 m/s</title></rect>
-<rect x="178.30" y="251.23" width="20.90" height="12.28" fill="#cce1ea" stroke="#fff" stroke-width=".5"><title>34.917°E, -20.250°: 0.215 m/s</title></rect>
-<rect x="202.05" y="251.23" width="20.90" height="12.28" fill="#c1dae5" stroke="#fff" stroke-width=".5"><title>35.000°E, -20.250°: 0.282 m/s</title></rect>
-<rect x="225.80" y="251.23" width="20.90" height="12.28" fill="#c1dae5" stroke="#fff" stroke-width=".5"><title>35.083°E, -20.250°: 0.284 m/s</title></rect>
-<rect x="249.55" y="251.23" width="20.90" height="12.28" fill="#bdd8e3" stroke="#fff" stroke-width=".5"><title>35.167°E, -20.250°: 0.309 m/s</title></rect>
-<rect x="273.30" y="251.23" width="20.90" height="12.28" fill="#b0cfdd" stroke="#fff" stroke-width=".5"><title>35.250°E, -20.250°: 0.388 m/s</title></rect>
-<rect x="297.05" y="251.23" width="20.90" height="12.28" fill="#aacbda" stroke="#fff" stroke-width=".5"><title>35.333°E, -20.250°: 0.427 m/s</title></rect>
-<rect x="320.80" y="251.23" width="20.90" height="12.28" fill="#accddb" stroke="#fff" stroke-width=".5"><title>35.417°E, -20.250°: 0.416 m/s</title></rect>
-<rect x="344.55" y="251.23" width="20.90" height="12.28" fill="#a9cbda" stroke="#fff" stroke-width=".5"><title>35.500°E, -20.250°: 0.435 m/s</title></rect>
-<rect x="368.30" y="251.23" width="20.90" height="12.28" fill="#99c0d2" stroke="#fff" stroke-width=".5"><title>35.583°E, -20.250°: 0.537 m/s</title></rect>
-<rect x="392.05" y="251.23" width="20.90" height="12.28" fill="#98bfd2" stroke="#fff" stroke-width=".5"><title>35.667°E, -20.250°: 0.543 m/s</title></rect>
-<rect x="415.80" y="251.23" width="20.90" height="12.28" fill="#aacbda" stroke="#fff" stroke-width=".5"><title>35.750°E, -20.250°: 0.428 m/s</title></rect>
-<rect x="439.55" y="251.23" width="20.90" height="12.28" fill="#86b4c9" stroke="#fff" stroke-width=".5"><title>35.833°E, -20.250°: 0.658 m/s</title></rect>
-<rect x="463.30" y="251.23" width="20.90" height="12.28" fill="#69a1bb" stroke="#fff" stroke-width=".5"><title>35.917°E, -20.250°: 0.844 m/s</title></rect>
-<rect x="487.05" y="251.23" width="20.90" height="12.28" fill="#cfe3eb" stroke="#fff" stroke-width=".5"><title>36.000°E, -20.250°: 0.197 m/s</title></rect>
-<rect x="510.80" y="251.23" width="20.90" height="12.28" fill="#c2dbe5" stroke="#fff" stroke-width=".5"><title>36.083°E, -20.250°: 0.278 m/s</title></rect>
-<rect x="534.55" y="251.23" width="20.90" height="12.28" fill="#a6c9d8" stroke="#fff" stroke-width=".5"><title>36.167°E, -20.250°: 0.455 m/s</title></rect>
-<rect x="558.30" y="251.23" width="20.90" height="12.28" fill="#8bb7cb" stroke="#fff" stroke-width=".5"><title>36.250°E, -20.250°: 0.624 m/s</title></rect>
-<rect x="582.05" y="251.23" width="20.90" height="12.28" fill="#6ea4be" stroke="#fff" stroke-width=".5"><title>36.333°E, -20.250°: 0.808 m/s</title></rect>
-<rect x="605.80" y="251.23" width="20.90" height="12.28" fill="#5795b3" stroke="#fff" stroke-width=".5"><title>36.417°E, -20.250°: 0.954 m/s</title></rect>
-<rect x="629.55" y="251.23" width="20.90" height="12.28" fill="#468aaa" stroke="#fff" stroke-width=".5"><title>36.500°E, -20.250°: 1.064 m/s</title></rect>
-<rect x="154.55" y="237.27" width="20.90" height="12.28" fill="#d9eaf0" stroke="#fff" stroke-width=".5"><title>34.833°E, -20.167°: 0.132 m/s</title></rect>
-<rect x="178.30" y="237.27" width="20.90" height="12.28" fill="#d0e4ec" stroke="#fff" stroke-width=".5"><title>34.917°E, -20.167°: 0.190 m/s</title></rect>
-<rect x="202.05" y="237.27" width="20.90" height="12.28" fill="#c5dde7" stroke="#fff" stroke-width=".5"><title>35.000°E, -20.167°: 0.258 m/s</title></rect>
-<rect x="225.80" y="237.27" width="20.90" height="12.28" fill="#c2dbe5" stroke="#fff" stroke-width=".5"><title>35.083°E, -20.167°: 0.279 m/s</title></rect>
-<rect x="249.55" y="237.27" width="20.90" height="12.28" fill="#bcd7e3" stroke="#fff" stroke-width=".5"><title>35.167°E, -20.167°: 0.313 m/s</title></rect>
-<rect x="273.30" y="237.27" width="20.90" height="12.28" fill="#b4d2df" stroke="#fff" stroke-width=".5"><title>35.250°E, -20.167°: 0.367 m/s</title></rect>
-<rect x="297.05" y="237.27" width="20.90" height="12.28" fill="#abccdb" stroke="#fff" stroke-width=".5"><title>35.333°E, -20.167°: 0.423 m/s</title></rect>
-<rect x="320.80" y="237.27" width="20.90" height="12.28" fill="#adcddb" stroke="#fff" stroke-width=".5"><title>35.417°E, -20.167°: 0.412 m/s</title></rect>
-<rect x="344.55" y="237.27" width="20.90" height="12.28" fill="#b2d0de" stroke="#fff" stroke-width=".5"><title>35.500°E, -20.167°: 0.380 m/s</title></rect>
-<rect x="368.30" y="237.27" width="20.90" height="12.28" fill="#9dc3d4" stroke="#fff" stroke-width=".5"><title>35.583°E, -20.167°: 0.513 m/s</title></rect>
-<rect x="392.05" y="237.27" width="20.90" height="12.28" fill="#a8cad9" stroke="#fff" stroke-width=".5"><title>35.667°E, -20.167°: 0.445 m/s</title></rect>
-<rect x="415.80" y="237.27" width="20.90" height="12.28" fill="#afcedc" stroke="#fff" stroke-width=".5"><title>35.750°E, -20.167°: 0.400 m/s</title></rect>
-<rect x="439.55" y="237.27" width="20.90" height="12.28" fill="#b2d0de" stroke="#fff" stroke-width=".5"><title>35.833°E, -20.167°: 0.378 m/s</title></rect>
-<rect x="463.30" y="237.27" width="20.90" height="12.28" fill="#9ac1d2" stroke="#fff" stroke-width=".5"><title>35.917°E, -20.167°: 0.532 m/s</title></rect>
-<rect x="487.05" y="237.27" width="20.90" height="12.28" fill="#74a8c0" stroke="#fff" stroke-width=".5"><title>36.000°E, -20.167°: 0.770 m/s</title></rect>
-<rect x="510.80" y="237.27" width="20.90" height="12.28" fill="#afcfdd" stroke="#fff" stroke-width=".5"><title>36.083°E, -20.167°: 0.396 m/s</title></rect>
-<rect x="534.55" y="237.27" width="20.90" height="12.28" fill="#c9dfe9" stroke="#fff" stroke-width=".5"><title>36.167°E, -20.167°: 0.233 m/s</title></rect>
-<rect x="558.30" y="237.27" width="20.90" height="12.28" fill="#a4c7d7" stroke="#fff" stroke-width=".5"><title>36.250°E, -20.167°: 0.465 m/s</title></rect>
-<rect x="582.05" y="237.27" width="20.90" height="12.28" fill="#86b4c9" stroke="#fff" stroke-width=".5"><title>36.333°E, -20.167°: 0.659 m/s</title></rect>
-<rect x="605.80" y="237.27" width="20.90" height="12.28" fill="#6ea4bd" stroke="#fff" stroke-width=".5"><title>36.417°E, -20.167°: 0.811 m/s</title></rect>
-<rect x="629.55" y="237.27" width="20.90" height="12.28" fill="#5a97b4" stroke="#fff" stroke-width=".5"><title>36.500°E, -20.167°: 0.937 m/s</title></rect>
-<rect x="154.55" y="223.32" width="20.90" height="12.28" fill="#deedf3" stroke="#fff" stroke-width=".5"><title>34.833°E, -20.083°: 0.102 m/s</title></rect>
-<rect x="178.30" y="223.32" width="20.90" height="12.28" fill="#d2e6ed" stroke="#fff" stroke-width=".5"><title>34.917°E, -20.083°: 0.173 m/s</title></rect>
-<rect x="202.05" y="223.32" width="20.90" height="12.28" fill="#c6dde7" stroke="#fff" stroke-width=".5"><title>35.000°E, -20.083°: 0.255 m/s</title></rect>
-<rect x="225.80" y="223.32" width="20.90" height="12.28" fill="#bfd9e4" stroke="#fff" stroke-width=".5"><title>35.083°E, -20.083°: 0.294 m/s</title></rect>
-<rect x="249.55" y="223.32" width="20.90" height="12.28" fill="#bed8e3" stroke="#fff" stroke-width=".5"><title>35.167°E, -20.083°: 0.304 m/s</title></rect>
-<rect x="273.30" y="223.32" width="20.90" height="12.28" fill="#b8d4e1" stroke="#fff" stroke-width=".5"><title>35.250°E, -20.083°: 0.339 m/s</title></rect>
-<rect x="297.05" y="223.32" width="20.90" height="12.28" fill="#b4d2df" stroke="#fff" stroke-width=".5"><title>35.333°E, -20.083°: 0.368 m/s</title></rect>
-<rect x="320.80" y="223.32" width="20.90" height="12.28" fill="#accddb" stroke="#fff" stroke-width=".5"><title>35.417°E, -20.083°: 0.414 m/s</title></rect>
-<rect x="344.55" y="223.32" width="20.90" height="12.28" fill="#b0cfdd" stroke="#fff" stroke-width=".5"><title>35.500°E, -20.083°: 0.395 m/s</title></rect>
-<rect x="368.30" y="223.32" width="20.90" height="12.28" fill="#93bccf" stroke="#fff" stroke-width=".5"><title>35.583°E, -20.083°: 0.574 m/s</title></rect>
-<rect x="392.05" y="223.32" width="20.90" height="12.28" fill="#a8cad9" stroke="#fff" stroke-width=".5"><title>35.667°E, -20.083°: 0.443 m/s</title></rect>
-<rect x="415.80" y="223.32" width="20.90" height="12.28" fill="#adcddb" stroke="#fff" stroke-width=".5"><title>35.750°E, -20.083°: 0.413 m/s</title></rect>
-<rect x="439.55" y="223.32" width="20.90" height="12.28" fill="#afcedc" stroke="#fff" stroke-width=".5"><title>35.833°E, -20.083°: 0.401 m/s</title></rect>
-<rect x="463.30" y="223.32" width="20.90" height="12.28" fill="#b4d1df" stroke="#fff" stroke-width=".5"><title>35.917°E, -20.083°: 0.368 m/s</title></rect>
-<rect x="487.05" y="223.32" width="20.90" height="12.28" fill="#83b2c7" stroke="#fff" stroke-width=".5"><title>36.000°E, -20.083°: 0.677 m/s</title></rect>
-<rect x="510.80" y="223.32" width="20.90" height="12.28" fill="#97bed1" stroke="#fff" stroke-width=".5"><title>36.083°E, -20.083°: 0.553 m/s</title></rect>
-<rect x="534.55" y="223.32" width="20.90" height="12.28" fill="#cce2ea" stroke="#fff" stroke-width=".5"><title>36.167°E, -20.083°: 0.211 m/s</title></rect>
-<rect x="558.30" y="223.32" width="20.90" height="12.28" fill="#bed8e4" stroke="#fff" stroke-width=".5"><title>36.250°E, -20.083°: 0.301 m/s</title></rect>
-<rect x="582.05" y="223.32" width="20.90" height="12.28" fill="#a0c5d5" stroke="#fff" stroke-width=".5"><title>36.333°E, -20.083°: 0.494 m/s</title></rect>
-<rect x="605.80" y="223.32" width="20.90" height="12.28" fill="#87b4c9" stroke="#fff" stroke-width=".5"><title>36.417°E, -20.083°: 0.651 m/s</title></rect>
-<rect x="629.55" y="223.32" width="20.90" height="12.28" fill="#72a6bf" stroke="#fff" stroke-width=".5"><title>36.500°E, -20.083°: 0.788 m/s</title></rect>
-<rect x="154.55" y="209.36" width="20.90" height="12.28" fill="#e0eff4" stroke="#fff" stroke-width=".5"><title>34.833°E, -20.000°: 0.085 m/s</title></rect>
-<rect x="178.30" y="209.36" width="20.90" height="12.28" fill="#d5e8ef" stroke="#fff" stroke-width=".5"><title>34.917°E, -20.000°: 0.154 m/s</title></rect>
-<rect x="202.05" y="209.36" width="20.90" height="12.28" fill="#c8dfe8" stroke="#fff" stroke-width=".5"><title>35.000°E, -20.000°: 0.240 m/s</title></rect>
-<rect x="225.80" y="209.36" width="20.90" height="12.28" fill="#bfd9e4" stroke="#fff" stroke-width=".5"><title>35.083°E, -20.000°: 0.295 m/s</title></rect>
-<rect x="249.55" y="209.36" width="20.90" height="12.28" fill="#bfd9e4" stroke="#fff" stroke-width=".5"><title>35.167°E, -20.000°: 0.298 m/s</title></rect>
-<rect x="273.30" y="209.36" width="20.90" height="12.28" fill="#bdd7e3" stroke="#fff" stroke-width=".5"><title>35.250°E, -20.000°: 0.311 m/s</title></rect>
-<rect x="297.05" y="209.36" width="20.90" height="12.28" fill="#bad5e1" stroke="#fff" stroke-width=".5"><title>35.333°E, -20.000°: 0.330 m/s</title></rect>
-<rect x="320.80" y="209.36" width="20.90" height="12.28" fill="#b5d2df" stroke="#fff" stroke-width=".5"><title>35.417°E, -20.000°: 0.359 m/s</title></rect>
-<rect x="344.55" y="209.36" width="20.90" height="12.28" fill="#aecedc" stroke="#fff" stroke-width=".5"><title>35.500°E, -20.000°: 0.404 m/s</title></rect>
-<rect x="368.30" y="209.36" width="20.90" height="12.28" fill="#92bccf" stroke="#fff" stroke-width=".5"><title>35.583°E, -20.000°: 0.579 m/s</title></rect>
-<rect x="392.05" y="209.36" width="20.90" height="12.28" fill="#97bfd1" stroke="#fff" stroke-width=".5"><title>35.667°E, -20.000°: 0.548 m/s</title></rect>
-<rect x="415.80" y="209.36" width="20.90" height="12.28" fill="#a4c7d7" stroke="#fff" stroke-width=".5"><title>35.750°E, -20.000°: 0.466 m/s</title></rect>
-<rect x="439.55" y="209.36" width="20.90" height="12.28" fill="#92bbcf" stroke="#fff" stroke-width=".5"><title>35.833°E, -20.000°: 0.582 m/s</title></rect>
-<rect x="463.30" y="209.36" width="20.90" height="12.28" fill="#b8d4e1" stroke="#fff" stroke-width=".5"><title>35.917°E, -20.000°: 0.340 m/s</title></rect>
-<rect x="487.05" y="209.36" width="20.90" height="12.28" fill="#afcedc" stroke="#fff" stroke-width=".5"><title>36.000°E, -20.000°: 0.400 m/s</title></rect>
-<rect x="510.80" y="209.36" width="20.90" height="12.28" fill="#afcedc" stroke="#fff" stroke-width=".5"><title>36.083°E, -20.000°: 0.397 m/s</title></rect>
-<rect x="534.55" y="209.36" width="20.90" height="12.28" fill="#c2dbe6" stroke="#fff" stroke-width=".5"><title>36.167°E, -20.000°: 0.274 m/s</title></rect>
-<rect x="558.30" y="209.36" width="20.90" height="12.28" fill="#dcecf2" stroke="#fff" stroke-width=".5"><title>36.250°E, -20.000°: 0.110 m/s</title></rect>
-<rect x="582.05" y="209.36" width="20.90" height="12.28" fill="#b3d1de" stroke="#fff" stroke-width=".5"><title>36.333°E, -20.000°: 0.374 m/s</title></rect>
-<rect x="605.80" y="209.36" width="20.90" height="12.28" fill="#9ec3d4" stroke="#fff" stroke-width=".5"><title>36.417°E, -20.000°: 0.506 m/s</title></rect>
-<rect x="629.55" y="209.36" width="20.90" height="12.28" fill="#8cb8cc" stroke="#fff" stroke-width=".5"><title>36.500°E, -20.000°: 0.620 m/s</title></rect>
-<rect x="154.55" y="195.40" width="20.90" height="12.28" fill="#dfeef4" stroke="#fff" stroke-width=".5"><title>34.833°E, -19.917°: 0.090 m/s</title></rect>
-<rect x="178.30" y="195.40" width="20.90" height="12.28" fill="#d7e9f0" stroke="#fff" stroke-width=".5"><title>34.917°E, -19.917°: 0.142 m/s</title></rect>
-<rect x="202.05" y="195.40" width="20.90" height="12.28" fill="#cde2eb" stroke="#fff" stroke-width=".5"><title>35.000°E, -19.917°: 0.208 m/s</title></rect>
-<rect x="225.80" y="195.40" width="20.90" height="12.28" fill="#c5dde7" stroke="#fff" stroke-width=".5"><title>35.083°E, -19.917°: 0.257 m/s</title></rect>
-<rect x="249.55" y="195.40" width="20.90" height="12.28" fill="#c1dae5" stroke="#fff" stroke-width=".5"><title>35.167°E, -19.917°: 0.282 m/s</title></rect>
-<rect x="273.30" y="195.40" width="20.90" height="12.28" fill="#bbd6e2" stroke="#fff" stroke-width=".5"><title>35.250°E, -19.917°: 0.321 m/s</title></rect>
-<rect x="297.05" y="195.40" width="20.90" height="12.28" fill="#bbd6e2" stroke="#fff" stroke-width=".5"><title>35.333°E, -19.917°: 0.322 m/s</title></rect>
-<rect x="320.80" y="195.40" width="20.90" height="12.28" fill="#b6d3e0" stroke="#fff" stroke-width=".5"><title>35.417°E, -19.917°: 0.352 m/s</title></rect>
-<rect x="344.55" y="195.40" width="20.90" height="12.28" fill="#b2d1de" stroke="#fff" stroke-width=".5"><title>35.500°E, -19.917°: 0.376 m/s</title></rect>
-<rect x="368.30" y="195.40" width="20.90" height="12.28" fill="#a4c7d7" stroke="#fff" stroke-width=".5"><title>35.583°E, -19.917°: 0.469 m/s</title></rect>
-<rect x="392.05" y="195.40" width="20.90" height="12.28" fill="#99c0d2" stroke="#fff" stroke-width=".5"><title>35.667°E, -19.917°: 0.535 m/s</title></rect>
-<rect x="415.80" y="195.40" width="20.90" height="12.28" fill="#99c0d2" stroke="#fff" stroke-width=".5"><title>35.750°E, -19.917°: 0.538 m/s</title></rect>
-<rect x="439.55" y="195.40" width="20.90" height="12.28" fill="#abccdb" stroke="#fff" stroke-width=".5"><title>35.833°E, -19.917°: 0.421 m/s</title></rect>
-<rect x="463.30" y="195.40" width="20.90" height="12.28" fill="#afcedc" stroke="#fff" stroke-width=".5"><title>35.917°E, -19.917°: 0.399 m/s</title></rect>
-<rect x="487.05" y="195.40" width="20.90" height="12.28" fill="#a5c8d8" stroke="#fff" stroke-width=".5"><title>36.000°E, -19.917°: 0.461 m/s</title></rect>
-<rect x="510.80" y="195.40" width="20.90" height="12.28" fill="#a1c5d6" stroke="#fff" stroke-width=".5"><title>36.083°E, -19.917°: 0.486 m/s</title></rect>
-<rect x="534.55" y="195.40" width="20.90" height="12.28" fill="#a4c7d7" stroke="#fff" stroke-width=".5"><title>36.167°E, -19.917°: 0.470 m/s</title></rect>
-<rect x="558.30" y="195.40" width="20.90" height="12.28" fill="#c4dce6" stroke="#fff" stroke-width=".5"><title>36.250°E, -19.917°: 0.264 m/s</title></rect>
-<rect x="582.05" y="195.40" width="20.90" height="12.28" fill="#bfd9e4" stroke="#fff" stroke-width=".5"><title>36.333°E, -19.917°: 0.293 m/s</title></rect>
-<rect x="605.80" y="195.40" width="20.90" height="12.28" fill="#bed8e3" stroke="#fff" stroke-width=".5"><title>36.417°E, -19.917°: 0.304 m/s</title></rect>
-<rect x="629.55" y="195.40" width="20.90" height="12.28" fill="#a3c7d7" stroke="#fff" stroke-width=".5"><title>36.500°E, -19.917°: 0.474 m/s</title></rect>
-<rect x="178.30" y="181.44" width="20.90" height="12.28" fill="#deedf3" stroke="#fff" stroke-width=".5"><title>34.917°E, -19.833°: 0.097 m/s</title></rect>
-<rect x="202.05" y="181.44" width="20.90" height="12.28" fill="#d7e8ef" stroke="#fff" stroke-width=".5"><title>35.000°E, -19.833°: 0.145 m/s</title></rect>
-<rect x="225.80" y="181.44" width="20.90" height="12.28" fill="#cce2ea" stroke="#fff" stroke-width=".5"><title>35.083°E, -19.833°: 0.211 m/s</title></rect>
-<rect x="249.55" y="181.44" width="20.90" height="12.28" fill="#c7dee8" stroke="#fff" stroke-width=".5"><title>35.167°E, -19.833°: 0.248 m/s</title></rect>
-<rect x="273.30" y="181.44" width="20.90" height="12.28" fill="#c0d9e4" stroke="#fff" stroke-width=".5"><title>35.250°E, -19.833°: 0.291 m/s</title></rect>
-<rect x="297.05" y="181.44" width="20.90" height="12.28" fill="#bad6e2" stroke="#fff" stroke-width=".5"><title>35.333°E, -19.833°: 0.329 m/s</title></rect>
-<rect x="320.80" y="181.44" width="20.90" height="12.28" fill="#b3d1de" stroke="#fff" stroke-width=".5"><title>35.417°E, -19.833°: 0.371 m/s</title></rect>
-<rect x="344.55" y="181.44" width="20.90" height="12.28" fill="#b3d1de" stroke="#fff" stroke-width=".5"><title>35.500°E, -19.833°: 0.371 m/s</title></rect>
-<rect x="368.30" y="181.44" width="20.90" height="12.28" fill="#b0cfdd" stroke="#fff" stroke-width=".5"><title>35.583°E, -19.833°: 0.395 m/s</title></rect>
-<rect x="392.05" y="181.44" width="20.90" height="12.28" fill="#a3c6d7" stroke="#fff" stroke-width=".5"><title>35.667°E, -19.833°: 0.476 m/s</title></rect>
-<rect x="415.80" y="181.44" width="20.90" height="12.28" fill="#9ec4d4" stroke="#fff" stroke-width=".5"><title>35.750°E, -19.833°: 0.503 m/s</title></rect>
-<rect x="439.55" y="181.44" width="20.90" height="12.28" fill="#a7c9d9" stroke="#fff" stroke-width=".5"><title>35.833°E, -19.833°: 0.448 m/s</title></rect>
-<rect x="463.30" y="181.44" width="20.90" height="12.28" fill="#9fc4d5" stroke="#fff" stroke-width=".5"><title>35.917°E, -19.833°: 0.499 m/s</title></rect>
-<rect x="487.05" y="181.44" width="20.90" height="12.28" fill="#99c0d2" stroke="#fff" stroke-width=".5"><title>36.000°E, -19.833°: 0.535 m/s</title></rect>
-<rect x="510.80" y="181.44" width="20.90" height="12.28" fill="#a7c9d9" stroke="#fff" stroke-width=".5"><title>36.083°E, -19.833°: 0.446 m/s</title></rect>
-<rect x="534.55" y="181.44" width="20.90" height="12.28" fill="#abccda" stroke="#fff" stroke-width=".5"><title>36.167°E, -19.833°: 0.425 m/s</title></rect>
-<rect x="558.30" y="181.44" width="20.90" height="12.28" fill="#89b5ca" stroke="#fff" stroke-width=".5"><title>36.250°E, -19.833°: 0.641 m/s</title></rect>
-<rect x="582.05" y="181.44" width="20.90" height="12.28" fill="#a3c7d7" stroke="#fff" stroke-width=".5"><title>36.333°E, -19.833°: 0.471 m/s</title></rect>
-<rect x="605.80" y="181.44" width="20.90" height="12.28" fill="#bcd7e3" stroke="#fff" stroke-width=".5"><title>36.417°E, -19.833°: 0.315 m/s</title></rect>
-<rect x="629.55" y="181.44" width="20.90" height="12.28" fill="#b2d0de" stroke="#fff" stroke-width=".5"><title>36.500°E, -19.833°: 0.382 m/s</title></rect>
-<rect x="225.80" y="167.48" width="20.90" height="12.28" fill="#d9eaf1" stroke="#fff" stroke-width=".5"><title>35.083°E, -19.750°: 0.129 m/s</title></rect>
-<rect x="249.55" y="167.48" width="20.90" height="12.28" fill="#cde2eb" stroke="#fff" stroke-width=".5"><title>35.167°E, -19.750°: 0.208 m/s</title></rect>
-<rect x="273.30" y="167.48" width="20.90" height="12.28" fill="#c1dae5" stroke="#fff" stroke-width=".5"><title>35.250°E, -19.750°: 0.284 m/s</title></rect>
-<rect x="297.05" y="167.48" width="20.90" height="12.28" fill="#b8d5e1" stroke="#fff" stroke-width=".5"><title>35.333°E, -19.750°: 0.339 m/s</title></rect>
-<rect x="320.80" y="167.48" width="20.90" height="12.28" fill="#b1d0dd" stroke="#fff" stroke-width=".5"><title>35.417°E, -19.750°: 0.384 m/s</title></rect>
-<rect x="344.55" y="167.48" width="20.90" height="12.28" fill="#b2d0de" stroke="#fff" stroke-width=".5"><title>35.500°E, -19.750°: 0.381 m/s</title></rect>
-<rect x="368.30" y="167.48" width="20.90" height="12.28" fill="#aecedc" stroke="#fff" stroke-width=".5"><title>35.583°E, -19.750°: 0.401 m/s</title></rect>
-<rect x="392.05" y="167.48" width="20.90" height="12.28" fill="#a5c8d8" stroke="#fff" stroke-width=".5"><title>35.667°E, -19.750°: 0.462 m/s</title></rect>
-<rect x="415.80" y="167.48" width="20.90" height="12.28" fill="#aacbda" stroke="#fff" stroke-width=".5"><title>35.750°E, -19.750°: 0.429 m/s</title></rect>
-<rect x="439.55" y="167.48" width="20.90" height="12.28" fill="#aecedc" stroke="#fff" stroke-width=".5"><title>35.833°E, -19.750°: 0.404 m/s</title></rect>
-<rect x="463.30" y="167.48" width="20.90" height="12.28" fill="#9ec3d4" stroke="#fff" stroke-width=".5"><title>35.917°E, -19.750°: 0.505 m/s</title></rect>
-<rect x="487.05" y="167.48" width="20.90" height="12.28" fill="#9ac1d2" stroke="#fff" stroke-width=".5"><title>36.000°E, -19.750°: 0.533 m/s</title></rect>
-<rect x="510.80" y="167.48" width="20.90" height="12.28" fill="#a3c6d7" stroke="#fff" stroke-width=".5"><title>36.083°E, -19.750°: 0.475 m/s</title></rect>
-<rect x="534.55" y="167.48" width="20.90" height="12.28" fill="#a8cad9" stroke="#fff" stroke-width=".5"><title>36.167°E, -19.750°: 0.440 m/s</title></rect>
-<rect x="558.30" y="167.48" width="20.90" height="12.28" fill="#69a1bb" stroke="#fff" stroke-width=".5"><title>36.250°E, -19.750°: 0.842 m/s</title></rect>
-<rect x="582.05" y="167.48" width="20.90" height="12.28" fill="#6ea4bd" stroke="#fff" stroke-width=".5"><title>36.333°E, -19.750°: 0.810 m/s</title></rect>
-<rect x="605.80" y="167.48" width="20.90" height="12.28" fill="#a5c8d8" stroke="#fff" stroke-width=".5"><title>36.417°E, -19.750°: 0.459 m/s</title></rect>
-<rect x="629.55" y="167.48" width="20.90" height="12.28" fill="#b7d4e0" stroke="#fff" stroke-width=".5"><title>36.500°E, -19.750°: 0.345 m/s</title></rect>
-<rect x="225.80" y="153.52" width="20.90" height="12.28" fill="#e6f2f7" stroke="#fff" stroke-width=".5"><title>35.083°E, -19.667°: 0.050 m/s</title></rect>
-<rect x="249.55" y="153.52" width="20.90" height="12.28" fill="#dfeef4" stroke="#fff" stroke-width=".5"><title>35.167°E, -19.667°: 0.090 m/s</title></rect>
-<rect x="273.30" y="153.52" width="20.90" height="12.28" fill="#cee3eb" stroke="#fff" stroke-width=".5"><title>35.250°E, -19.667°: 0.201 m/s</title></rect>
-<rect x="297.05" y="153.52" width="20.90" height="12.28" fill="#c1dae5" stroke="#fff" stroke-width=".5"><title>35.333°E, -19.667°: 0.287 m/s</title></rect>
-<rect x="320.80" y="153.52" width="20.90" height="12.28" fill="#b9d5e1" stroke="#fff" stroke-width=".5"><title>35.417°E, -19.667°: 0.334 m/s</title></rect>
-<rect x="344.55" y="153.52" width="20.90" height="12.28" fill="#b2d0de" stroke="#fff" stroke-width=".5"><title>35.500°E, -19.667°: 0.378 m/s</title></rect>
-<rect x="368.30" y="153.52" width="20.90" height="12.28" fill="#b3d1de" stroke="#fff" stroke-width=".5"><title>35.583°E, -19.667°: 0.375 m/s</title></rect>
-<rect x="392.05" y="153.52" width="20.90" height="12.28" fill="#a5c8d8" stroke="#fff" stroke-width=".5"><title>35.667°E, -19.667°: 0.463 m/s</title></rect>
-<rect x="415.80" y="153.52" width="20.90" height="12.28" fill="#9bc1d3" stroke="#fff" stroke-width=".5"><title>35.750°E, -19.667°: 0.525 m/s</title></rect>
-<rect x="439.55" y="153.52" width="20.90" height="12.28" fill="#b2d0de" stroke="#fff" stroke-width=".5"><title>35.833°E, -19.667°: 0.382 m/s</title></rect>
-<rect x="463.30" y="153.52" width="20.90" height="12.28" fill="#adcddb" stroke="#fff" stroke-width=".5"><title>35.917°E, -19.667°: 0.411 m/s</title></rect>
-<rect x="487.05" y="153.52" width="20.90" height="12.28" fill="#a3c7d7" stroke="#fff" stroke-width=".5"><title>36.000°E, -19.667°: 0.473 m/s</title></rect>
-<rect x="510.80" y="153.52" width="20.90" height="12.28" fill="#9cc2d3" stroke="#fff" stroke-width=".5"><title>36.083°E, -19.667°: 0.520 m/s</title></rect>
-<rect x="534.55" y="153.52" width="20.90" height="12.28" fill="#a3c7d7" stroke="#fff" stroke-width=".5"><title>36.167°E, -19.667°: 0.473 m/s</title></rect>
-<rect x="558.30" y="153.52" width="20.90" height="12.28" fill="#a4c7d7" stroke="#fff" stroke-width=".5"><title>36.250°E, -19.667°: 0.470 m/s</title></rect>
-<rect x="582.05" y="153.52" width="20.90" height="12.28" fill="#7bacc4" stroke="#fff" stroke-width=".5"><title>36.333°E, -19.667°: 0.728 m/s</title></rect>
-<rect x="605.80" y="153.52" width="20.90" height="12.28" fill="#80b0c6" stroke="#fff" stroke-width=".5"><title>36.417°E, -19.667°: 0.696 m/s</title></rect>
-<rect x="629.55" y="153.52" width="20.90" height="12.28" fill="#a8cad9" stroke="#fff" stroke-width=".5"><title>36.500°E, -19.667°: 0.443 m/s</title></rect>
-<rect x="273.30" y="139.57" width="20.90" height="12.28" fill="#d8e9f0" stroke="#fff" stroke-width=".5"><title>35.250°E, -19.583°: 0.136 m/s</title></rect>
-<rect x="297.05" y="139.57" width="20.90" height="12.28" fill="#c8dfe8" stroke="#fff" stroke-width=".5"><title>35.333°E, -19.583°: 0.240 m/s</title></rect>
-<rect x="320.80" y="139.57" width="20.90" height="12.28" fill="#c0dae5" stroke="#fff" stroke-width=".5"><title>35.417°E, -19.583°: 0.288 m/s</title></rect>
-<rect x="344.55" y="139.57" width="20.90" height="12.28" fill="#b7d4e0" stroke="#fff" stroke-width=".5"><title>35.500°E, -19.583°: 0.345 m/s</title></rect>
-<rect x="368.30" y="139.57" width="20.90" height="12.28" fill="#b4d2df" stroke="#fff" stroke-width=".5"><title>35.583°E, -19.583°: 0.366 m/s</title></rect>
-<rect x="392.05" y="139.57" width="20.90" height="12.28" fill="#b2d0de" stroke="#fff" stroke-width=".5"><title>35.667°E, -19.583°: 0.381 m/s</title></rect>
-<rect x="415.80" y="139.57" width="20.90" height="12.28" fill="#99c0d2" stroke="#fff" stroke-width=".5"><title>35.750°E, -19.583°: 0.540 m/s</title></rect>
-<rect x="439.55" y="139.57" width="20.90" height="12.28" fill="#aacbda" stroke="#fff" stroke-width=".5"><title>35.833°E, -19.583°: 0.430 m/s</title></rect>
-<rect x="463.30" y="139.57" width="20.90" height="12.28" fill="#a8cad9" stroke="#fff" stroke-width=".5"><title>35.917°E, -19.583°: 0.441 m/s</title></rect>
-<rect x="487.05" y="139.57" width="20.90" height="12.28" fill="#9ac1d2" stroke="#fff" stroke-width=".5"><title>36.000°E, -19.583°: 0.532 m/s</title></rect>
-<rect x="510.80" y="139.57" width="20.90" height="12.28" fill="#93bccf" stroke="#fff" stroke-width=".5"><title>36.083°E, -19.583°: 0.578 m/s</title></rect>
-<rect x="534.55" y="139.57" width="20.90" height="12.28" fill="#9fc4d5" stroke="#fff" stroke-width=".5"><title>36.167°E, -19.583°: 0.498 m/s</title></rect>
-<rect x="558.30" y="139.57" width="20.90" height="12.28" fill="#a2c6d6" stroke="#fff" stroke-width=".5"><title>36.250°E, -19.583°: 0.478 m/s</title></rect>
-<rect x="582.05" y="139.57" width="20.90" height="12.28" fill="#a0c5d5" stroke="#fff" stroke-width=".5"><title>36.333°E, -19.583°: 0.493 m/s</title></rect>
-<rect x="605.80" y="139.57" width="20.90" height="12.28" fill="#77aac2" stroke="#fff" stroke-width=".5"><title>36.417°E, -19.583°: 0.756 m/s</title></rect>
-<rect x="629.55" y="139.57" width="20.90" height="12.28" fill="#5090af" stroke="#fff" stroke-width=".5"><title>36.500°E, -19.583°: 1.004 m/s</title></rect>
-<rect x="297.05" y="125.61" width="20.90" height="12.28" fill="#d4e7ee" stroke="#fff" stroke-width=".5"><title>35.333°E, -19.500°: 0.162 m/s</title></rect>
-<rect x="320.80" y="125.61" width="20.90" height="12.28" fill="#c7dee8" stroke="#fff" stroke-width=".5"><title>35.417°E, -19.500°: 0.247 m/s</title></rect>
-<rect x="344.55" y="125.61" width="20.90" height="12.28" fill="#bed8e4" stroke="#fff" stroke-width=".5"><title>35.500°E, -19.500°: 0.302 m/s</title></rect>
-<rect x="368.30" y="125.61" width="20.90" height="12.28" fill="#b4d1df" stroke="#fff" stroke-width=".5"><title>35.583°E, -19.500°: 0.369 m/s</title></rect>
-<rect x="392.05" y="125.61" width="20.90" height="12.28" fill="#bbd6e2" stroke="#fff" stroke-width=".5"><title>35.667°E, -19.500°: 0.321 m/s</title></rect>
-<rect x="415.80" y="125.61" width="20.90" height="12.28" fill="#a7c9d9" stroke="#fff" stroke-width=".5"><title>35.750°E, -19.500°: 0.447 m/s</title></rect>
-<rect x="439.55" y="125.61" width="20.90" height="12.28" fill="#a9cada" stroke="#fff" stroke-width=".5"><title>35.833°E, -19.500°: 0.436 m/s</title></rect>
-<rect x="463.30" y="125.61" width="20.90" height="12.28" fill="#a9cbda" stroke="#fff" stroke-width=".5"><title>35.917°E, -19.500°: 0.435 m/s</title></rect>
-<rect x="487.05" y="125.61" width="20.90" height="12.28" fill="#9bc1d3" stroke="#fff" stroke-width=".5"><title>36.000°E, -19.500°: 0.523 m/s</title></rect>
-<rect x="510.80" y="125.61" width="20.90" height="12.28" fill="#98c0d2" stroke="#fff" stroke-width=".5"><title>36.083°E, -19.500°: 0.543 m/s</title></rect>
-<rect x="534.55" y="125.61" width="20.90" height="12.28" fill="#99c0d2" stroke="#fff" stroke-width=".5"><title>36.167°E, -19.500°: 0.536 m/s</title></rect>
-<rect x="558.30" y="125.61" width="20.90" height="12.28" fill="#99c0d2" stroke="#fff" stroke-width=".5"><title>36.250°E, -19.500°: 0.537 m/s</title></rect>
-<rect x="582.05" y="125.61" width="20.90" height="12.28" fill="#98bfd1" stroke="#fff" stroke-width=".5"><title>36.333°E, -19.500°: 0.547 m/s</title></rect>
-<rect x="605.80" y="125.61" width="20.90" height="12.28" fill="#9bc1d3" stroke="#fff" stroke-width=".5"><title>36.417°E, -19.500°: 0.527 m/s</title></rect>
-<rect x="629.55" y="125.61" width="20.90" height="12.28" fill="#6fa5be" stroke="#fff" stroke-width=".5"><title>36.500°E, -19.500°: 0.801 m/s</title></rect>
-<rect x="320.80" y="111.65" width="20.90" height="12.28" fill="#cae0e9" stroke="#fff" stroke-width=".5"><title>35.417°E, -19.417°: 0.229 m/s</title></rect>
-<rect x="344.55" y="111.65" width="20.90" height="12.28" fill="#c5dde7" stroke="#fff" stroke-width=".5"><title>35.500°E, -19.417°: 0.255 m/s</title></rect>
-<rect x="368.30" y="111.65" width="20.90" height="12.28" fill="#b7d4e0" stroke="#fff" stroke-width=".5"><title>35.583°E, -19.417°: 0.345 m/s</title></rect>
-<rect x="392.05" y="111.65" width="20.90" height="12.28" fill="#b9d5e1" stroke="#fff" stroke-width=".5"><title>35.667°E, -19.417°: 0.336 m/s</title></rect>
-<rect x="415.80" y="111.65" width="20.90" height="12.28" fill="#b4d2df" stroke="#fff" stroke-width=".5"><title>35.750°E, -19.417°: 0.364 m/s</title></rect>
-<rect x="439.55" y="111.65" width="20.90" height="12.28" fill="#adcddb" stroke="#fff" stroke-width=".5"><title>35.833°E, -19.417°: 0.410 m/s</title></rect>
-<rect x="463.30" y="111.65" width="20.90" height="12.28" fill="#a8cad9" stroke="#fff" stroke-width=".5"><title>35.917°E, -19.417°: 0.443 m/s</title></rect>
-<rect x="487.05" y="111.65" width="20.90" height="12.28" fill="#9fc4d5" stroke="#fff" stroke-width=".5"><title>36.000°E, -19.417°: 0.500 m/s</title></rect>
-<rect x="510.80" y="111.65" width="20.90" height="12.28" fill="#98bfd1" stroke="#fff" stroke-width=".5"><title>36.083°E, -19.417°: 0.545 m/s</title></rect>
-<rect x="534.55" y="111.65" width="20.90" height="12.28" fill="#96bed0" stroke="#fff" stroke-width=".5"><title>36.167°E, -19.417°: 0.557 m/s</title></rect>
-<rect x="558.30" y="111.65" width="20.90" height="12.28" fill="#97bed1" stroke="#fff" stroke-width=".5"><title>36.250°E, -19.417°: 0.553 m/s</title></rect>
-<rect x="582.05" y="111.65" width="20.90" height="12.28" fill="#95bed0" stroke="#fff" stroke-width=".5"><title>36.333°E, -19.417°: 0.561 m/s</title></rect>
-<rect x="605.80" y="111.65" width="20.90" height="12.28" fill="#9bc1d3" stroke="#fff" stroke-width=".5"><title>36.417°E, -19.417°: 0.525 m/s</title></rect>
-<rect x="629.55" y="111.65" width="20.90" height="12.28" fill="#92bccf" stroke="#fff" stroke-width=".5"><title>36.500°E, -19.417°: 0.580 m/s</title></rect>
-<rect x="344.55" y="97.69" width="20.90" height="12.28" fill="#d3e6ee" stroke="#fff" stroke-width=".5"><title>35.500°E, -19.333°: 0.166 m/s</title></rect>
-<rect x="368.30" y="97.69" width="20.90" height="12.28" fill="#c6dee8" stroke="#fff" stroke-width=".5"><title>35.583°E, -19.333°: 0.249 m/s</title></rect>
-<rect x="392.05" y="97.69" width="20.90" height="12.28" fill="#bdd7e3" stroke="#fff" stroke-width=".5"><title>35.667°E, -19.333°: 0.312 m/s</title></rect>
-<rect x="415.80" y="97.69" width="20.90" height="12.28" fill="#bcd7e2" stroke="#fff" stroke-width=".5"><title>35.750°E, -19.333°: 0.318 m/s</title></rect>
-<rect x="439.55" y="97.69" width="20.90" height="12.28" fill="#b7d4e0" stroke="#fff" stroke-width=".5"><title>35.833°E, -19.333°: 0.345 m/s</title></rect>
-<rect x="463.30" y="97.69" width="20.90" height="12.28" fill="#afcfdd" stroke="#fff" stroke-width=".5"><title>35.917°E, -19.333°: 0.395 m/s</title></rect>
-<rect x="487.05" y="97.69" width="20.90" height="12.28" fill="#a5c8d8" stroke="#fff" stroke-width=".5"><title>36.000°E, -19.333°: 0.458 m/s</title></rect>
-<rect x="510.80" y="97.69" width="20.90" height="12.28" fill="#92bbcf" stroke="#fff" stroke-width=".5"><title>36.083°E, -19.333°: 0.583 m/s</title></rect>
-<rect x="534.55" y="97.69" width="20.90" height="12.28" fill="#9bc1d3" stroke="#fff" stroke-width=".5"><title>36.167°E, -19.333°: 0.524 m/s</title></rect>
-<rect x="558.30" y="97.69" width="20.90" height="12.28" fill="#9ac1d3" stroke="#fff" stroke-width=".5"><title>36.250°E, -19.333°: 0.530 m/s</title></rect>
-<rect x="582.05" y="97.69" width="20.90" height="12.28" fill="#98bfd1" stroke="#fff" stroke-width=".5"><title>36.333°E, -19.333°: 0.544 m/s</title></rect>
-<rect x="605.80" y="97.69" width="20.90" height="12.28" fill="#95bed0" stroke="#fff" stroke-width=".5"><title>36.417°E, -19.333°: 0.562 m/s</title></rect>
-<rect x="629.55" y="97.69" width="20.90" height="12.28" fill="#7fafc5" stroke="#fff" stroke-width=".5"><title>36.500°E, -19.333°: 0.704 m/s</title></rect>
-<rect x="368.30" y="83.73" width="20.90" height="12.28" fill="#d2e6ed" stroke="#fff" stroke-width=".5"><title>35.583°E, -19.250°: 0.172 m/s</title></rect>
-<rect x="392.05" y="83.73" width="20.90" height="12.28" fill="#c7dee8" stroke="#fff" stroke-width=".5"><title>35.667°E, -19.250°: 0.243 m/s</title></rect>
-<rect x="415.80" y="83.73" width="20.90" height="12.28" fill="#c4dce7" stroke="#fff" stroke-width=".5"><title>35.750°E, -19.250°: 0.262 m/s</title></rect>
-<rect x="439.55" y="83.73" width="20.90" height="12.28" fill="#c1dae5" stroke="#fff" stroke-width=".5"><title>35.833°E, -19.250°: 0.282 m/s</title></rect>
-<rect x="463.30" y="83.73" width="20.90" height="12.28" fill="#bad6e2" stroke="#fff" stroke-width=".5"><title>35.917°E, -19.250°: 0.327 m/s</title></rect>
-<rect x="487.05" y="83.73" width="20.90" height="12.28" fill="#b0cfdd" stroke="#fff" stroke-width=".5"><title>36.000°E, -19.250°: 0.393 m/s</title></rect>
-<rect x="510.80" y="83.73" width="20.90" height="12.28" fill="#97bfd1" stroke="#fff" stroke-width=".5"><title>36.083°E, -19.250°: 0.552 m/s</title></rect>
-<rect x="534.55" y="83.73" width="20.90" height="12.28" fill="#96bed0" stroke="#fff" stroke-width=".5"><title>36.167°E, -19.250°: 0.557 m/s</title></rect>
-<rect x="558.30" y="83.73" width="20.90" height="12.28" fill="#8fb9cd" stroke="#fff" stroke-width=".5"><title>36.250°E, -19.250°: 0.604 m/s</title></rect>
-<rect x="582.05" y="83.73" width="20.90" height="12.28" fill="#8db8cc" stroke="#fff" stroke-width=".5"><title>36.333°E, -19.250°: 0.615 m/s</title></rect>
-<rect x="605.80" y="83.73" width="20.90" height="12.28" fill="#92bccf" stroke="#fff" stroke-width=".5"><title>36.417°E, -19.250°: 0.579 m/s</title></rect>
-<rect x="629.55" y="83.73" width="20.90" height="12.28" fill="#9bc1d3" stroke="#fff" stroke-width=".5"><title>36.500°E, -19.250°: 0.525 m/s</title></rect>
-<rect x="392.05" y="69.77" width="20.90" height="12.28" fill="#d5e7ef" stroke="#fff" stroke-width=".5"><title>35.667°E, -19.167°: 0.157 m/s</title></rect>
-<rect x="415.80" y="69.77" width="20.90" height="12.28" fill="#cde2eb" stroke="#fff" stroke-width=".5"><title>35.750°E, -19.167°: 0.204 m/s</title></rect>
-<rect x="439.55" y="69.77" width="20.90" height="12.28" fill="#c8dfe8" stroke="#fff" stroke-width=".5"><title>35.833°E, -19.167°: 0.240 m/s</title></rect>
-<rect x="463.30" y="69.77" width="20.90" height="12.28" fill="#c1dae5" stroke="#fff" stroke-width=".5"><title>35.917°E, -19.167°: 0.281 m/s</title></rect>
-<rect x="487.05" y="69.77" width="20.90" height="12.28" fill="#bdd8e3" stroke="#fff" stroke-width=".5"><title>36.000°E, -19.167°: 0.307 m/s</title></rect>
-<rect x="510.80" y="69.77" width="20.90" height="12.28" fill="#afcfdd" stroke="#fff" stroke-width=".5"><title>36.083°E, -19.167°: 0.396 m/s</title></rect>
-<rect x="534.55" y="69.77" width="20.90" height="12.28" fill="#97bed1" stroke="#fff" stroke-width=".5"><title>36.167°E, -19.167°: 0.553 m/s</title></rect>
-<rect x="558.30" y="69.77" width="20.90" height="12.28" fill="#89b5ca" stroke="#fff" stroke-width=".5"><title>36.250°E, -19.167°: 0.640 m/s</title></rect>
-<rect x="582.05" y="69.77" width="20.90" height="12.28" fill="#84b2c8" stroke="#fff" stroke-width=".5"><title>36.333°E, -19.167°: 0.674 m/s</title></rect>
-<rect x="605.80" y="69.77" width="20.90" height="12.28" fill="#88b5ca" stroke="#fff" stroke-width=".5"><title>36.417°E, -19.167°: 0.647 m/s</title></rect>
-<rect x="629.55" y="69.77" width="20.90" height="12.28" fill="#87b4c9" stroke="#fff" stroke-width=".5"><title>36.500°E, -19.167°: 0.654 m/s</title></rect>
-<rect x="415.80" y="55.82" width="20.90" height="12.28" fill="#dbebf2" stroke="#fff" stroke-width=".5"><title>35.750°E, -19.083°: 0.117 m/s</title></rect>
-<rect x="439.55" y="55.82" width="20.90" height="12.28" fill="#d3e6ee" stroke="#fff" stroke-width=".5"><title>35.833°E, -19.083°: 0.167 m/s</title></rect>
-<rect x="463.30" y="55.82" width="20.90" height="12.28" fill="#cee3eb" stroke="#fff" stroke-width=".5"><title>35.917°E, -19.083°: 0.203 m/s</title></rect>
-<rect x="487.05" y="55.82" width="20.90" height="12.28" fill="#c7dee8" stroke="#fff" stroke-width=".5"><title>36.000°E, -19.083°: 0.243 m/s</title></rect>
-<rect x="510.80" y="55.82" width="20.90" height="12.28" fill="#c0dae5" stroke="#fff" stroke-width=".5"><title>36.083°E, -19.083°: 0.288 m/s</title></rect>
-<rect x="534.55" y="55.82" width="20.90" height="12.28" fill="#b6d3e0" stroke="#fff" stroke-width=".5"><title>36.167°E, -19.083°: 0.356 m/s</title></rect>
-<rect x="558.30" y="55.82" width="20.90" height="12.28" fill="#a4c7d7" stroke="#fff" stroke-width=".5"><title>36.250°E, -19.083°: 0.465 m/s</title></rect>
-<rect x="582.05" y="55.82" width="20.90" height="12.28" fill="#94bdd0" stroke="#fff" stroke-width=".5"><title>36.333°E, -19.083°: 0.568 m/s</title></rect>
-<rect x="605.80" y="55.82" width="20.90" height="12.28" fill="#8eb8cc" stroke="#fff" stroke-width=".5"><title>36.417°E, -19.083°: 0.611 m/s</title></rect>
-<rect x="629.55" y="55.82" width="20.90" height="12.28" fill="#78aac2" stroke="#fff" stroke-width=".5"><title>36.500°E, -19.083°: 0.748 m/s</title></rect>
-<rect x="439.55" y="41.86" width="20.90" height="12.28" fill="#e5f2f6" stroke="#fff" stroke-width=".5"><title>35.833°E, -19.000°: 0.057 m/s</title></rect>
-<rect x="463.30" y="41.86" width="20.90" height="12.28" fill="#d7e8ef" stroke="#fff" stroke-width=".5"><title>35.917°E, -19.000°: 0.145 m/s</title></rect>
-<rect x="487.05" y="41.86" width="20.90" height="12.28" fill="#cfe3ec" stroke="#fff" stroke-width=".5"><title>36.000°E, -19.000°: 0.196 m/s</title></rect>
-<rect x="510.80" y="41.86" width="20.90" height="12.28" fill="#cae0e9" stroke="#fff" stroke-width=".5"><title>36.083°E, -19.000°: 0.228 m/s</title></rect>
-<rect x="534.55" y="41.86" width="20.90" height="12.28" fill="#c7dee8" stroke="#fff" stroke-width=".5"><title>36.167°E, -19.000°: 0.246 m/s</title></rect>
-<rect x="558.30" y="41.86" width="20.90" height="12.28" fill="#b8d4e1" stroke="#fff" stroke-width=".5"><title>36.250°E, -19.000°: 0.342 m/s</title></rect>
-<rect x="582.05" y="41.86" width="20.90" height="12.28" fill="#a8cad9" stroke="#fff" stroke-width=".5"><title>36.333°E, -19.000°: 0.440 m/s</title></rect>
-<rect x="605.80" y="41.86" width="20.90" height="12.28" fill="#a0c5d5" stroke="#fff" stroke-width=".5"><title>36.417°E, -19.000°: 0.493 m/s</title></rect>
-<rect x="629.55" y="41.86" width="20.90" height="12.28" fill="#9ac1d2" stroke="#fff" stroke-width=".5"><title>36.500°E, -19.000°: 0.531 m/s</title></rect>
-<line x1="283.8" y1="383.0" x2="279.9" y2="371.6" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
-<line x1="355.0" y1="383.0" x2="352.4" y2="371.3" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
-<line x1="426.2" y1="383.0" x2="418.2" y2="391.9" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
-<line x1="497.5" y1="383.0" x2="493.0" y2="394.1" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
-<line x1="568.8" y1="383.0" x2="563.5" y2="393.8" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
-<line x1="640.0" y1="383.0" x2="633.4" y2="393.0" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
-<line x1="212.5" y1="341.1" x2="207.1" y2="330.4" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
-<line x1="283.8" y1="341.1" x2="278.5" y2="330.3" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
-<line x1="355.0" y1="341.1" x2="353.5" y2="329.2" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
-<line x1="426.2" y1="341.1" x2="426.1" y2="329.1" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="249.55" y="376.86" width="20.90" height="12.28" fill="#b5d2df" stroke="#fff" stroke-width=".5"><title>35.167°E, -21.000°: 0.322 m/s</title></rect>
+<rect x="273.30" y="376.86" width="20.90" height="12.28" fill="#bbd6e2" stroke="#fff" stroke-width=".5"><title>35.250°E, -21.000°: 0.290 m/s</title></rect>
+<rect x="297.05" y="376.86" width="20.90" height="12.28" fill="#b8d4e1" stroke="#fff" stroke-width=".5"><title>35.333°E, -21.000°: 0.307 m/s</title></rect>
+<rect x="320.80" y="376.86" width="20.90" height="12.28" fill="#90bace" stroke="#fff" stroke-width=".5"><title>35.417°E, -21.000°: 0.499 m/s</title></rect>
+<rect x="344.55" y="376.86" width="20.90" height="12.28" fill="#a6c8d8" stroke="#fff" stroke-width=".5"><title>35.500°E, -21.000°: 0.395 m/s</title></rect>
+<rect x="368.30" y="376.86" width="20.90" height="12.28" fill="#69a0bb" stroke="#fff" stroke-width=".5"><title>35.583°E, -21.000°: 0.690 m/s</title></rect>
+<rect x="392.05" y="376.86" width="20.90" height="12.28" fill="#e4f1f6" stroke="#fff" stroke-width=".5"><title>35.667°E, -21.000°: 0.093 m/s</title></rect>
+<rect x="415.80" y="376.86" width="20.90" height="12.28" fill="#c2dbe5" stroke="#fff" stroke-width=".5"><title>35.750°E, -21.000°: 0.259 m/s</title></rect>
+<rect x="439.55" y="376.86" width="20.90" height="12.28" fill="#70a5be" stroke="#fff" stroke-width=".5"><title>35.833°E, -21.000°: 0.654 m/s</title></rect>
+<rect x="463.30" y="376.86" width="20.90" height="12.28" fill="#347ea2" stroke="#fff" stroke-width=".5"><title>35.917°E, -21.000°: 0.946 m/s</title></rect>
+<rect x="487.05" y="376.86" width="20.90" height="12.28" fill="#24739a" stroke="#fff" stroke-width=".5"><title>36.000°E, -21.000°: 1.022 m/s</title></rect>
+<rect x="510.80" y="376.86" width="20.90" height="12.28" fill="#1c6e96" stroke="#fff" stroke-width=".5"><title>36.083°E, -21.000°: 1.061 m/s</title></rect>
+<rect x="534.55" y="376.86" width="20.90" height="12.28" fill="#156a93" stroke="#fff" stroke-width=".5"><title>36.167°E, -21.000°: 1.093 m/s</title></rect>
+<rect x="558.30" y="376.86" width="20.90" height="12.28" fill="#146992" stroke="#fff" stroke-width=".5"><title>36.250°E, -21.000°: 1.102 m/s</title></rect>
+<rect x="582.05" y="376.86" width="20.90" height="12.28" fill="#136992" stroke="#fff" stroke-width=".5"><title>36.333°E, -21.000°: 1.103 m/s</title></rect>
+<rect x="605.80" y="376.86" width="20.90" height="12.28" fill="#176b94" stroke="#fff" stroke-width=".5"><title>36.417°E, -21.000°: 1.084 m/s</title></rect>
+<rect x="629.55" y="376.86" width="20.90" height="12.28" fill="#1d6f97" stroke="#fff" stroke-width=".5"><title>36.500°E, -21.000°: 1.058 m/s</title></rect>
+<rect x="249.55" y="362.90" width="20.90" height="12.28" fill="#8cb7cc" stroke="#fff" stroke-width=".5"><title>35.167°E, -20.917°: 0.521 m/s</title></rect>
+<rect x="273.30" y="362.90" width="20.90" height="12.28" fill="#a8cad9" stroke="#fff" stroke-width=".5"><title>35.250°E, -20.917°: 0.385 m/s</title></rect>
+<rect x="297.05" y="362.90" width="20.90" height="12.28" fill="#aacbda" stroke="#fff" stroke-width=".5"><title>35.333°E, -20.917°: 0.374 m/s</title></rect>
+<rect x="320.80" y="362.90" width="20.90" height="12.28" fill="#8fb9cd" stroke="#fff" stroke-width=".5"><title>35.417°E, -20.917°: 0.504 m/s</title></rect>
+<rect x="344.55" y="362.90" width="20.90" height="12.28" fill="#86b3c9" stroke="#fff" stroke-width=".5"><title>35.500°E, -20.917°: 0.549 m/s</title></rect>
+<rect x="368.30" y="362.90" width="20.90" height="12.28" fill="#7badc4" stroke="#fff" stroke-width=".5"><title>35.583°E, -20.917°: 0.600 m/s</title></rect>
+<rect x="392.05" y="362.90" width="20.90" height="12.28" fill="#d7e8ef" stroke="#fff" stroke-width=".5"><title>35.667°E, -20.917°: 0.156 m/s</title></rect>
+<rect x="415.80" y="362.90" width="20.90" height="12.28" fill="#ddecf2" stroke="#fff" stroke-width=".5"><title>35.750°E, -20.917°: 0.129 m/s</title></rect>
+<rect x="439.55" y="362.90" width="20.90" height="12.28" fill="#90bace" stroke="#fff" stroke-width=".5"><title>35.833°E, -20.917°: 0.500 m/s</title></rect>
+<rect x="463.30" y="362.90" width="20.90" height="12.28" fill="#4086a8" stroke="#fff" stroke-width=".5"><title>35.917°E, -20.917°: 0.885 m/s</title></rect>
+<rect x="487.05" y="362.90" width="20.90" height="12.28" fill="#2b789e" stroke="#fff" stroke-width=".5"><title>36.000°E, -20.917°: 0.987 m/s</title></rect>
+<rect x="510.80" y="362.90" width="20.90" height="12.28" fill="#23739a" stroke="#fff" stroke-width=".5"><title>36.083°E, -20.917°: 1.028 m/s</title></rect>
+<rect x="534.55" y="362.90" width="20.90" height="12.28" fill="#196c95" stroke="#fff" stroke-width=".5"><title>36.167°E, -20.917°: 1.074 m/s</title></rect>
+<rect x="558.30" y="362.90" width="20.90" height="12.28" fill="#156a93" stroke="#fff" stroke-width=".5"><title>36.250°E, -20.917°: 1.093 m/s</title></rect>
+<rect x="582.05" y="362.90" width="20.90" height="12.28" fill="#146992" stroke="#fff" stroke-width=".5"><title>36.333°E, -20.917°: 1.102 m/s</title></rect>
+<rect x="605.80" y="362.90" width="20.90" height="12.28" fill="#156a93" stroke="#fff" stroke-width=".5"><title>36.417°E, -20.917°: 1.096 m/s</title></rect>
+<rect x="629.55" y="362.90" width="20.90" height="12.28" fill="#176b94" stroke="#fff" stroke-width=".5"><title>36.500°E, -20.917°: 1.085 m/s</title></rect>
+<rect x="202.05" y="348.94" width="20.90" height="12.28" fill="#e5f2f6" stroke="#fff" stroke-width=".5"><title>35.000°E, -20.833°: 0.087 m/s</title></rect>
+<rect x="225.80" y="348.94" width="20.90" height="12.28" fill="#79abc3" stroke="#fff" stroke-width=".5"><title>35.083°E, -20.833°: 0.612 m/s</title></rect>
+<rect x="249.55" y="348.94" width="20.90" height="12.28" fill="#7daec5" stroke="#fff" stroke-width=".5"><title>35.167°E, -20.833°: 0.590 m/s</title></rect>
+<rect x="273.30" y="348.94" width="20.90" height="12.28" fill="#9cc2d3" stroke="#fff" stroke-width=".5"><title>35.250°E, -20.833°: 0.441 m/s</title></rect>
+<rect x="297.05" y="348.94" width="20.90" height="12.28" fill="#9cc2d3" stroke="#fff" stroke-width=".5"><title>35.333°E, -20.833°: 0.442 m/s</title></rect>
+<rect x="320.80" y="348.94" width="20.90" height="12.28" fill="#90bacd" stroke="#fff" stroke-width=".5"><title>35.417°E, -20.833°: 0.501 m/s</title></rect>
+<rect x="344.55" y="348.94" width="20.90" height="12.28" fill="#67a0ba" stroke="#fff" stroke-width=".5"><title>35.500°E, -20.833°: 0.696 m/s</title></rect>
+<rect x="368.30" y="348.94" width="20.90" height="12.28" fill="#639db8" stroke="#fff" stroke-width=".5"><title>35.583°E, -20.833°: 0.716 m/s</title></rect>
+<rect x="392.05" y="348.94" width="20.90" height="12.28" fill="#83b2c7" stroke="#fff" stroke-width=".5"><title>35.667°E, -20.833°: 0.562 m/s</title></rect>
+<rect x="415.80" y="348.94" width="20.90" height="12.28" fill="#b7d4e0" stroke="#fff" stroke-width=".5"><title>35.750°E, -20.833°: 0.311 m/s</title></rect>
+<rect x="439.55" y="348.94" width="20.90" height="12.28" fill="#c0dae5" stroke="#fff" stroke-width=".5"><title>35.833°E, -20.833°: 0.267 m/s</title></rect>
+<rect x="463.30" y="348.94" width="20.90" height="12.28" fill="#5594b2" stroke="#fff" stroke-width=".5"><title>35.917°E, -20.833°: 0.783 m/s</title></rect>
+<rect x="487.05" y="348.94" width="20.90" height="12.28" fill="#367fa3" stroke="#fff" stroke-width=".5"><title>36.000°E, -20.833°: 0.935 m/s</title></rect>
+<rect x="510.80" y="348.94" width="20.90" height="12.28" fill="#2b789e" stroke="#fff" stroke-width=".5"><title>36.083°E, -20.833°: 0.986 m/s</title></rect>
+<rect x="534.55" y="348.94" width="20.90" height="12.28" fill="#217198" stroke="#fff" stroke-width=".5"><title>36.167°E, -20.833°: 1.039 m/s</title></rect>
+<rect x="558.30" y="348.94" width="20.90" height="12.28" fill="#1a6d95" stroke="#fff" stroke-width=".5"><title>36.250°E, -20.833°: 1.072 m/s</title></rect>
+<rect x="582.05" y="348.94" width="20.90" height="12.28" fill="#156a93" stroke="#fff" stroke-width=".5"><title>36.333°E, -20.833°: 1.095 m/s</title></rect>
+<rect x="605.80" y="348.94" width="20.90" height="12.28" fill="#136892" stroke="#fff" stroke-width=".5"><title>36.417°E, -20.833°: 1.104 m/s</title></rect>
+<rect x="629.55" y="348.94" width="20.90" height="12.28" fill="#136892" stroke="#fff" stroke-width=".5"><title>36.500°E, -20.833°: 1.106 m/s</title></rect>
+<rect x="202.05" y="334.98" width="20.90" height="12.28" fill="#5d99b5" stroke="#fff" stroke-width=".5"><title>35.000°E, -20.750°: 0.745 m/s</title></rect>
+<rect x="225.80" y="334.98" width="20.90" height="12.28" fill="#7cadc4" stroke="#fff" stroke-width=".5"><title>35.083°E, -20.750°: 0.599 m/s</title></rect>
+<rect x="249.55" y="334.98" width="20.90" height="12.28" fill="#85b3c8" stroke="#fff" stroke-width=".5"><title>35.167°E, -20.750°: 0.555 m/s</title></rect>
+<rect x="273.30" y="334.98" width="20.90" height="12.28" fill="#8bb7cb" stroke="#fff" stroke-width=".5"><title>35.250°E, -20.750°: 0.525 m/s</title></rect>
+<rect x="297.05" y="334.98" width="20.90" height="12.28" fill="#9fc4d5" stroke="#fff" stroke-width=".5"><title>35.333°E, -20.750°: 0.426 m/s</title></rect>
+<rect x="320.80" y="334.98" width="20.90" height="12.28" fill="#9dc3d4" stroke="#fff" stroke-width=".5"><title>35.417°E, -20.750°: 0.437 m/s</title></rect>
+<rect x="344.55" y="334.98" width="20.90" height="12.28" fill="#659eb9" stroke="#fff" stroke-width=".5"><title>35.500°E, -20.750°: 0.706 m/s</title></rect>
+<rect x="368.30" y="334.98" width="20.90" height="12.28" fill="#2e7a9f" stroke="#fff" stroke-width=".5"><title>35.583°E, -20.750°: 0.976 m/s</title></rect>
+<rect x="392.05" y="334.98" width="20.90" height="12.28" fill="#639db8" stroke="#fff" stroke-width=".5"><title>35.667°E, -20.750°: 0.717 m/s</title></rect>
+<rect x="415.80" y="334.98" width="20.90" height="12.28" fill="#97bed1" stroke="#fff" stroke-width=".5"><title>35.750°E, -20.750°: 0.468 m/s</title></rect>
+<rect x="439.55" y="334.98" width="20.90" height="12.28" fill="#e3f0f5" stroke="#fff" stroke-width=".5"><title>35.833°E, -20.750°: 0.097 m/s</title></rect>
+<rect x="463.30" y="334.98" width="20.90" height="12.28" fill="#76a9c1" stroke="#fff" stroke-width=".5"><title>35.917°E, -20.750°: 0.627 m/s</title></rect>
+<rect x="487.05" y="334.98" width="20.90" height="12.28" fill="#468aaa" stroke="#fff" stroke-width=".5"><title>36.000°E, -20.750°: 0.857 m/s</title></rect>
+<rect x="510.80" y="334.98" width="20.90" height="12.28" fill="#3780a3" stroke="#fff" stroke-width=".5"><title>36.083°E, -20.750°: 0.929 m/s</title></rect>
+<rect x="534.55" y="334.98" width="20.90" height="12.28" fill="#28769c" stroke="#fff" stroke-width=".5"><title>36.167°E, -20.750°: 1.004 m/s</title></rect>
+<rect x="558.30" y="334.98" width="20.90" height="12.28" fill="#1f7098" stroke="#fff" stroke-width=".5"><title>36.250°E, -20.750°: 1.047 m/s</title></rect>
+<rect x="582.05" y="334.98" width="20.90" height="12.28" fill="#186c94" stroke="#fff" stroke-width=".5"><title>36.333°E, -20.750°: 1.080 m/s</title></rect>
+<rect x="605.80" y="334.98" width="20.90" height="12.28" fill="#146992" stroke="#fff" stroke-width=".5"><title>36.417°E, -20.750°: 1.100 m/s</title></rect>
+<rect x="629.55" y="334.98" width="20.90" height="12.28" fill="#116791" stroke="#fff" stroke-width=".5"><title>36.500°E, -20.750°: 1.115 m/s</title></rect>
+<rect x="178.30" y="321.02" width="20.90" height="12.28" fill="#6ba2bc" stroke="#fff" stroke-width=".5"><title>34.917°E, -20.667°: 0.677 m/s</title></rect>
+<rect x="202.05" y="321.02" width="20.90" height="12.28" fill="#4f90af" stroke="#fff" stroke-width=".5"><title>35.000°E, -20.667°: 0.813 m/s</title></rect>
+<rect x="225.80" y="321.02" width="20.90" height="12.28" fill="#6aa1bb" stroke="#fff" stroke-width=".5"><title>35.083°E, -20.667°: 0.685 m/s</title></rect>
+<rect x="249.55" y="321.02" width="20.90" height="12.28" fill="#78abc2" stroke="#fff" stroke-width=".5"><title>35.167°E, -20.667°: 0.613 m/s</title></rect>
+<rect x="273.30" y="321.02" width="20.90" height="12.28" fill="#85b3c9" stroke="#fff" stroke-width=".5"><title>35.250°E, -20.667°: 0.551 m/s</title></rect>
+<rect x="297.05" y="321.02" width="20.90" height="12.28" fill="#a8cad9" stroke="#fff" stroke-width=".5"><title>35.333°E, -20.667°: 0.384 m/s</title></rect>
+<rect x="320.80" y="321.02" width="20.90" height="12.28" fill="#a8cad9" stroke="#fff" stroke-width=".5"><title>35.417°E, -20.667°: 0.384 m/s</title></rect>
+<rect x="344.55" y="321.02" width="20.90" height="12.28" fill="#84b2c8" stroke="#fff" stroke-width=".5"><title>35.500°E, -20.667°: 0.558 m/s</title></rect>
+<rect x="368.30" y="321.02" width="20.90" height="12.28" fill="#4d8fae" stroke="#fff" stroke-width=".5"><title>35.583°E, -20.667°: 0.822 m/s</title></rect>
+<rect x="392.05" y="321.02" width="20.90" height="12.28" fill="#3b82a5" stroke="#fff" stroke-width=".5"><title>35.667°E, -20.667°: 0.911 m/s</title></rect>
+<rect x="415.80" y="321.02" width="20.90" height="12.28" fill="#5996b3" stroke="#fff" stroke-width=".5"><title>35.750°E, -20.667°: 0.766 m/s</title></rect>
+<rect x="439.55" y="321.02" width="20.90" height="12.28" fill="#d9eaf0" stroke="#fff" stroke-width=".5"><title>35.833°E, -20.667°: 0.146 m/s</title></rect>
+<rect x="463.30" y="321.02" width="20.90" height="12.28" fill="#8eb9cd" stroke="#fff" stroke-width=".5"><title>35.917°E, -20.667°: 0.509 m/s</title></rect>
+<rect x="487.05" y="321.02" width="20.90" height="12.28" fill="#5a97b4" stroke="#fff" stroke-width=".5"><title>36.000°E, -20.667°: 0.759 m/s</title></rect>
+<rect x="510.80" y="321.02" width="20.90" height="12.28" fill="#4589aa" stroke="#fff" stroke-width=".5"><title>36.083°E, -20.667°: 0.864 m/s</title></rect>
+<rect x="534.55" y="321.02" width="20.90" height="12.28" fill="#327da1" stroke="#fff" stroke-width=".5"><title>36.167°E, -20.667°: 0.955 m/s</title></rect>
+<rect x="558.30" y="321.02" width="20.90" height="12.28" fill="#27759b" stroke="#fff" stroke-width=".5"><title>36.250°E, -20.667°: 1.008 m/s</title></rect>
+<rect x="582.05" y="321.02" width="20.90" height="12.28" fill="#1d6f97" stroke="#fff" stroke-width=".5"><title>36.333°E, -20.667°: 1.058 m/s</title></rect>
+<rect x="605.80" y="321.02" width="20.90" height="12.28" fill="#176b94" stroke="#fff" stroke-width=".5"><title>36.417°E, -20.667°: 1.088 m/s</title></rect>
+<rect x="629.55" y="321.02" width="20.90" height="12.28" fill="#116791" stroke="#fff" stroke-width=".5"><title>36.500°E, -20.667°: 1.114 m/s</title></rect>
+<rect x="130.80" y="307.07" width="20.90" height="12.28" fill="#edf7fa" stroke="#fff" stroke-width=".5"><title>34.750°E, -20.583°: 0.049 m/s</title></rect>
+<rect x="154.55" y="307.07" width="20.90" height="12.28" fill="#95bdd0" stroke="#fff" stroke-width=".5"><title>34.833°E, -20.583°: 0.477 m/s</title></rect>
+<rect x="178.30" y="307.07" width="20.90" height="12.28" fill="#87b4c9" stroke="#fff" stroke-width=".5"><title>34.917°E, -20.583°: 0.544 m/s</title></rect>
+<rect x="202.05" y="307.07" width="20.90" height="12.28" fill="#7cadc4" stroke="#fff" stroke-width=".5"><title>35.000°E, -20.583°: 0.595 m/s</title></rect>
+<rect x="225.80" y="307.07" width="20.90" height="12.28" fill="#7fafc6" stroke="#fff" stroke-width=".5"><title>35.083°E, -20.583°: 0.580 m/s</title></rect>
+<rect x="249.55" y="307.07" width="20.90" height="12.28" fill="#77aac2" stroke="#fff" stroke-width=".5"><title>35.167°E, -20.583°: 0.622 m/s</title></rect>
+<rect x="273.30" y="307.07" width="20.90" height="12.28" fill="#7eafc5" stroke="#fff" stroke-width=".5"><title>35.250°E, -20.583°: 0.584 m/s</title></rect>
+<rect x="297.05" y="307.07" width="20.90" height="12.28" fill="#abccda" stroke="#fff" stroke-width=".5"><title>35.333°E, -20.583°: 0.370 m/s</title></rect>
+<rect x="320.80" y="307.07" width="20.90" height="12.28" fill="#bad6e2" stroke="#fff" stroke-width=".5"><title>35.417°E, -20.583°: 0.296 m/s</title></rect>
+<rect x="344.55" y="307.07" width="20.90" height="12.28" fill="#b8d4e1" stroke="#fff" stroke-width=".5"><title>35.500°E, -20.583°: 0.305 m/s</title></rect>
+<rect x="368.30" y="307.07" width="20.90" height="12.28" fill="#91bbce" stroke="#fff" stroke-width=".5"><title>35.583°E, -20.583°: 0.493 m/s</title></rect>
+<rect x="392.05" y="307.07" width="20.90" height="12.28" fill="#3d84a6" stroke="#fff" stroke-width=".5"><title>35.667°E, -20.583°: 0.903 m/s</title></rect>
+<rect x="415.80" y="307.07" width="20.90" height="12.28" fill="#3b83a5" stroke="#fff" stroke-width=".5"><title>35.750°E, -20.583°: 0.911 m/s</title></rect>
+<rect x="439.55" y="307.07" width="20.90" height="12.28" fill="#b4d2df" stroke="#fff" stroke-width=".5"><title>35.833°E, -20.583°: 0.326 m/s</title></rect>
+<rect x="463.30" y="307.07" width="20.90" height="12.28" fill="#afcedc" stroke="#fff" stroke-width=".5"><title>35.917°E, -20.583°: 0.352 m/s</title></rect>
+<rect x="487.05" y="307.07" width="20.90" height="12.28" fill="#71a6bf" stroke="#fff" stroke-width=".5"><title>36.000°E, -20.583°: 0.648 m/s</title></rect>
+<rect x="510.80" y="307.07" width="20.90" height="12.28" fill="#5593b1" stroke="#fff" stroke-width=".5"><title>36.083°E, -20.583°: 0.787 m/s</title></rect>
+<rect x="534.55" y="307.07" width="20.90" height="12.28" fill="#3e84a6" stroke="#fff" stroke-width=".5"><title>36.167°E, -20.583°: 0.896 m/s</title></rect>
+<rect x="558.30" y="307.07" width="20.90" height="12.28" fill="#307ba0" stroke="#fff" stroke-width=".5"><title>36.250°E, -20.583°: 0.964 m/s</title></rect>
+<rect x="582.05" y="307.07" width="20.90" height="12.28" fill="#24749a" stroke="#fff" stroke-width=".5"><title>36.333°E, -20.583°: 1.020 m/s</title></rect>
+<rect x="605.80" y="307.07" width="20.90" height="12.28" fill="#1d6f97" stroke="#fff" stroke-width=".5"><title>36.417°E, -20.583°: 1.057 m/s</title></rect>
+<rect x="629.55" y="307.07" width="20.90" height="12.28" fill="#166a93" stroke="#fff" stroke-width=".5"><title>36.500°E, -20.583°: 1.091 m/s</title></rect>
+<rect x="130.80" y="293.11" width="20.90" height="12.28" fill="#aecedc" stroke="#fff" stroke-width=".5"><title>34.750°E, -20.500°: 0.353 m/s</title></rect>
+<rect x="154.55" y="293.11" width="20.90" height="12.28" fill="#a6c9d8" stroke="#fff" stroke-width=".5"><title>34.833°E, -20.500°: 0.391 m/s</title></rect>
+<rect x="178.30" y="293.11" width="20.90" height="12.28" fill="#a2c6d6" stroke="#fff" stroke-width=".5"><title>34.917°E, -20.500°: 0.411 m/s</title></rect>
+<rect x="202.05" y="293.11" width="20.90" height="12.28" fill="#9fc4d5" stroke="#fff" stroke-width=".5"><title>35.000°E, -20.500°: 0.427 m/s</title></rect>
+<rect x="225.80" y="293.11" width="20.90" height="12.28" fill="#9ac1d2" stroke="#fff" stroke-width=".5"><title>35.083°E, -20.500°: 0.450 m/s</title></rect>
+<rect x="249.55" y="293.11" width="20.90" height="12.28" fill="#8bb7cb" stroke="#fff" stroke-width=".5"><title>35.167°E, -20.500°: 0.526 m/s</title></rect>
+<rect x="273.30" y="293.11" width="20.90" height="12.28" fill="#72a6bf" stroke="#fff" stroke-width=".5"><title>35.250°E, -20.500°: 0.645 m/s</title></rect>
+<rect x="297.05" y="293.11" width="20.90" height="12.28" fill="#88b5ca" stroke="#fff" stroke-width=".5"><title>35.333°E, -20.500°: 0.539 m/s</title></rect>
+<rect x="320.80" y="293.11" width="20.90" height="12.28" fill="#b5d2df" stroke="#fff" stroke-width=".5"><title>35.417°E, -20.500°: 0.320 m/s</title></rect>
+<rect x="344.55" y="293.11" width="20.90" height="12.28" fill="#d1e5ed" stroke="#fff" stroke-width=".5"><title>35.500°E, -20.500°: 0.183 m/s</title></rect>
+<rect x="368.30" y="293.11" width="20.90" height="12.28" fill="#a4c7d7" stroke="#fff" stroke-width=".5"><title>35.583°E, -20.500°: 0.403 m/s</title></rect>
+<rect x="392.05" y="293.11" width="20.90" height="12.28" fill="#6da3bd" stroke="#fff" stroke-width=".5"><title>35.667°E, -20.500°: 0.668 m/s</title></rect>
+<rect x="415.80" y="293.11" width="20.90" height="12.28" fill="#1f7098" stroke="#fff" stroke-width=".5"><title>35.750°E, -20.500°: 1.046 m/s</title></rect>
+<rect x="439.55" y="293.11" width="20.90" height="12.28" fill="#c2dbe5" stroke="#fff" stroke-width=".5"><title>35.833°E, -20.500°: 0.258 m/s</title></rect>
+<rect x="463.30" y="293.11" width="20.90" height="12.28" fill="#c4dce6" stroke="#fff" stroke-width=".5"><title>35.917°E, -20.500°: 0.248 m/s</title></rect>
+<rect x="487.05" y="293.11" width="20.90" height="12.28" fill="#8db8cc" stroke="#fff" stroke-width=".5"><title>36.000°E, -20.500°: 0.512 m/s</title></rect>
+<rect x="510.80" y="293.11" width="20.90" height="12.28" fill="#6aa1bb" stroke="#fff" stroke-width=".5"><title>36.083°E, -20.500°: 0.684 m/s</title></rect>
+<rect x="534.55" y="293.11" width="20.90" height="12.28" fill="#5091af" stroke="#fff" stroke-width=".5"><title>36.167°E, -20.500°: 0.807 m/s</title></rect>
+<rect x="558.30" y="293.11" width="20.90" height="12.28" fill="#3d84a6" stroke="#fff" stroke-width=".5"><title>36.250°E, -20.500°: 0.899 m/s</title></rect>
+<rect x="582.05" y="293.11" width="20.90" height="12.28" fill="#307ba0" stroke="#fff" stroke-width=".5"><title>36.333°E, -20.500°: 0.965 m/s</title></rect>
+<rect x="605.80" y="293.11" width="20.90" height="12.28" fill="#26759b" stroke="#fff" stroke-width=".5"><title>36.417°E, -20.500°: 1.014 m/s</title></rect>
+<rect x="629.55" y="293.11" width="20.90" height="12.28" fill="#1e6f97" stroke="#fff" stroke-width=".5"><title>36.500°E, -20.500°: 1.052 m/s</title></rect>
+<rect x="130.80" y="279.15" width="20.90" height="12.28" fill="#c3dbe6" stroke="#fff" stroke-width=".5"><title>34.750°E, -20.417°: 0.254 m/s</title></rect>
+<rect x="154.55" y="279.15" width="20.90" height="12.28" fill="#bdd8e3" stroke="#fff" stroke-width=".5"><title>34.833°E, -20.417°: 0.282 m/s</title></rect>
+<rect x="178.30" y="279.15" width="20.90" height="12.28" fill="#b7d3e0" stroke="#fff" stroke-width=".5"><title>34.917°E, -20.417°: 0.312 m/s</title></rect>
+<rect x="202.05" y="279.15" width="20.90" height="12.28" fill="#a8cad9" stroke="#fff" stroke-width=".5"><title>35.000°E, -20.417°: 0.385 m/s</title></rect>
+<rect x="225.80" y="279.15" width="20.90" height="12.28" fill="#a3c7d7" stroke="#fff" stroke-width=".5"><title>35.083°E, -20.417°: 0.407 m/s</title></rect>
+<rect x="249.55" y="279.15" width="20.90" height="12.28" fill="#abccda" stroke="#fff" stroke-width=".5"><title>35.167°E, -20.417°: 0.370 m/s</title></rect>
+<rect x="273.30" y="279.15" width="20.90" height="12.28" fill="#9ac0d2" stroke="#fff" stroke-width=".5"><title>35.250°E, -20.417°: 0.453 m/s</title></rect>
+<rect x="297.05" y="279.15" width="20.90" height="12.28" fill="#82b1c7" stroke="#fff" stroke-width=".5"><title>35.333°E, -20.417°: 0.568 m/s</title></rect>
+<rect x="320.80" y="279.15" width="20.90" height="12.28" fill="#a5c8d8" stroke="#fff" stroke-width=".5"><title>35.417°E, -20.417°: 0.395 m/s</title></rect>
+<rect x="344.55" y="279.15" width="20.90" height="12.28" fill="#cee3eb" stroke="#fff" stroke-width=".5"><title>35.500°E, -20.417°: 0.197 m/s</title></rect>
+<rect x="368.30" y="279.15" width="20.90" height="12.28" fill="#c7dee8" stroke="#fff" stroke-width=".5"><title>35.583°E, -20.417°: 0.231 m/s</title></rect>
+<rect x="392.05" y="279.15" width="20.90" height="12.28" fill="#90bace" stroke="#fff" stroke-width=".5"><title>35.667°E, -20.417°: 0.497 m/s</title></rect>
+<rect x="415.80" y="279.15" width="20.90" height="12.28" fill="#478aab" stroke="#fff" stroke-width=".5"><title>35.750°E, -20.417°: 0.852 m/s</title></rect>
+<rect x="439.55" y="279.15" width="20.90" height="12.28" fill="#3981a4" stroke="#fff" stroke-width=".5"><title>35.833°E, -20.417°: 0.920 m/s</title></rect>
+<rect x="463.30" y="279.15" width="20.90" height="12.28" fill="#bed8e3" stroke="#fff" stroke-width=".5"><title>35.917°E, -20.417°: 0.278 m/s</title></rect>
+<rect x="487.05" y="279.15" width="20.90" height="12.28" fill="#9ac1d3" stroke="#fff" stroke-width=".5"><title>36.000°E, -20.417°: 0.450 m/s</title></rect>
+<rect x="510.80" y="279.15" width="20.90" height="12.28" fill="#86b4c9" stroke="#fff" stroke-width=".5"><title>36.083°E, -20.417°: 0.547 m/s</title></rect>
+<rect x="534.55" y="279.15" width="20.90" height="12.28" fill="#68a0bb" stroke="#fff" stroke-width=".5"><title>36.167°E, -20.417°: 0.692 m/s</title></rect>
+<rect x="558.30" y="279.15" width="20.90" height="12.28" fill="#5090af" stroke="#fff" stroke-width=".5"><title>36.250°E, -20.417°: 0.810 m/s</title></rect>
+<rect x="582.05" y="279.15" width="20.90" height="12.28" fill="#3d84a6" stroke="#fff" stroke-width=".5"><title>36.333°E, -20.417°: 0.901 m/s</title></rect>
+<rect x="605.80" y="279.15" width="20.90" height="12.28" fill="#2f7a9f" stroke="#fff" stroke-width=".5"><title>36.417°E, -20.417°: 0.970 m/s</title></rect>
+<rect x="629.55" y="279.15" width="20.90" height="12.28" fill="#26759b" stroke="#fff" stroke-width=".5"><title>36.500°E, -20.417°: 1.013 m/s</title></rect>
+<rect x="130.80" y="265.19" width="20.90" height="12.28" fill="#d0e4ec" stroke="#fff" stroke-width=".5"><title>34.750°E, -20.333°: 0.187 m/s</title></rect>
+<rect x="154.55" y="265.19" width="20.90" height="12.28" fill="#cbe1ea" stroke="#fff" stroke-width=".5"><title>34.833°E, -20.333°: 0.213 m/s</title></rect>
+<rect x="178.30" y="265.19" width="20.90" height="12.28" fill="#b9d5e1" stroke="#fff" stroke-width=".5"><title>34.917°E, -20.333°: 0.300 m/s</title></rect>
+<rect x="202.05" y="265.19" width="20.90" height="12.28" fill="#a2c6d6" stroke="#fff" stroke-width=".5"><title>35.000°E, -20.333°: 0.411 m/s</title></rect>
+<rect x="225.80" y="265.19" width="20.90" height="12.28" fill="#a4c7d7" stroke="#fff" stroke-width=".5"><title>35.083°E, -20.333°: 0.404 m/s</title></rect>
+<rect x="249.55" y="265.19" width="20.90" height="12.28" fill="#accddb" stroke="#fff" stroke-width=".5"><title>35.167°E, -20.333°: 0.361 m/s</title></rect>
+<rect x="273.30" y="265.19" width="20.90" height="12.28" fill="#a3c7d7" stroke="#fff" stroke-width=".5"><title>35.250°E, -20.333°: 0.406 m/s</title></rect>
+<rect x="297.05" y="265.19" width="20.90" height="12.28" fill="#89b5ca" stroke="#fff" stroke-width=".5"><title>35.333°E, -20.333°: 0.535 m/s</title></rect>
+<rect x="320.80" y="265.19" width="20.90" height="12.28" fill="#a7c9d9" stroke="#fff" stroke-width=".5"><title>35.417°E, -20.333°: 0.386 m/s</title></rect>
+<rect x="344.55" y="265.19" width="20.90" height="12.28" fill="#cde2eb" stroke="#fff" stroke-width=".5"><title>35.500°E, -20.333°: 0.205 m/s</title></rect>
+<rect x="368.30" y="265.19" width="20.90" height="12.28" fill="#d8eaf0" stroke="#fff" stroke-width=".5"><title>35.583°E, -20.333°: 0.149 m/s</title></rect>
+<rect x="392.05" y="265.19" width="20.90" height="12.28" fill="#cbe1ea" stroke="#fff" stroke-width=".5"><title>35.667°E, -20.333°: 0.214 m/s</title></rect>
+<rect x="415.80" y="265.19" width="20.90" height="12.28" fill="#7badc4" stroke="#fff" stroke-width=".5"><title>35.750°E, -20.333°: 0.600 m/s</title></rect>
+<rect x="439.55" y="265.19" width="20.90" height="12.28" fill="#4187a8" stroke="#fff" stroke-width=".5"><title>35.833°E, -20.333°: 0.880 m/s</title></rect>
+<rect x="463.30" y="265.19" width="20.90" height="12.28" fill="#7fafc5" stroke="#fff" stroke-width=".5"><title>35.917°E, -20.333°: 0.582 m/s</title></rect>
+<rect x="487.05" y="265.19" width="20.90" height="12.28" fill="#c5dde7" stroke="#fff" stroke-width=".5"><title>36.000°E, -20.333°: 0.241 m/s</title></rect>
+<rect x="510.80" y="265.19" width="20.90" height="12.28" fill="#a4c7d7" stroke="#fff" stroke-width=".5"><title>36.083°E, -20.333°: 0.405 m/s</title></rect>
+<rect x="534.55" y="265.19" width="20.90" height="12.28" fill="#83b1c7" stroke="#fff" stroke-width=".5"><title>36.167°E, -20.333°: 0.563 m/s</title></rect>
+<rect x="558.30" y="265.19" width="20.90" height="12.28" fill="#679fba" stroke="#fff" stroke-width=".5"><title>36.250°E, -20.333°: 0.698 m/s</title></rect>
+<rect x="582.05" y="265.19" width="20.90" height="12.28" fill="#5090af" stroke="#fff" stroke-width=".5"><title>36.333°E, -20.333°: 0.809 m/s</title></rect>
+<rect x="605.80" y="265.19" width="20.90" height="12.28" fill="#3c83a6" stroke="#fff" stroke-width=".5"><title>36.417°E, -20.333°: 0.905 m/s</title></rect>
+<rect x="629.55" y="265.19" width="20.90" height="12.28" fill="#307ba0" stroke="#fff" stroke-width=".5"><title>36.500°E, -20.333°: 0.966 m/s</title></rect>
+<rect x="130.80" y="251.23" width="20.90" height="12.28" fill="#e2f0f5" stroke="#fff" stroke-width=".5"><title>34.750°E, -20.250°: 0.104 m/s</title></rect>
+<rect x="154.55" y="251.23" width="20.90" height="12.28" fill="#d3e6ed" stroke="#fff" stroke-width=".5"><title>34.833°E, -20.250°: 0.176 m/s</title></rect>
+<rect x="178.30" y="251.23" width="20.90" height="12.28" fill="#bfd9e4" stroke="#fff" stroke-width=".5"><title>34.917°E, -20.250°: 0.270 m/s</title></rect>
+<rect x="202.05" y="251.23" width="20.90" height="12.28" fill="#a5c8d8" stroke="#fff" stroke-width=".5"><title>35.000°E, -20.250°: 0.396 m/s</title></rect>
+<rect x="225.80" y="251.23" width="20.90" height="12.28" fill="#abccdb" stroke="#fff" stroke-width=".5"><title>35.083°E, -20.250°: 0.368 m/s</title></rect>
+<rect x="249.55" y="251.23" width="20.90" height="12.28" fill="#b2d0de" stroke="#fff" stroke-width=".5"><title>35.167°E, -20.250°: 0.335 m/s</title></rect>
+<rect x="273.30" y="251.23" width="20.90" height="12.28" fill="#a5c8d7" stroke="#fff" stroke-width=".5"><title>35.250°E, -20.250°: 0.400 m/s</title></rect>
+<rect x="297.05" y="251.23" width="20.90" height="12.28" fill="#8db8cc" stroke="#fff" stroke-width=".5"><title>35.333°E, -20.250°: 0.512 m/s</title></rect>
+<rect x="320.80" y="251.23" width="20.90" height="12.28" fill="#a0c4d5" stroke="#fff" stroke-width=".5"><title>35.417°E, -20.250°: 0.423 m/s</title></rect>
+<rect x="344.55" y="251.23" width="20.90" height="12.28" fill="#bdd8e3" stroke="#fff" stroke-width=".5"><title>35.500°E, -20.250°: 0.281 m/s</title></rect>
+<rect x="368.30" y="251.23" width="20.90" height="12.28" fill="#bbd6e2" stroke="#fff" stroke-width=".5"><title>35.583°E, -20.250°: 0.292 m/s</title></rect>
+<rect x="392.05" y="251.23" width="20.90" height="12.28" fill="#b9d5e1" stroke="#fff" stroke-width=".5"><title>35.667°E, -20.250°: 0.302 m/s</title></rect>
+<rect x="415.80" y="251.23" width="20.90" height="12.28" fill="#a1c5d6" stroke="#fff" stroke-width=".5"><title>35.750°E, -20.250°: 0.416 m/s</title></rect>
+<rect x="439.55" y="251.23" width="20.90" height="12.28" fill="#619bb7" stroke="#fff" stroke-width=".5"><title>35.833°E, -20.250°: 0.728 m/s</title></rect>
+<rect x="463.30" y="251.23" width="20.90" height="12.28" fill="#5a97b4" stroke="#fff" stroke-width=".5"><title>35.917°E, -20.250°: 0.761 m/s</title></rect>
+<rect x="487.05" y="251.23" width="20.90" height="12.28" fill="#dbecf2" stroke="#fff" stroke-width=".5"><title>36.000°E, -20.250°: 0.134 m/s</title></rect>
+<rect x="510.80" y="251.23" width="20.90" height="12.28" fill="#c0d9e4" stroke="#fff" stroke-width=".5"><title>36.083°E, -20.250°: 0.267 m/s</title></rect>
+<rect x="534.55" y="251.23" width="20.90" height="12.28" fill="#9fc4d5" stroke="#fff" stroke-width=".5"><title>36.167°E, -20.250°: 0.425 m/s</title></rect>
+<rect x="558.30" y="251.23" width="20.90" height="12.28" fill="#84b2c8" stroke="#fff" stroke-width=".5"><title>36.250°E, -20.250°: 0.557 m/s</title></rect>
+<rect x="582.05" y="251.23" width="20.90" height="12.28" fill="#6ba2bc" stroke="#fff" stroke-width=".5"><title>36.333°E, -20.250°: 0.680 m/s</title></rect>
+<rect x="605.80" y="251.23" width="20.90" height="12.28" fill="#5191b0" stroke="#fff" stroke-width=".5"><title>36.417°E, -20.250°: 0.802 m/s</title></rect>
+<rect x="629.55" y="251.23" width="20.90" height="12.28" fill="#3f85a7" stroke="#fff" stroke-width=".5"><title>36.500°E, -20.250°: 0.890 m/s</title></rect>
+<rect x="154.55" y="237.27" width="20.90" height="12.28" fill="#ddedf3" stroke="#fff" stroke-width=".5"><title>34.833°E, -20.167°: 0.124 m/s</title></rect>
+<rect x="178.30" y="237.27" width="20.90" height="12.28" fill="#c5dde7" stroke="#fff" stroke-width=".5"><title>34.917°E, -20.167°: 0.241 m/s</title></rect>
+<rect x="202.05" y="237.27" width="20.90" height="12.28" fill="#a5c8d8" stroke="#fff" stroke-width=".5"><title>35.000°E, -20.167°: 0.396 m/s</title></rect>
+<rect x="225.80" y="237.27" width="20.90" height="12.28" fill="#a7c9d8" stroke="#fff" stroke-width=".5"><title>35.083°E, -20.167°: 0.390 m/s</title></rect>
+<rect x="249.55" y="237.27" width="20.90" height="12.28" fill="#accddb" stroke="#fff" stroke-width=".5"><title>35.167°E, -20.167°: 0.363 m/s</title></rect>
+<rect x="273.30" y="237.27" width="20.90" height="12.28" fill="#aacbda" stroke="#fff" stroke-width=".5"><title>35.250°E, -20.167°: 0.372 m/s</title></rect>
+<rect x="297.05" y="237.27" width="20.90" height="12.28" fill="#9ec3d4" stroke="#fff" stroke-width=".5"><title>35.333°E, -20.167°: 0.431 m/s</title></rect>
+<rect x="320.80" y="237.27" width="20.90" height="12.28" fill="#9ec3d4" stroke="#fff" stroke-width=".5"><title>35.417°E, -20.167°: 0.430 m/s</title></rect>
+<rect x="344.55" y="237.27" width="20.90" height="12.28" fill="#b6d3e0" stroke="#fff" stroke-width=".5"><title>35.500°E, -20.167°: 0.316 m/s</title></rect>
+<rect x="368.30" y="237.27" width="20.90" height="12.28" fill="#bdd8e3" stroke="#fff" stroke-width=".5"><title>35.583°E, -20.167°: 0.281 m/s</title></rect>
+<rect x="392.05" y="237.27" width="20.90" height="12.28" fill="#aacbda" stroke="#fff" stroke-width=".5"><title>35.667°E, -20.167°: 0.371 m/s</title></rect>
+<rect x="415.80" y="237.27" width="20.90" height="12.28" fill="#abccdb" stroke="#fff" stroke-width=".5"><title>35.750°E, -20.167°: 0.367 m/s</title></rect>
+<rect x="439.55" y="237.27" width="20.90" height="12.28" fill="#71a6bf" stroke="#fff" stroke-width=".5"><title>35.833°E, -20.167°: 0.650 m/s</title></rect>
+<rect x="463.30" y="237.27" width="20.90" height="12.28" fill="#24739a" stroke="#fff" stroke-width=".5"><title>35.917°E, -20.167°: 1.024 m/s</title></rect>
+<rect x="487.05" y="237.27" width="20.90" height="12.28" fill="#3e84a6" stroke="#fff" stroke-width=".5"><title>36.000°E, -20.167°: 0.896 m/s</title></rect>
+<rect x="510.80" y="237.27" width="20.90" height="12.28" fill="#c7dee8" stroke="#fff" stroke-width=".5"><title>36.083°E, -20.167°: 0.233 m/s</title></rect>
+<rect x="534.55" y="237.27" width="20.90" height="12.28" fill="#94bccf" stroke="#fff" stroke-width=".5"><title>36.167°E, -20.167°: 0.482 m/s</title></rect>
+<rect x="558.30" y="237.27" width="20.90" height="12.28" fill="#a6c9d8" stroke="#fff" stroke-width=".5"><title>36.250°E, -20.167°: 0.392 m/s</title></rect>
+<rect x="582.05" y="237.27" width="20.90" height="12.28" fill="#8bb7cb" stroke="#fff" stroke-width=".5"><title>36.333°E, -20.167°: 0.524 m/s</title></rect>
+<rect x="605.80" y="237.27" width="20.90" height="12.28" fill="#70a5bf" stroke="#fff" stroke-width=".5"><title>36.417°E, -20.167°: 0.652 m/s</title></rect>
+<rect x="629.55" y="237.27" width="20.90" height="12.28" fill="#5996b4" stroke="#fff" stroke-width=".5"><title>36.500°E, -20.167°: 0.764 m/s</title></rect>
+<rect x="154.55" y="223.32" width="20.90" height="12.28" fill="#e5f1f6" stroke="#fff" stroke-width=".5"><title>34.833°E, -20.083°: 0.090 m/s</title></rect>
+<rect x="178.30" y="223.32" width="20.90" height="12.28" fill="#d0e4ec" stroke="#fff" stroke-width=".5"><title>34.917°E, -20.083°: 0.191 m/s</title></rect>
+<rect x="202.05" y="223.32" width="20.90" height="12.28" fill="#a7c9d9" stroke="#fff" stroke-width=".5"><title>35.000°E, -20.083°: 0.386 m/s</title></rect>
+<rect x="225.80" y="223.32" width="20.90" height="12.28" fill="#a1c5d6" stroke="#fff" stroke-width=".5"><title>35.083°E, -20.083°: 0.417 m/s</title></rect>
+<rect x="249.55" y="223.32" width="20.90" height="12.28" fill="#a6c9d8" stroke="#fff" stroke-width=".5"><title>35.167°E, -20.083°: 0.391 m/s</title></rect>
+<rect x="273.30" y="223.32" width="20.90" height="12.28" fill="#a9cad9" stroke="#fff" stroke-width=".5"><title>35.250°E, -20.083°: 0.380 m/s</title></rect>
+<rect x="297.05" y="223.32" width="20.90" height="12.28" fill="#a2c6d6" stroke="#fff" stroke-width=".5"><title>35.333°E, -20.083°: 0.412 m/s</title></rect>
+<rect x="320.80" y="223.32" width="20.90" height="12.28" fill="#99c0d2" stroke="#fff" stroke-width=".5"><title>35.417°E, -20.083°: 0.458 m/s</title></rect>
+<rect x="344.55" y="223.32" width="20.90" height="12.28" fill="#a2c6d6" stroke="#fff" stroke-width=".5"><title>35.500°E, -20.083°: 0.412 m/s</title></rect>
+<rect x="368.30" y="223.32" width="20.90" height="12.28" fill="#9fc4d5" stroke="#fff" stroke-width=".5"><title>35.583°E, -20.083°: 0.425 m/s</title></rect>
+<rect x="392.05" y="223.32" width="20.90" height="12.28" fill="#9cc2d3" stroke="#fff" stroke-width=".5"><title>35.667°E, -20.083°: 0.441 m/s</title></rect>
+<rect x="415.80" y="223.32" width="20.90" height="12.28" fill="#aacbda" stroke="#fff" stroke-width=".5"><title>35.750°E, -20.083°: 0.373 m/s</title></rect>
+<rect x="439.55" y="223.32" width="20.90" height="12.28" fill="#86b4c9" stroke="#fff" stroke-width=".5"><title>35.833°E, -20.083°: 0.547 m/s</title></rect>
+<rect x="463.30" y="223.32" width="20.90" height="12.28" fill="#5191af" stroke="#fff" stroke-width=".5"><title>35.917°E, -20.083°: 0.807 m/s</title></rect>
+<rect x="487.05" y="223.32" width="20.90" height="12.28" fill="#126892" stroke="#fff" stroke-width=".5"><title>36.000°E, -20.083°: 1.109 m/s</title></rect>
+<rect x="510.80" y="223.32" width="20.90" height="12.28" fill="#85b3c8" stroke="#fff" stroke-width=".5"><title>36.083°E, -20.083°: 0.554 m/s</title></rect>
+<rect x="534.55" y="223.32" width="20.90" height="12.28" fill="#e3f0f5" stroke="#fff" stroke-width=".5"><title>36.167°E, -20.083°: 0.100 m/s</title></rect>
+<rect x="558.30" y="223.32" width="20.90" height="12.28" fill="#cde2eb" stroke="#fff" stroke-width=".5"><title>36.250°E, -20.083°: 0.206 m/s</title></rect>
+<rect x="582.05" y="223.32" width="20.90" height="12.28" fill="#aacbda" stroke="#fff" stroke-width=".5"><title>36.333°E, -20.083°: 0.376 m/s</title></rect>
+<rect x="605.80" y="223.32" width="20.90" height="12.28" fill="#92bbce" stroke="#fff" stroke-width=".5"><title>36.417°E, -20.083°: 0.492 m/s</title></rect>
+<rect x="629.55" y="223.32" width="20.90" height="12.28" fill="#7cadc4" stroke="#fff" stroke-width=".5"><title>36.500°E, -20.083°: 0.594 m/s</title></rect>
+<rect x="154.55" y="209.36" width="20.90" height="12.28" fill="#e4f1f6" stroke="#fff" stroke-width=".5"><title>34.833°E, -20.000°: 0.090 m/s</title></rect>
+<rect x="178.30" y="209.36" width="20.90" height="12.28" fill="#d4e7ee" stroke="#fff" stroke-width=".5"><title>34.917°E, -20.000°: 0.168 m/s</title></rect>
+<rect x="202.05" y="209.36" width="20.90" height="12.28" fill="#b8d4e1" stroke="#fff" stroke-width=".5"><title>35.000°E, -20.000°: 0.305 m/s</title></rect>
+<rect x="225.80" y="209.36" width="20.90" height="12.28" fill="#9fc4d5" stroke="#fff" stroke-width=".5"><title>35.083°E, -20.000°: 0.425 m/s</title></rect>
+<rect x="249.55" y="209.36" width="20.90" height="12.28" fill="#a4c7d7" stroke="#fff" stroke-width=".5"><title>35.167°E, -20.000°: 0.405 m/s</title></rect>
+<rect x="273.30" y="209.36" width="20.90" height="12.28" fill="#a5c8d7" stroke="#fff" stroke-width=".5"><title>35.250°E, -20.000°: 0.399 m/s</title></rect>
+<rect x="297.05" y="209.36" width="20.90" height="12.28" fill="#a2c6d6" stroke="#fff" stroke-width=".5"><title>35.333°E, -20.000°: 0.412 m/s</title></rect>
+<rect x="320.80" y="209.36" width="20.90" height="12.28" fill="#a0c5d5" stroke="#fff" stroke-width=".5"><title>35.417°E, -20.000°: 0.420 m/s</title></rect>
+<rect x="344.55" y="209.36" width="20.90" height="12.28" fill="#9ec3d4" stroke="#fff" stroke-width=".5"><title>35.500°E, -20.000°: 0.433 m/s</title></rect>
+<rect x="368.30" y="209.36" width="20.90" height="12.28" fill="#8ab6cb" stroke="#fff" stroke-width=".5"><title>35.583°E, -20.000°: 0.530 m/s</title></rect>
+<rect x="392.05" y="209.36" width="20.90" height="12.28" fill="#7daec5" stroke="#fff" stroke-width=".5"><title>35.667°E, -20.000°: 0.590 m/s</title></rect>
+<rect x="415.80" y="209.36" width="20.90" height="12.28" fill="#8bb7cb" stroke="#fff" stroke-width=".5"><title>35.750°E, -20.000°: 0.522 m/s</title></rect>
+<rect x="439.55" y="209.36" width="20.90" height="12.28" fill="#bdd8e3" stroke="#fff" stroke-width=".5"><title>35.833°E, -20.000°: 0.280 m/s</title></rect>
+<rect x="463.30" y="209.36" width="20.90" height="12.28" fill="#7badc4" stroke="#fff" stroke-width=".5"><title>35.917°E, -20.000°: 0.599 m/s</title></rect>
+<rect x="487.05" y="209.36" width="20.90" height="12.28" fill="#5493b1" stroke="#fff" stroke-width=".5"><title>36.000°E, -20.000°: 0.792 m/s</title></rect>
+<rect x="510.80" y="209.36" width="20.90" height="12.28" fill="#5795b2" stroke="#fff" stroke-width=".5"><title>36.083°E, -20.000°: 0.777 m/s</title></rect>
+<rect x="534.55" y="209.36" width="20.90" height="12.28" fill="#d7e9ef" stroke="#fff" stroke-width=".5"><title>36.167°E, -20.000°: 0.156 m/s</title></rect>
+<rect x="558.30" y="209.36" width="20.90" height="12.28" fill="#bbd6e2" stroke="#fff" stroke-width=".5"><title>36.250°E, -20.000°: 0.292 m/s</title></rect>
+<rect x="582.05" y="209.36" width="20.90" height="12.28" fill="#cee3eb" stroke="#fff" stroke-width=".5"><title>36.333°E, -20.000°: 0.198 m/s</title></rect>
+<rect x="605.80" y="209.36" width="20.90" height="12.28" fill="#b0cfdd" stroke="#fff" stroke-width=".5"><title>36.417°E, -20.000°: 0.345 m/s</title></rect>
+<rect x="629.55" y="209.36" width="20.90" height="12.28" fill="#9bc2d3" stroke="#fff" stroke-width=".5"><title>36.500°E, -20.000°: 0.444 m/s</title></rect>
+<rect x="154.55" y="195.40" width="20.90" height="12.28" fill="#dbebf1" stroke="#fff" stroke-width=".5"><title>34.833°E, -19.917°: 0.138 m/s</title></rect>
+<rect x="178.30" y="195.40" width="20.90" height="12.28" fill="#d1e4ec" stroke="#fff" stroke-width=".5"><title>34.917°E, -19.917°: 0.187 m/s</title></rect>
+<rect x="202.05" y="195.40" width="20.90" height="12.28" fill="#b0cfdd" stroke="#fff" stroke-width=".5"><title>35.000°E, -19.917°: 0.342 m/s</title></rect>
+<rect x="225.80" y="195.40" width="20.90" height="12.28" fill="#9ec3d4" stroke="#fff" stroke-width=".5"><title>35.083°E, -19.917°: 0.432 m/s</title></rect>
+<rect x="249.55" y="195.40" width="20.90" height="12.28" fill="#a0c5d5" stroke="#fff" stroke-width=".5"><title>35.167°E, -19.917°: 0.420 m/s</title></rect>
+<rect x="273.30" y="195.40" width="20.90" height="12.28" fill="#9bc1d3" stroke="#fff" stroke-width=".5"><title>35.250°E, -19.917°: 0.445 m/s</title></rect>
+<rect x="297.05" y="195.40" width="20.90" height="12.28" fill="#9bc1d3" stroke="#fff" stroke-width=".5"><title>35.333°E, -19.917°: 0.445 m/s</title></rect>
+<rect x="320.80" y="195.40" width="20.90" height="12.28" fill="#9fc4d5" stroke="#fff" stroke-width=".5"><title>35.417°E, -19.917°: 0.428 m/s</title></rect>
+<rect x="344.55" y="195.40" width="20.90" height="12.28" fill="#a4c7d7" stroke="#fff" stroke-width=".5"><title>35.500°E, -19.917°: 0.405 m/s</title></rect>
+<rect x="368.30" y="195.40" width="20.90" height="12.28" fill="#89b6ca" stroke="#fff" stroke-width=".5"><title>35.583°E, -19.917°: 0.531 m/s</title></rect>
+<rect x="392.05" y="195.40" width="20.90" height="12.28" fill="#85b3c8" stroke="#fff" stroke-width=".5"><title>35.667°E, -19.917°: 0.554 m/s</title></rect>
+<rect x="415.80" y="195.40" width="20.90" height="12.28" fill="#88b5ca" stroke="#fff" stroke-width=".5"><title>35.750°E, -19.917°: 0.537 m/s</title></rect>
+<rect x="439.55" y="195.40" width="20.90" height="12.28" fill="#7fafc6" stroke="#fff" stroke-width=".5"><title>35.833°E, -19.917°: 0.580 m/s</title></rect>
+<rect x="463.30" y="195.40" width="20.90" height="12.28" fill="#649db8" stroke="#fff" stroke-width=".5"><title>35.917°E, -19.917°: 0.715 m/s</title></rect>
+<rect x="487.05" y="195.40" width="20.90" height="12.28" fill="#4b8dad" stroke="#fff" stroke-width=".5"><title>36.000°E, -19.917°: 0.835 m/s</title></rect>
+<rect x="510.80" y="195.40" width="20.90" height="12.28" fill="#4387a9" stroke="#fff" stroke-width=".5"><title>36.083°E, -19.917°: 0.874 m/s</title></rect>
+<rect x="534.55" y="195.40" width="20.90" height="12.28" fill="#7fafc6" stroke="#fff" stroke-width=".5"><title>36.167°E, -19.917°: 0.581 m/s</title></rect>
+<rect x="558.30" y="195.40" width="20.90" height="12.28" fill="#e6f2f7" stroke="#fff" stroke-width=".5"><title>36.250°E, -19.917°: 0.083 m/s</title></rect>
+<rect x="582.05" y="195.40" width="20.90" height="12.28" fill="#eaf5f8" stroke="#fff" stroke-width=".5"><title>36.333°E, -19.917°: 0.066 m/s</title></rect>
+<rect x="605.80" y="195.40" width="20.90" height="12.28" fill="#b5d2df" stroke="#fff" stroke-width=".5"><title>36.417°E, -19.917°: 0.320 m/s</title></rect>
+<rect x="629.55" y="195.40" width="20.90" height="12.28" fill="#bdd7e3" stroke="#fff" stroke-width=".5"><title>36.500°E, -19.917°: 0.283 m/s</title></rect>
+<rect x="178.30" y="181.44" width="20.90" height="12.28" fill="#c3dbe6" stroke="#fff" stroke-width=".5"><title>34.917°E, -19.833°: 0.255 m/s</title></rect>
+<rect x="202.05" y="181.44" width="20.90" height="12.28" fill="#b6d3e0" stroke="#fff" stroke-width=".5"><title>35.000°E, -19.833°: 0.316 m/s</title></rect>
+<rect x="225.80" y="181.44" width="20.90" height="12.28" fill="#a5c8d8" stroke="#fff" stroke-width=".5"><title>35.083°E, -19.833°: 0.395 m/s</title></rect>
+<rect x="249.55" y="181.44" width="20.90" height="12.28" fill="#9ac1d3" stroke="#fff" stroke-width=".5"><title>35.167°E, -19.833°: 0.449 m/s</title></rect>
+<rect x="273.30" y="181.44" width="20.90" height="12.28" fill="#97bfd1" stroke="#fff" stroke-width=".5"><title>35.250°E, -19.833°: 0.466 m/s</title></rect>
+<rect x="297.05" y="181.44" width="20.90" height="12.28" fill="#93bccf" stroke="#fff" stroke-width=".5"><title>35.333°E, -19.833°: 0.483 m/s</title></rect>
+<rect x="320.80" y="181.44" width="20.90" height="12.28" fill="#9ac1d3" stroke="#fff" stroke-width=".5"><title>35.417°E, -19.833°: 0.449 m/s</title></rect>
+<rect x="344.55" y="181.44" width="20.90" height="12.28" fill="#a8cad9" stroke="#fff" stroke-width=".5"><title>35.500°E, -19.833°: 0.381 m/s</title></rect>
+<rect x="368.30" y="181.44" width="20.90" height="12.28" fill="#9ac0d2" stroke="#fff" stroke-width=".5"><title>35.583°E, -19.833°: 0.453 m/s</title></rect>
+<rect x="392.05" y="181.44" width="20.90" height="12.28" fill="#96bed1" stroke="#fff" stroke-width=".5"><title>35.667°E, -19.833°: 0.468 m/s</title></rect>
+<rect x="415.80" y="181.44" width="20.90" height="12.28" fill="#93bccf" stroke="#fff" stroke-width=".5"><title>35.750°E, -19.833°: 0.486 m/s</title></rect>
+<rect x="439.55" y="181.44" width="20.90" height="12.28" fill="#83b2c8" stroke="#fff" stroke-width=".5"><title>35.833°E, -19.833°: 0.561 m/s</title></rect>
+<rect x="463.30" y="181.44" width="20.90" height="12.28" fill="#619cb7" stroke="#fff" stroke-width=".5"><title>35.917°E, -19.833°: 0.726 m/s</title></rect>
+<rect x="487.05" y="181.44" width="20.90" height="12.28" fill="#5d99b5" stroke="#fff" stroke-width=".5"><title>36.000°E, -19.833°: 0.744 m/s</title></rect>
+<rect x="510.80" y="181.44" width="20.90" height="12.28" fill="#5292b0" stroke="#fff" stroke-width=".5"><title>36.083°E, -19.833°: 0.798 m/s</title></rect>
+<rect x="534.55" y="181.44" width="20.90" height="12.28" fill="#5f9ab6" stroke="#fff" stroke-width=".5"><title>36.167°E, -19.833°: 0.734 m/s</title></rect>
+<rect x="558.30" y="181.44" width="20.90" height="12.28" fill="#84b2c8" stroke="#fff" stroke-width=".5"><title>36.250°E, -19.833°: 0.559 m/s</title></rect>
+<rect x="582.05" y="181.44" width="20.90" height="12.28" fill="#bdd8e3" stroke="#fff" stroke-width=".5"><title>36.333°E, -19.833°: 0.281 m/s</title></rect>
+<rect x="605.80" y="181.44" width="20.90" height="12.28" fill="#ddecf2" stroke="#fff" stroke-width=".5"><title>36.417°E, -19.833°: 0.127 m/s</title></rect>
+<rect x="629.55" y="181.44" width="20.90" height="12.28" fill="#daeaf1" stroke="#fff" stroke-width=".5"><title>36.500°E, -19.833°: 0.142 m/s</title></rect>
+<rect x="225.80" y="167.48" width="20.90" height="12.28" fill="#abccdb" stroke="#fff" stroke-width=".5"><title>35.083°E, -19.750°: 0.368 m/s</title></rect>
+<rect x="249.55" y="167.48" width="20.90" height="12.28" fill="#9cc2d3" stroke="#fff" stroke-width=".5"><title>35.167°E, -19.750°: 0.443 m/s</title></rect>
+<rect x="273.30" y="167.48" width="20.90" height="12.28" fill="#8bb7cb" stroke="#fff" stroke-width=".5"><title>35.250°E, -19.750°: 0.522 m/s</title></rect>
+<rect x="297.05" y="167.48" width="20.90" height="12.28" fill="#90bace" stroke="#fff" stroke-width=".5"><title>35.333°E, -19.750°: 0.498 m/s</title></rect>
+<rect x="320.80" y="167.48" width="20.90" height="12.28" fill="#9ac1d3" stroke="#fff" stroke-width=".5"><title>35.417°E, -19.750°: 0.449 m/s</title></rect>
+<rect x="344.55" y="167.48" width="20.90" height="12.28" fill="#a6c8d8" stroke="#fff" stroke-width=".5"><title>35.500°E, -19.750°: 0.394 m/s</title></rect>
+<rect x="368.30" y="167.48" width="20.90" height="12.28" fill="#98bfd1" stroke="#fff" stroke-width=".5"><title>35.583°E, -19.750°: 0.461 m/s</title></rect>
+<rect x="392.05" y="167.48" width="20.90" height="12.28" fill="#9fc4d5" stroke="#fff" stroke-width=".5"><title>35.667°E, -19.750°: 0.426 m/s</title></rect>
+<rect x="415.80" y="167.48" width="20.90" height="12.28" fill="#a6c8d8" stroke="#fff" stroke-width=".5"><title>35.750°E, -19.750°: 0.394 m/s</title></rect>
+<rect x="439.55" y="167.48" width="20.90" height="12.28" fill="#a7c9d9" stroke="#fff" stroke-width=".5"><title>35.833°E, -19.750°: 0.387 m/s</title></rect>
+<rect x="463.30" y="167.48" width="20.90" height="12.28" fill="#8db8cc" stroke="#fff" stroke-width=".5"><title>35.917°E, -19.750°: 0.512 m/s</title></rect>
+<rect x="487.05" y="167.48" width="20.90" height="12.28" fill="#669fb9" stroke="#fff" stroke-width=".5"><title>36.000°E, -19.750°: 0.704 m/s</title></rect>
+<rect x="510.80" y="167.48" width="20.90" height="12.28" fill="#609bb7" stroke="#fff" stroke-width=".5"><title>36.083°E, -19.750°: 0.732 m/s</title></rect>
+<rect x="534.55" y="167.48" width="20.90" height="12.28" fill="#68a0ba" stroke="#fff" stroke-width=".5"><title>36.167°E, -19.750°: 0.694 m/s</title></rect>
+<rect x="558.30" y="167.48" width="20.90" height="12.28" fill="#2f7b9f" stroke="#fff" stroke-width=".5"><title>36.250°E, -19.750°: 0.970 m/s</title></rect>
+<rect x="582.05" y="167.48" width="20.90" height="12.28" fill="#619bb7" stroke="#fff" stroke-width=".5"><title>36.333°E, -19.750°: 0.728 m/s</title></rect>
+<rect x="605.80" y="167.48" width="20.90" height="12.28" fill="#c0dae5" stroke="#fff" stroke-width=".5"><title>36.417°E, -19.750°: 0.266 m/s</title></rect>
+<rect x="629.55" y="167.48" width="20.90" height="12.28" fill="#e6f2f7" stroke="#fff" stroke-width=".5"><title>36.500°E, -19.750°: 0.083 m/s</title></rect>
+<rect x="225.80" y="153.52" width="20.90" height="12.28" fill="#b4d1df" stroke="#fff" stroke-width=".5"><title>35.083°E, -19.667°: 0.327 m/s</title></rect>
+<rect x="249.55" y="153.52" width="20.90" height="12.28" fill="#abccda" stroke="#fff" stroke-width=".5"><title>35.167°E, -19.667°: 0.369 m/s</title></rect>
+<rect x="273.30" y="153.52" width="20.90" height="12.28" fill="#91bace" stroke="#fff" stroke-width=".5"><title>35.250°E, -19.667°: 0.497 m/s</title></rect>
+<rect x="297.05" y="153.52" width="20.90" height="12.28" fill="#8eb9cd" stroke="#fff" stroke-width=".5"><title>35.333°E, -19.667°: 0.507 m/s</title></rect>
+<rect x="320.80" y="153.52" width="20.90" height="12.28" fill="#93bccf" stroke="#fff" stroke-width=".5"><title>35.417°E, -19.667°: 0.485 m/s</title></rect>
+<rect x="344.55" y="153.52" width="20.90" height="12.28" fill="#9dc2d4" stroke="#fff" stroke-width=".5"><title>35.500°E, -19.667°: 0.438 m/s</title></rect>
+<rect x="368.30" y="153.52" width="20.90" height="12.28" fill="#97bfd1" stroke="#fff" stroke-width=".5"><title>35.583°E, -19.667°: 0.464 m/s</title></rect>
+<rect x="392.05" y="153.52" width="20.90" height="12.28" fill="#9ac1d3" stroke="#fff" stroke-width=".5"><title>35.667°E, -19.667°: 0.449 m/s</title></rect>
+<rect x="415.80" y="153.52" width="20.90" height="12.28" fill="#a6c9d8" stroke="#fff" stroke-width=".5"><title>35.750°E, -19.667°: 0.391 m/s</title></rect>
+<rect x="439.55" y="153.52" width="20.90" height="12.28" fill="#b8d4e1" stroke="#fff" stroke-width=".5"><title>35.833°E, -19.667°: 0.308 m/s</title></rect>
+<rect x="463.30" y="153.52" width="20.90" height="12.28" fill="#9ec3d4" stroke="#fff" stroke-width=".5"><title>35.917°E, -19.667°: 0.432 m/s</title></rect>
+<rect x="487.05" y="153.52" width="20.90" height="12.28" fill="#8cb8cc" stroke="#fff" stroke-width=".5"><title>36.000°E, -19.667°: 0.518 m/s</title></rect>
+<rect x="510.80" y="153.52" width="20.90" height="12.28" fill="#8bb7cb" stroke="#fff" stroke-width=".5"><title>36.083°E, -19.667°: 0.524 m/s</title></rect>
+<rect x="534.55" y="153.52" width="20.90" height="12.28" fill="#9bc1d3" stroke="#fff" stroke-width=".5"><title>36.167°E, -19.667°: 0.448 m/s</title></rect>
+<rect x="558.30" y="153.52" width="20.90" height="12.28" fill="#77aac2" stroke="#fff" stroke-width=".5"><title>36.250°E, -19.667°: 0.619 m/s</title></rect>
+<rect x="582.05" y="153.52" width="20.90" height="12.28" fill="#367fa3" stroke="#fff" stroke-width=".5"><title>36.333°E, -19.667°: 0.936 m/s</title></rect>
+<rect x="605.80" y="153.52" width="20.90" height="12.28" fill="#649db8" stroke="#fff" stroke-width=".5"><title>36.417°E, -19.667°: 0.714 m/s</title></rect>
+<rect x="629.55" y="153.52" width="20.90" height="12.28" fill="#b8d5e1" stroke="#fff" stroke-width=".5"><title>36.500°E, -19.667°: 0.304 m/s</title></rect>
+<rect x="273.30" y="139.57" width="20.90" height="12.28" fill="#92bccf" stroke="#fff" stroke-width=".5"><title>35.250°E, -19.583°: 0.488 m/s</title></rect>
+<rect x="297.05" y="139.57" width="20.90" height="12.28" fill="#9bc1d3" stroke="#fff" stroke-width=".5"><title>35.333°E, -19.583°: 0.445 m/s</title></rect>
+<rect x="320.80" y="139.57" width="20.90" height="12.28" fill="#9ac0d2" stroke="#fff" stroke-width=".5"><title>35.417°E, -19.583°: 0.452 m/s</title></rect>
+<rect x="344.55" y="139.57" width="20.90" height="12.28" fill="#93bccf" stroke="#fff" stroke-width=".5"><title>35.500°E, -19.583°: 0.485 m/s</title></rect>
+<rect x="368.30" y="139.57" width="20.90" height="12.28" fill="#8fb9cd" stroke="#fff" stroke-width=".5"><title>35.583°E, -19.583°: 0.505 m/s</title></rect>
+<rect x="392.05" y="139.57" width="20.90" height="12.28" fill="#95bed0" stroke="#fff" stroke-width=".5"><title>35.667°E, -19.583°: 0.474 m/s</title></rect>
+<rect x="415.80" y="139.57" width="20.90" height="12.28" fill="#98bfd1" stroke="#fff" stroke-width=".5"><title>35.750°E, -19.583°: 0.463 m/s</title></rect>
+<rect x="439.55" y="139.57" width="20.90" height="12.28" fill="#abccda" stroke="#fff" stroke-width=".5"><title>35.833°E, -19.583°: 0.371 m/s</title></rect>
+<rect x="463.30" y="139.57" width="20.90" height="12.28" fill="#9ec4d4" stroke="#fff" stroke-width=".5"><title>35.917°E, -19.583°: 0.430 m/s</title></rect>
+<rect x="487.05" y="139.57" width="20.90" height="12.28" fill="#85b3c9" stroke="#fff" stroke-width=".5"><title>36.000°E, -19.583°: 0.551 m/s</title></rect>
+<rect x="510.80" y="139.57" width="20.90" height="12.28" fill="#76a9c1" stroke="#fff" stroke-width=".5"><title>36.083°E, -19.583°: 0.623 m/s</title></rect>
+<rect x="534.55" y="139.57" width="20.90" height="12.28" fill="#84b2c8" stroke="#fff" stroke-width=".5"><title>36.167°E, -19.583°: 0.556 m/s</title></rect>
+<rect x="558.30" y="139.57" width="20.90" height="12.28" fill="#83b2c7" stroke="#fff" stroke-width=".5"><title>36.250°E, -19.583°: 0.563 m/s</title></rect>
+<rect x="582.05" y="139.57" width="20.90" height="12.28" fill="#74a8c0" stroke="#fff" stroke-width=".5"><title>36.333°E, -19.583°: 0.637 m/s</title></rect>
+<rect x="605.80" y="139.57" width="20.90" height="12.28" fill="#337da1" stroke="#fff" stroke-width=".5"><title>36.417°E, -19.583°: 0.948 m/s</title></rect>
+<rect x="629.55" y="139.57" width="20.90" height="12.28" fill="#1a6d95" stroke="#fff" stroke-width=".5"><title>36.500°E, -19.583°: 1.072 m/s</title></rect>
+<rect x="297.05" y="125.61" width="20.90" height="12.28" fill="#adcddb" stroke="#fff" stroke-width=".5"><title>35.333°E, -19.500°: 0.360 m/s</title></rect>
+<rect x="320.80" y="125.61" width="20.90" height="12.28" fill="#aecedc" stroke="#fff" stroke-width=".5"><title>35.417°E, -19.500°: 0.352 m/s</title></rect>
+<rect x="344.55" y="125.61" width="20.90" height="12.28" fill="#a0c4d5" stroke="#fff" stroke-width=".5"><title>35.500°E, -19.500°: 0.424 m/s</title></rect>
+<rect x="368.30" y="125.61" width="20.90" height="12.28" fill="#87b4c9" stroke="#fff" stroke-width=".5"><title>35.583°E, -19.500°: 0.544 m/s</title></rect>
+<rect x="392.05" y="125.61" width="20.90" height="12.28" fill="#9ac0d2" stroke="#fff" stroke-width=".5"><title>35.667°E, -19.500°: 0.453 m/s</title></rect>
+<rect x="415.80" y="125.61" width="20.90" height="12.28" fill="#a0c5d5" stroke="#fff" stroke-width=".5"><title>35.750°E, -19.500°: 0.421 m/s</title></rect>
+<rect x="439.55" y="125.61" width="20.90" height="12.28" fill="#a8cad9" stroke="#fff" stroke-width=".5"><title>35.833°E, -19.500°: 0.384 m/s</title></rect>
+<rect x="463.30" y="125.61" width="20.90" height="12.28" fill="#a4c8d7" stroke="#fff" stroke-width=".5"><title>35.917°E, -19.500°: 0.400 m/s</title></rect>
+<rect x="487.05" y="125.61" width="20.90" height="12.28" fill="#8fbacd" stroke="#fff" stroke-width=".5"><title>36.000°E, -19.500°: 0.504 m/s</title></rect>
+<rect x="510.80" y="125.61" width="20.90" height="12.28" fill="#86b4c9" stroke="#fff" stroke-width=".5"><title>36.083°E, -19.500°: 0.546 m/s</title></rect>
+<rect x="534.55" y="125.61" width="20.90" height="12.28" fill="#7eaec5" stroke="#fff" stroke-width=".5"><title>36.167°E, -19.500°: 0.589 m/s</title></rect>
+<rect x="558.30" y="125.61" width="20.90" height="12.28" fill="#7aacc3" stroke="#fff" stroke-width=".5"><title>36.250°E, -19.500°: 0.607 m/s</title></rect>
+<rect x="582.05" y="125.61" width="20.90" height="12.28" fill="#89b6cb" stroke="#fff" stroke-width=".5"><title>36.333°E, -19.500°: 0.531 m/s</title></rect>
+<rect x="605.80" y="125.61" width="20.90" height="12.28" fill="#83b2c7" stroke="#fff" stroke-width=".5"><title>36.417°E, -19.500°: 0.563 m/s</title></rect>
+<rect x="629.55" y="125.61" width="20.90" height="12.28" fill="#347ea2" stroke="#fff" stroke-width=".5"><title>36.500°E, -19.500°: 0.943 m/s</title></rect>
+<rect x="320.80" y="111.65" width="20.90" height="12.28" fill="#bcd7e3" stroke="#fff" stroke-width=".5"><title>35.417°E, -19.417°: 0.287 m/s</title></rect>
+<rect x="344.55" y="111.65" width="20.90" height="12.28" fill="#b8d4e1" stroke="#fff" stroke-width=".5"><title>35.500°E, -19.417°: 0.305 m/s</title></rect>
+<rect x="368.30" y="111.65" width="20.90" height="12.28" fill="#95bdd0" stroke="#fff" stroke-width=".5"><title>35.583°E, -19.417°: 0.477 m/s</title></rect>
+<rect x="392.05" y="111.65" width="20.90" height="12.28" fill="#a2c6d6" stroke="#fff" stroke-width=".5"><title>35.667°E, -19.417°: 0.414 m/s</title></rect>
+<rect x="415.80" y="111.65" width="20.90" height="12.28" fill="#a8cad9" stroke="#fff" stroke-width=".5"><title>35.750°E, -19.417°: 0.381 m/s</title></rect>
+<rect x="439.55" y="111.65" width="20.90" height="12.28" fill="#b2d0de" stroke="#fff" stroke-width=".5"><title>35.833°E, -19.417°: 0.335 m/s</title></rect>
+<rect x="463.30" y="111.65" width="20.90" height="12.28" fill="#afcfdc" stroke="#fff" stroke-width=".5"><title>35.917°E, -19.417°: 0.348 m/s</title></rect>
+<rect x="487.05" y="111.65" width="20.90" height="12.28" fill="#a1c6d6" stroke="#fff" stroke-width=".5"><title>36.000°E, -19.417°: 0.415 m/s</title></rect>
+<rect x="510.80" y="111.65" width="20.90" height="12.28" fill="#99c0d2" stroke="#fff" stroke-width=".5"><title>36.083°E, -19.417°: 0.458 m/s</title></rect>
+<rect x="534.55" y="111.65" width="20.90" height="12.28" fill="#90bacd" stroke="#fff" stroke-width=".5"><title>36.167°E, -19.417°: 0.501 m/s</title></rect>
+<rect x="558.30" y="111.65" width="20.90" height="12.28" fill="#80b0c6" stroke="#fff" stroke-width=".5"><title>36.250°E, -19.417°: 0.577 m/s</title></rect>
+<rect x="582.05" y="111.65" width="20.90" height="12.28" fill="#7daec5" stroke="#fff" stroke-width=".5"><title>36.333°E, -19.417°: 0.590 m/s</title></rect>
+<rect x="605.80" y="111.65" width="20.90" height="12.28" fill="#8ab6cb" stroke="#fff" stroke-width=".5"><title>36.417°E, -19.417°: 0.529 m/s</title></rect>
+<rect x="629.55" y="111.65" width="20.90" height="12.28" fill="#74a8c0" stroke="#fff" stroke-width=".5"><title>36.500°E, -19.417°: 0.634 m/s</title></rect>
+<rect x="344.55" y="97.69" width="20.90" height="12.28" fill="#b4d2df" stroke="#fff" stroke-width=".5"><title>35.500°E, -19.333°: 0.326 m/s</title></rect>
+<rect x="368.30" y="97.69" width="20.90" height="12.28" fill="#adcddc" stroke="#fff" stroke-width=".5"><title>35.583°E, -19.333°: 0.357 m/s</title></rect>
+<rect x="392.05" y="97.69" width="20.90" height="12.28" fill="#a4c7d7" stroke="#fff" stroke-width=".5"><title>35.667°E, -19.333°: 0.404 m/s</title></rect>
+<rect x="415.80" y="97.69" width="20.90" height="12.28" fill="#a5c8d8" stroke="#fff" stroke-width=".5"><title>35.750°E, -19.333°: 0.396 m/s</title></rect>
+<rect x="439.55" y="97.69" width="20.90" height="12.28" fill="#b1d0dd" stroke="#fff" stroke-width=".5"><title>35.833°E, -19.333°: 0.338 m/s</title></rect>
+<rect x="463.30" y="97.69" width="20.90" height="12.28" fill="#b1d0dd" stroke="#fff" stroke-width=".5"><title>35.917°E, -19.333°: 0.340 m/s</title></rect>
+<rect x="487.05" y="97.69" width="20.90" height="12.28" fill="#aacbda" stroke="#fff" stroke-width=".5"><title>36.000°E, -19.333°: 0.372 m/s</title></rect>
+<rect x="510.80" y="97.69" width="20.90" height="12.28" fill="#a2c6d6" stroke="#fff" stroke-width=".5"><title>36.083°E, -19.333°: 0.411 m/s</title></rect>
+<rect x="534.55" y="97.69" width="20.90" height="12.28" fill="#96bed0" stroke="#fff" stroke-width=".5"><title>36.167°E, -19.333°: 0.471 m/s</title></rect>
+<rect x="558.30" y="97.69" width="20.90" height="12.28" fill="#83b1c7" stroke="#fff" stroke-width=".5"><title>36.250°E, -19.333°: 0.564 m/s</title></rect>
+<rect x="582.05" y="97.69" width="20.90" height="12.28" fill="#7eaec5" stroke="#fff" stroke-width=".5"><title>36.333°E, -19.333°: 0.587 m/s</title></rect>
+<rect x="605.80" y="97.69" width="20.90" height="12.28" fill="#80b0c6" stroke="#fff" stroke-width=".5"><title>36.417°E, -19.333°: 0.575 m/s</title></rect>
+<rect x="629.55" y="97.69" width="20.90" height="12.28" fill="#aacbda" stroke="#fff" stroke-width=".5"><title>36.500°E, -19.333°: 0.375 m/s</title></rect>
+<rect x="368.30" y="83.73" width="20.90" height="12.28" fill="#b0cfdd" stroke="#fff" stroke-width=".5"><title>35.583°E, -19.250°: 0.346 m/s</title></rect>
+<rect x="392.05" y="83.73" width="20.90" height="12.28" fill="#a2c6d6" stroke="#fff" stroke-width=".5"><title>35.667°E, -19.250°: 0.412 m/s</title></rect>
+<rect x="415.80" y="83.73" width="20.90" height="12.28" fill="#9dc3d4" stroke="#fff" stroke-width=".5"><title>35.750°E, -19.250°: 0.437 m/s</title></rect>
+<rect x="439.55" y="83.73" width="20.90" height="12.28" fill="#a7c9d8" stroke="#fff" stroke-width=".5"><title>35.833°E, -19.250°: 0.390 m/s</title></rect>
+<rect x="463.30" y="83.73" width="20.90" height="12.28" fill="#b2d0de" stroke="#fff" stroke-width=".5"><title>35.917°E, -19.250°: 0.335 m/s</title></rect>
+<rect x="487.05" y="83.73" width="20.90" height="12.28" fill="#b0cfdd" stroke="#fff" stroke-width=".5"><title>36.000°E, -19.250°: 0.343 m/s</title></rect>
+<rect x="510.80" y="83.73" width="20.90" height="12.28" fill="#afcedc" stroke="#fff" stroke-width=".5"><title>36.083°E, -19.250°: 0.352 m/s</title></rect>
+<rect x="534.55" y="83.73" width="20.90" height="12.28" fill="#a3c6d7" stroke="#fff" stroke-width=".5"><title>36.167°E, -19.250°: 0.409 m/s</title></rect>
+<rect x="558.30" y="83.73" width="20.90" height="12.28" fill="#8fbacd" stroke="#fff" stroke-width=".5"><title>36.250°E, -19.250°: 0.503 m/s</title></rect>
+<rect x="582.05" y="83.73" width="20.90" height="12.28" fill="#74a8c0" stroke="#fff" stroke-width=".5"><title>36.333°E, -19.250°: 0.633 m/s</title></rect>
+<rect x="605.80" y="83.73" width="20.90" height="12.28" fill="#78abc2" stroke="#fff" stroke-width=".5"><title>36.417°E, -19.250°: 0.614 m/s</title></rect>
+<rect x="629.55" y="83.73" width="20.90" height="12.28" fill="#84b2c8" stroke="#fff" stroke-width=".5"><title>36.500°E, -19.250°: 0.560 m/s</title></rect>
+<rect x="392.05" y="69.77" width="20.90" height="12.28" fill="#b5d2df" stroke="#fff" stroke-width=".5"><title>35.667°E, -19.167°: 0.321 m/s</title></rect>
+<rect x="415.80" y="69.77" width="20.90" height="12.28" fill="#bbd6e2" stroke="#fff" stroke-width=".5"><title>35.750°E, -19.167°: 0.291 m/s</title></rect>
+<rect x="439.55" y="69.77" width="20.90" height="12.28" fill="#b0cfdd" stroke="#fff" stroke-width=".5"><title>35.833°E, -19.167°: 0.344 m/s</title></rect>
+<rect x="463.30" y="69.77" width="20.90" height="12.28" fill="#b4d1df" stroke="#fff" stroke-width=".5"><title>35.917°E, -19.167°: 0.327 m/s</title></rect>
+<rect x="487.05" y="69.77" width="20.90" height="12.28" fill="#b5d2df" stroke="#fff" stroke-width=".5"><title>36.000°E, -19.167°: 0.322 m/s</title></rect>
+<rect x="510.80" y="69.77" width="20.90" height="12.28" fill="#b4d2df" stroke="#fff" stroke-width=".5"><title>36.083°E, -19.167°: 0.323 m/s</title></rect>
+<rect x="534.55" y="69.77" width="20.90" height="12.28" fill="#afcedc" stroke="#fff" stroke-width=".5"><title>36.167°E, -19.167°: 0.349 m/s</title></rect>
+<rect x="558.30" y="69.77" width="20.90" height="12.28" fill="#a4c7d7" stroke="#fff" stroke-width=".5"><title>36.250°E, -19.167°: 0.401 m/s</title></rect>
+<rect x="582.05" y="69.77" width="20.90" height="12.28" fill="#8cb8cc" stroke="#fff" stroke-width=".5"><title>36.333°E, -19.167°: 0.517 m/s</title></rect>
+<rect x="605.80" y="69.77" width="20.90" height="12.28" fill="#81b0c6" stroke="#fff" stroke-width=".5"><title>36.417°E, -19.167°: 0.573 m/s</title></rect>
+<rect x="629.55" y="69.77" width="20.90" height="12.28" fill="#7fafc6" stroke="#fff" stroke-width=".5"><title>36.500°E, -19.167°: 0.580 m/s</title></rect>
+<rect x="415.80" y="55.82" width="20.90" height="12.28" fill="#c9e0e9" stroke="#fff" stroke-width=".5"><title>35.750°E, -19.083°: 0.222 m/s</title></rect>
+<rect x="439.55" y="55.82" width="20.90" height="12.28" fill="#c8dee8" stroke="#fff" stroke-width=".5"><title>35.833°E, -19.083°: 0.230 m/s</title></rect>
+<rect x="463.30" y="55.82" width="20.90" height="12.28" fill="#bfd9e4" stroke="#fff" stroke-width=".5"><title>35.917°E, -19.083°: 0.274 m/s</title></rect>
+<rect x="487.05" y="55.82" width="20.90" height="12.28" fill="#b5d2df" stroke="#fff" stroke-width=".5"><title>36.000°E, -19.083°: 0.322 m/s</title></rect>
+<rect x="510.80" y="55.82" width="20.90" height="12.28" fill="#aecddc" stroke="#fff" stroke-width=".5"><title>36.083°E, -19.083°: 0.356 m/s</title></rect>
+<rect x="534.55" y="55.82" width="20.90" height="12.28" fill="#afcedc" stroke="#fff" stroke-width=".5"><title>36.167°E, -19.083°: 0.351 m/s</title></rect>
+<rect x="558.30" y="55.82" width="20.90" height="12.28" fill="#abccda" stroke="#fff" stroke-width=".5"><title>36.250°E, -19.083°: 0.370 m/s</title></rect>
+<rect x="582.05" y="55.82" width="20.90" height="12.28" fill="#95bdd0" stroke="#fff" stroke-width=".5"><title>36.333°E, -19.083°: 0.477 m/s</title></rect>
+<rect x="605.80" y="55.82" width="20.90" height="12.28" fill="#92bccf" stroke="#fff" stroke-width=".5"><title>36.417°E, -19.083°: 0.488 m/s</title></rect>
+<rect x="629.55" y="55.82" width="20.90" height="12.28" fill="#8bb7cb" stroke="#fff" stroke-width=".5"><title>36.500°E, -19.083°: 0.525 m/s</title></rect>
+<rect x="439.55" y="41.86" width="20.90" height="12.28" fill="#d1e4ed" stroke="#fff" stroke-width=".5"><title>35.833°E, -19.000°: 0.186 m/s</title></rect>
+<rect x="463.30" y="41.86" width="20.90" height="12.28" fill="#cce2ea" stroke="#fff" stroke-width=".5"><title>35.917°E, -19.000°: 0.207 m/s</title></rect>
+<rect x="487.05" y="41.86" width="20.90" height="12.28" fill="#c0d9e4" stroke="#fff" stroke-width=".5"><title>36.000°E, -19.000°: 0.268 m/s</title></rect>
+<rect x="510.80" y="41.86" width="20.90" height="12.28" fill="#b4d2df" stroke="#fff" stroke-width=".5"><title>36.083°E, -19.000°: 0.325 m/s</title></rect>
+<rect x="534.55" y="41.86" width="20.90" height="12.28" fill="#b0cfdd" stroke="#fff" stroke-width=".5"><title>36.167°E, -19.000°: 0.346 m/s</title></rect>
+<rect x="558.30" y="41.86" width="20.90" height="12.28" fill="#abccdb" stroke="#fff" stroke-width=".5"><title>36.250°E, -19.000°: 0.367 m/s</title></rect>
+<rect x="582.05" y="41.86" width="20.90" height="12.28" fill="#a1c6d6" stroke="#fff" stroke-width=".5"><title>36.333°E, -19.000°: 0.415 m/s</title></rect>
+<rect x="605.80" y="41.86" width="20.90" height="12.28" fill="#9dc3d4" stroke="#fff" stroke-width=".5"><title>36.417°E, -19.000°: 0.437 m/s</title></rect>
+<rect x="629.55" y="41.86" width="20.90" height="12.28" fill="#a0c5d5" stroke="#fff" stroke-width=".5"><title>36.500°E, -19.000°: 0.420 m/s</title></rect>
+<line x1="283.8" y1="383.0" x2="288.0" y2="394.2" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="355.0" y1="383.0" x2="364.4" y2="375.6" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="426.2" y1="383.0" x2="424.6" y2="394.9" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="497.5" y1="383.0" x2="492.1" y2="393.7" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="568.8" y1="383.0" x2="562.9" y2="393.5" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="640.0" y1="383.0" x2="633.8" y2="393.3" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="212.5" y1="341.1" x2="219.6" y2="350.8" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="283.8" y1="341.1" x2="293.4" y2="348.3" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="355.0" y1="341.1" x2="366.4" y2="344.8" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="426.2" y1="341.1" x2="435.4" y2="333.4" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
 <line x1="497.5" y1="341.1" x2="491.0" y2="351.2" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
-<line x1="568.8" y1="341.1" x2="561.5" y2="350.7" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="568.8" y1="341.1" x2="560.9" y2="350.2" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
 <line x1="640.0" y1="341.1" x2="631.5" y2="349.6" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
-<line x1="141.2" y1="299.2" x2="148.0" y2="309.2" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
-<line x1="212.5" y1="299.2" x2="209.9" y2="287.5" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
-<line x1="283.8" y1="299.2" x2="280.9" y2="287.6" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
-<line x1="355.0" y1="299.2" x2="350.5" y2="288.1" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
-<line x1="426.2" y1="299.2" x2="417.4" y2="291.2" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
-<line x1="497.5" y1="299.2" x2="488.7" y2="307.4" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
-<line x1="568.8" y1="299.2" x2="560.1" y2="307.5" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
-<line x1="640.0" y1="299.2" x2="630.2" y2="306.2" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
-<line x1="141.2" y1="257.4" x2="151.4" y2="251.0" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
-<line x1="212.5" y1="257.4" x2="214.0" y2="245.5" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
-<line x1="283.8" y1="257.4" x2="284.5" y2="245.4" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
-<line x1="355.0" y1="257.4" x2="354.5" y2="245.4" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
-<line x1="426.2" y1="257.4" x2="429.7" y2="245.9" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
-<line x1="497.5" y1="257.4" x2="485.6" y2="255.7" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
-<line x1="568.8" y1="257.4" x2="558.2" y2="263.1" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
-<line x1="640.0" y1="257.4" x2="629.3" y2="262.8" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
-<line x1="212.5" y1="215.5" x2="215.3" y2="203.8" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
-<line x1="283.8" y1="215.5" x2="287.3" y2="204.0" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
-<line x1="355.0" y1="215.5" x2="359.8" y2="204.5" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
-<line x1="426.2" y1="215.5" x2="429.0" y2="203.8" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
-<line x1="497.5" y1="215.5" x2="503.5" y2="205.1" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
-<line x1="568.8" y1="215.5" x2="565.8" y2="203.9" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
-<line x1="640.0" y1="215.5" x2="628.0" y2="216.3" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
-<line x1="283.8" y1="173.6" x2="289.7" y2="163.2" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
-<line x1="355.0" y1="173.6" x2="359.2" y2="162.4" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
-<line x1="426.2" y1="173.6" x2="429.0" y2="161.9" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
-<line x1="497.5" y1="173.6" x2="499.9" y2="161.9" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
-<line x1="568.8" y1="173.6" x2="562.0" y2="163.7" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
-<line x1="640.0" y1="173.6" x2="636.5" y2="162.1" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
-<line x1="355.0" y1="131.8" x2="359.5" y2="120.6" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
-<line x1="426.2" y1="131.8" x2="430.1" y2="120.4" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
-<line x1="497.5" y1="131.8" x2="500.7" y2="120.2" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
-<line x1="568.8" y1="131.8" x2="571.8" y2="120.1" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
-<line x1="640.0" y1="131.8" x2="635.3" y2="120.7" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
-<line x1="426.2" y1="89.9" x2="430.9" y2="78.8" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
-<line x1="497.5" y1="89.9" x2="503.1" y2="79.3" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
-<line x1="568.8" y1="89.9" x2="574.4" y2="79.3" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
-<line x1="640.0" y1="89.9" x2="645.4" y2="79.2" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
-<line x1="497.5" y1="48.0" x2="502.3" y2="37.0" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
-<line x1="568.8" y1="48.0" x2="576.6" y2="38.9" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
-<line x1="640.0" y1="48.0" x2="647.3" y2="38.4" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="141.2" y1="299.2" x2="147.5" y2="309.5" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="212.5" y1="299.2" x2="222.9" y2="305.3" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="283.8" y1="299.2" x2="293.7" y2="305.9" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="355.0" y1="299.2" x2="366.8" y2="301.2" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="426.2" y1="299.2" x2="438.2" y2="298.6" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="497.5" y1="299.2" x2="490.1" y2="308.7" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="568.8" y1="299.2" x2="559.4" y2="306.7" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="640.0" y1="299.2" x2="629.9" y2="305.8" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="141.2" y1="257.4" x2="147.1" y2="267.8" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="212.5" y1="257.4" x2="224.4" y2="259.2" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="283.8" y1="257.4" x2="295.6" y2="259.5" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="355.0" y1="257.4" x2="366.7" y2="260.1" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="426.2" y1="257.4" x2="434.2" y2="248.4" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="497.5" y1="257.4" x2="489.9" y2="266.7" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="568.8" y1="257.4" x2="558.1" y2="262.9" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="640.0" y1="257.4" x2="629.0" y2="262.2" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="212.5" y1="215.5" x2="224.5" y2="215.2" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="283.8" y1="215.5" x2="295.1" y2="211.6" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="355.0" y1="215.5" x2="367.0" y2="215.3" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="426.2" y1="215.5" x2="437.5" y2="211.4" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="497.5" y1="215.5" x2="508.4" y2="220.6" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="568.8" y1="215.5" x2="557.2" y2="218.7" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="640.0" y1="215.5" x2="628.2" y2="217.4" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="283.8" y1="173.6" x2="295.4" y2="170.7" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="355.0" y1="173.6" x2="366.4" y2="169.9" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="426.2" y1="173.6" x2="436.9" y2="168.1" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="497.5" y1="173.6" x2="509.1" y2="170.6" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="568.8" y1="173.6" x2="579.8" y2="178.4" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="640.0" y1="173.6" x2="645.6" y2="163.0" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="355.0" y1="131.8" x2="366.4" y2="127.9" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="426.2" y1="131.8" x2="436.5" y2="125.5" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="497.5" y1="131.8" x2="509.5" y2="131.8" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="568.8" y1="131.8" x2="579.9" y2="127.2" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="640.0" y1="131.8" x2="651.3" y2="135.8" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="426.2" y1="89.9" x2="436.4" y2="83.5" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="497.5" y1="89.9" x2="509.4" y2="88.2" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="568.8" y1="89.9" x2="580.5" y2="87.3" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="640.0" y1="89.9" x2="651.7" y2="87.1" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="497.5" y1="48.0" x2="508.9" y2="44.2" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="568.8" y1="48.0" x2="580.5" y2="45.5" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="640.0" y1="48.0" x2="650.8" y2="42.7" stroke="#163f5b" stroke-width="1.5" marker-end="url(#arr)"/>
 <circle cx="355.0" cy="215.5" r="5" fill="#f59e0b" stroke="#fff" stroke-width="2"/>
 <text x="70.0" y="405.0" fill="#536b79" font-family="Arial,sans-serif" font-size="10" text-anchor="middle">34.50°E</text>
 <text x="61.0" y="387.0" fill="#536b79" font-family="Arial,sans-serif" font-size="10" text-anchor="end">-21.00°</text>
@@ -511,6 +511,6 @@
 <text x="61.0" y="135.8" fill="#536b79" font-family="Arial,sans-serif" font-size="10" text-anchor="end">-19.50°</text>
 <text x="640.0" y="405.0" fill="#536b79" font-family="Arial,sans-serif" font-size="10" text-anchor="middle">36.50°E</text>
 <text x="61.0" y="52.0" fill="#536b79" font-family="Arial,sans-serif" font-size="10" text-anchor="end">-19.00°</text>
-<text x="70.0" y="420.0" fill="#536b79" font-family="Arial,sans-serif" font-size="10">0.004 m/s</text>
-<text x="640.0" y="420.0" fill="#536b79" font-family="Arial,sans-serif" font-size="10" text-anchor="end">1.402 m/s</text>
+<text x="70.0" y="420.0" fill="#536b79" font-family="Arial,sans-serif" font-size="10">0.049 m/s</text>
+<text x="640.0" y="420.0" fill="#536b79" font-family="Arial,sans-serif" font-size="10" text-anchor="end">1.115 m/s</text>
 </svg>
