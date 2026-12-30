@@ -1,0 +1,22 @@
+header .subline{font-size:13px;letter-spacing:0;color:#b7dce3}
+#aboutBtn{margin-left:auto;color:white;background:transparent;border:1px solid #608298}
+#aboutBox{max-width:min(650px,94vw);border:0;border-radius:16px;padding:28px;color:#153750}
+#aboutBox form{float:right}#aboutBox::backdrop{background:#08294199}
+#geo,#places,#flow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#places button{pointer-events:auto}
+#pointMap{aspect-ratio:720/600}
+#pointMap.nat{aspect-ratio:720/970;max-width:520px;margin-inline:auto}
+#places span{position:absolute;background:#082941e6;color:white;font-size:13px;white-space:nowrap;border-radius:4px;padding:1px 5px;transform:translate(calc(-100% - 35px),-50%)}
+#places span.east{transform:translate(35px,-50%)}
+#outlook #places button{padding:1px;min-height:29px;width:9.8%;font-size:clamp(11px,1vw,14px)}
+#outlook #printBrief{background:#073b53;color:white}
+#product,#watch,.extra,#atlas label{font-size:14px;color:#395b6e}
+#watch{border-top:1px solid #ccdfe8;padding-top:12px}#watch summary{cursor:pointer;font-weight:650}
+.extra{display:flex;flex-wrap:wrap;gap:6px 15px;margin-bottom:12px}
+#param{max-width:100%;font-weight:bold}
+#atlas.wide{position:fixed;inset:0;z-index:999;background:white;overflow:auto;border-radius:0}
+#atlas.wide>*{max-width:950px;margin-inline:auto}
+#atlas.wide #pointMap{max-width:min(100%,77vh)}#atlas.wide #pointMap.nat{max-width:min(100%,55vh)}
+body.wideMap{overflow:hidden}
+#atlas [hidden]{display:none!important}
+@media(max-width:620px){header{padding:11px 3%;font-size:13px;letter-spacing:0}header svg{flex:none;width:30px}header .subline{font-size:11px}#aboutBtn{font-size:11px;padding:5px}#outlook #places button{width:12%;font-size:10px;min-height:23px}#places span{font-size:11px}#pointMap.nat{min-height:465px}#outlook .row{flex-wrap:wrap}#outlook #zone,#outlook #expand{font-size:12px}}

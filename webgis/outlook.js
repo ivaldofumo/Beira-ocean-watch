@@ -11,7 +11,7 @@ function initOutlook(){
  }
  function parse(pair,at){
   const [m,w]=pair,times=m[0].hourly.time;
-  if(m.length!==pts.length||w.length!==pts.length||times.length<2||times.length>72||!times.every((v,i)=>/^\d{4}-\d\d-\d\dT\d\d:00$/.test(v)&&(!i||Date.parse(v+'Z')-Date.parse(times[i-1]+'Z')===3600000)))throw Error('Janela inválida');
+  if(m.length!==pts.length||w.length!==pts.length||times.length<2||times.length>168||!times.every((v,i)=>/^\d{4}-\d\d-\d\dT\d\d:00$/.test(v)&&(!i||Date.parse(v+'Z')-Date.parse(times[i-1]+'Z')===3600000)))throw Error('Janela inválida');
   const cells=pts.map(([x,y],i)=>{
    const a=m[i],b=w[i];
    for(const r of [a,b])if(r.utc_offset_seconds!==0||!(Math.abs(r.longitude-x)<.4&&Math.abs(r.latitude-y)<.4))throw Error('Grelha');
@@ -21,19 +21,18 @@ function initOutlook(){
     const byTime=new Map(r.hourly.time.map((t,k)=>[t,ar[k]]));
     return times.map(t=>Number.isFinite(byTime.get(t))&&byTime.get(t)>=0?byTime.get(t):null);
    });
+   function range(r,key,unit,scale=1){
+    if(r.hourly_units[key]!==unit)return times.map(()=>null);
+    const byTime=new Map(r.hourly.time.map((t,k)=>[t,r.hourly[key]?.[k]]));
+    return times.map(t=>Number.isFinite(byTime.get(t))?byTime.get(t)*scale:null);
+   }
+   vars.push(range(a,'sea_surface_temperature','°C'),range(a,'ocean_current_velocity','km/h',1/3.6),range(a,'sea_level_height_msl','m'),range(a,'ocean_current_direction','°'),range(b,'wind_direction_10m','°'));
    return {vars,coords:[a.longitude,a.latitude,b.longitude,b.latitude]};
   });
-  if(!cells.some(c=>c.vars.every(a=>a.some(Number.isFinite))))throw Error('Sem dados');
+  if(!cells.some(c=>c.vars.slice(0,2).every(a=>a.some(Number.isFinite))))throw Error('Sem dados');
   return {times,cells,at};
  }
- function buildMap(){
-  const xy=([x,y])=>[(x-33.25)/4*640,(-18.65-y)/2.7*470];
-  el('pointMap').innerHTML='<svg viewBox="0 0 640 470" preserveAspectRatio="none" aria-label="Banco de Sofala"><defs><pattern id="mesh" width="80" height="87.037" x="40" y="60.926" patternUnits="userSpaceOnUse"><path d="M80 0H0V88" stroke="#d7f5ff" stroke-opacity=".23" stroke-width="1.4" fill="none"/></pattern></defs><rect width="640" height="470" fill="url(#mesh)"/><polygon fill="#c7dedb" stroke="#78a8a4" stroke-width="2" points="'+land.map(p=>xy(p).join(',')).join(' ')+'"/><g fill="#133a4d" font-size="21" font-weight="600"><text x="56" y="90">Moçambique</text><text x="174" y="194">Beira</text><circle cx="254" cy="205" r="6"/></g></svg>';
-  pts.forEach((p,i)=>{
-   const [x,y]=xy(p),b=document.createElement('button');
-   b.style.left=x/6.4+'%';b.style.top=y/4.7+'%';b.title=loc(p);b.onclick=()=>{idx=i;draw()};el('pointMap').append(b);
-  })
- }
+ const atlas=mozambique(pts,i=>{idx=i;draw()},j=>{mode=j;draw()});
  function plot(id,series,labels,dates,focus){
   const box=el(id),width=Math.max(box.clientWidth,265),h=focus?75:175,l=40,r=width-13;
   const x=i=>l+(r-l)*i/(dates.length-1);
@@ -66,40 +65,39 @@ function initOutlook(){
   el('fresh').className=online&&!expired?'':'warn';
   el('valid').textContent=(archive?'Arquivo · ':'')+local(times[step]);
   el('whenSea').max=times.length-1;el('whenSea').value=step;el('offset').textContent=(step+1)+' / '+times.length;
-  el('whereSea').textContent=loc(pts[idx]);
+  el('whereSea').textContent=(idx>=16?sofala.names[idx-16]+' · ':'')+loc(pts[idx]);
   el('waveNow').textContent=fmt(vars[0][step])+' m';el('windNow').textContent=fmt(vars[1][step])+' m/s';
   el('realGrid').textContent='Células devolvidas · Ondas '+loc(coords)+' · Vento '+loc(coords.slice(2));
-  el('pointMap').querySelectorAll('button').forEach((b,i)=>{
-   const v=cells[i].vars[mode][step],n=v==null?-1:Math.min(9,Math.floor(v/(mode?2:.4)));
-   b.style.background=colour[n]||'#455562';b.style.color=n>=4&&n<9?'#092d44':'white';
-   b.textContent=v==null?'—':num(v,1);b.setAttribute('aria-pressed',i===idx);b.setAttribute('aria-label',loc(pts[i])+' '+fmt(v)+(mode?' m/s':' m'))
-  });
-  el('palette').innerHTML='0 <i style="background:linear-gradient(90deg,'+colour.join(',')+')"></i> ≥ '+(mode?'18 m/s':'3,6 m');
-  plot('timeChart',vars,['Altura significativa (m)','Vento a 10 m (m/s)'],times.map(local),true);
+  atlas.draw(cells,idx,mode,step);
+  el('thermal').textContent='TSM · '+fmt(vars[2][step])+' °C';
+  el('speed').textContent='Corrente · '+fmt(vars[3][step])+' m/s';
+  el('level').textContent='Nível · '+fmt(vars[4][step])+' m';
+  plot('timeChart',vars.slice(0,2),['Altura significativa (m)','Vento a 10 m (m/s)'],times.map(local),true);
   const sector=el('sector'),end=Math.min(step+24,times.length),hours=end-step;
   const peak=(s,unit)=>{
    const values=s.slice(step,end),known=values.filter(Number.isFinite),n=Math.max(...known);
    return !known.length?'sem dados':fmt(n)+' '+unit+' em '+local(times[step+values.indexOf(n)])+' ('+known.length+'/'+hours+' h)';
   };
   const extra=['As condições no ponto de pesca podem diferir das da praia de lançamento. Consulte os avisos marítimos antes de sair.','A grelha regional não resolve o canal de acesso. Confirme maré, correntes e restrições junto da autoridade portuária.','A altura das ondas ao largo não indica a altura de inundação em terra. Acompanhe os avisos das autoridades locais.'];
-  const msg=(archive?'ARQUIVO · ':'')+sector.value+' · '+loc(pts[idx])+' · '+local(times[step])+' a '+local(times[end-1])+' (UTC+2). Máximo de Hs '+peak(vars[0],'m')+'. Vento máximo a 10 m '+peak(vars[1],'m/s')+'. '+extra[sector.selectedIndex];
+  const msg=(archive?'ARQUIVO · ':online?'':'CÓPIA GUARDADA · ')+(idx>=16?sofala.names[idx-16]+' · ':'')+sector.value+' · '+loc(pts[idx])+' · '+local(times[step])+' a '+local(times[end-1])+' (UTC+2). Máximo de Hs '+peak(vars[0],'m')+'. Vento máximo a 10 m '+peak(vars[1],'m/s')+'. '+extra[sector.selectedIndex];
   el('brief').textContent=msg;
-  on('briefFile',()=>file('boletim-sofala.txt',msg+'\n\nProduto experimental · Open-Meteo (CC BY 4.0) · https://open-meteo.com/\nConsulta em '+record.at+'\n'+el('realGrid').textContent+'\nNão substitui avisos oficiais.'));
-  on('seaFile',()=>file('sofala.csv',['time_utc,lon,lat,hs_m,wind_m_s,wave_lon,wave_lat,wind_lon,wind_lat',...times.map((t,i)=>[t+'Z',...pts[idx],vars[0][i],vars[1][i],...coords].join(','))].join('\n')));
+  on('printBrief',()=>{halt();printOcean(msg,record.at,el('realGrid').textContent,el('timeChart').innerHTML);});
+  on('briefFile',()=>file('boletim-mocambique.txt',msg+'\n\nProduto experimental · Open-Meteo (CC BY 4.0) · https://open-meteo.com/\nConsulta em '+record.at+'\n'+el('realGrid').textContent+'\nNão substitui avisos oficiais.'));
+  on('seaFile',()=>file('mocambique.csv',['time_utc,lon,lat,hs_m,wind_m_s,wave_lon,wave_lat,wind_lon,wind_lat,sst_c,current_m_s,sea_level_m,current_to_deg,wind_from_deg',...times.map((t,i)=>[t+'Z',...pts[idx],vars[0][i],vars[1][i],...coords,...vars.slice(2).map(s=>s[i])].join(','))].join('\n')));
  }
  function halt(){clearInterval(clock);clock=null;el('runSea').textContent='Animar'}
  async function renew(){
   if(running)return;
   running=true;el('renew').disabled=true;el('renew').textContent='A consultar…';
   const axis=j=>pts.map(p=>p[j]).join(',');
-  const params='?latitude='+axis(1)+'&longitude='+axis(0)+'&forecast_hours=72&timezone=GMT&cell_selection=sea&hourly=';
+  const params='?latitude='+axis(1)+'&longitude='+axis(0)+'&forecast_hours=168&timezone=GMT&cell_selection=sea&hourly=';
   try{
-   const result=await Promise.all(['https://marine-api.open-meteo.com/v1/marine'+params+'wave_height','https://api.open-meteo.com/v1/forecast'+params+'wind_speed_10m&wind_speed_unit=ms'].map(async url=>{
+   const result=await Promise.all(['https://marine-api.open-meteo.com/v1/marine'+params+'wave_height,sea_surface_temperature,ocean_current_velocity,ocean_current_direction,sea_level_height_msl','https://api.open-meteo.com/v1/forecast'+params+'wind_speed_10m,wind_direction_10m&wind_speed_unit=ms'].map(async url=>{
     const r=await fetch(url,{signal:AbortSignal.timeout(30000),cache:'no-store'});if(!r.ok)throw Error();return r.json()
    }));
    const next=parse(result,new Date().toISOString());
    if(Date.parse(next.times.at(-1)+'Z')<Date.parse(record.times.at(-1)+'Z'))throw Error();
-   record=next;step=0;loaded=Date.now();online=true;
+   const target=record.times[step];record=next;step=Math.max(0,next.times.indexOf(target));loaded=Date.now();online=true;
   }catch{online=false}
   finally{running=false;el('renew').disabled=false;el('renew').textContent='Actualizar';if(!el('outlook').hidden)draw()}
  }
@@ -112,12 +110,11 @@ function initOutlook(){
   draw();compare();if(Date.now()-loaded>3600000)renew();
   clearInterval(auto);auto=setInterval(renew,3600000);
  }
- for(const btn of document.querySelectorAll('.tabs button'))if(btn.id!=='forecastTab')btn.addEventListener('click',()=>{el('outlook').hidden=true;document.body.classList.remove('fore');el('forecastTab').setAttribute('aria-pressed',false);halt();clearInterval(auto)},true);
+ for(const btn of document.querySelectorAll('.tabs button'))if(btn.id!=='forecastTab')btn.addEventListener('click',()=>{el('outlook').hidden=true;atlas.stop();document.body.classList.remove('fore');el('forecastTab').setAttribute('aria-pressed',false);halt();clearInterval(auto)},true);
  on('forecastTab',show);on('renew',renew);
  on('runSea',()=>{if(clock)return halt();el('runSea').textContent='Parar';clock=setInterval(()=>{step=(step+1)%record.times.length;draw()},800)});
  el('whenSea').oninput=e=>{halt();step=+e.target.value;draw()};
  el('sector').onchange=draw;el('compareSea').onchange=compare;
- ['heightMode','windMode'].forEach((id,j)=>on(id,()=>{mode=j;el('windMode').setAttribute('aria-pressed',!!mode);el('heightMode').setAttribute('aria-pressed',!mode);draw()}));
  window.addEventListener('resize',()=>{if(!el('outlook').hidden){draw();compare()}});
- record=parse(sofala.data,sofala.at);buildMap();el('forecastTab').click()
+ record=parse(sofala.data,sofala.at);el('forecastTab').click()
 }
