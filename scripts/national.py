@@ -19,16 +19,19 @@ def generate():
     for start in range(0,len(pts),45):
         batch=pts[start:start+45]
         def axis(k):return ','.join(str(p[k]) for p in batch)
-        url='https://marine-api.open-meteo.com/v1/marine?latitude='+axis(2)+'&longitude='+axis(1)+'&forecast_hours=72&timezone=GMT&cell_selection=sea&hourly=wave_height,sea_surface_temperature,ocean_current_velocity,ocean_current_direction'
-        for retry in range(3):
+        url='https://marine-api.open-meteo.com/v1/marine?latitude='+axis(2)+'&longitude='+axis(1)+'&forecast_hours=72&timezone=GMT&cell_selection=sea&hourly=wave_height,sea_surface_temperature,ocean_current_velocity,ocean_current_direction,wave_period,wave_direction'
+        def request(url):
+          for retry in range(3):
             try:
                 with urllib.request.urlopen(url,timeout=45) as f: result=json.load(f)
-                break
+                return result
             except OSError:
                 if retry==2:raise
                 time.sleep(4*(retry+1))
-        if len(result)!=len(batch):raise ValueError('Incomplete batch')
-        for (pos,x,y),r in zip(batch,result):
+        result=request(url)
+        met=request('https://api.open-meteo.com/v1/forecast?latitude='+axis(2)+'&longitude='+axis(1)+'&forecast_hours=72&timezone=GMT&cell_selection=sea&wind_speed_unit=ms&hourly=wind_speed_10m,wind_direction_10m,pressure_msl')
+        if len(met)!=len(batch) or len(result)!=len(batch):raise ValueError('Incomplete batch')
+        for (pos,x,y),r,m in zip(batch,result,met):
             if r['utc_offset_seconds']!=0 or abs(r['latitude']-y)>.22 or abs(r['longitude']-x)>.22:raise ValueError('Grid mismatch')
             h=r['hourly']
             ts=[t+':00Z' for t in h['time'][::3]]
@@ -37,10 +40,17 @@ def generate():
             for key,unit,scale in [('wave_height','m',100),('sea_surface_temperature','°C',100),('ocean_current_velocity','km/h',1000/3.6),('ocean_current_direction','°',1)]:
                 if r['hourly_units'][key]!=unit or len(h[key])!=72:raise ValueError(key)
                 row.append([round(v*scale) if v is not None and math.isfinite(v) else None for v in h[key][::3]])
+            if m['utc_offset_seconds']!=0 or m['hourly']['time']!=h['time'] or abs(m['latitude']-y)>.4 or abs(m['longitude']-x)>.4:raise ValueError('Wind mismatch')
+            extra=[round(m['longitude'],4),round(m['latitude'],4)]
+            for src,key,unit,scale in [(r,'wave_period','s',100),(r,'wave_direction','°',1),(m,'wind_speed_10m','m/s',100),(m,'wind_direction_10m','°',1),(m,'pressure_msl','hPa',10)]:
+                if src['hourly_units'][key]!=unit or len(src['hourly'][key])!=72:raise ValueError(key)
+                extra.append([round(v*scale) if v is not None and math.isfinite(v) else None for v in src['hourly'][key][::3]])
+            output.setdefault('coupled',[]).append(extra)
             output['points'].append(row)
         print('Marine',len(output['points']),flush=True)
         time.sleep(1)
     if len(pts)<180 or any(sum(r[k][t] is not None for r in output['points'])<.75*len(pts) for t in range(24) for k in range(3,7)):raise ValueError('Insufficient coverage')
+    if any(sum(r[k][t] is not None for r in output['coupled'])<.75*len(pts) for t in range(24) for k in range(2,7)):raise ValueError('Missing atmosphere')
     dates=[datetime.fromisoformat(t) for t in ts]
     if abs((dates[0]-at).total_seconds())>3600 or any((b-a).total_seconds()!=10800 for a,b in zip(dates,dates[1:])):raise ValueError('Stale response')
     TARGET.parent.mkdir(parents=True,exist_ok=True)

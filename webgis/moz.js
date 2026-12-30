@@ -2,12 +2,11 @@ function mozambique(pts,select,modeChange){
  const g=id=>document.getElementById(id),bed=new Int16Array(Uint8Array.from(atob(seabed),c=>c.charCodeAt(0)).buffer);
  const limits=[[0,4,'m'],[0,18,'m/s'],[18,33,'°C'],[0,2,'m/s'],[-2,2,'m'],[29,37,'PSU'],[.05,10,'mg/m³'],[-3,3,'°C']];
  const sources=['SMAP · 0,25°','NOAA CoastWatch · DINEOF · reconstrução a 1/12°','NOAA OISST v2.1 · preliminar · 0,25°'];
- const colors=['#143976','#185f99','#108499','#18a59f','#83d7c2','#dbe7ad','#ffda81','#faa05c','#db5943','#902741'];
  let previous='',refresh=()=>{};
  g('aboutBtn').onclick=()=>g('aboutBox').showModal();
  g('expand').onclick=()=>{const a=g('atlas');a.classList.toggle('wide');document.body.classList.toggle('wideMap',a.classList.contains('wide'));g('expand').textContent=a.classList.contains('wide')?'Voltar ao painel':'Ecrã inteiro';refresh()};
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&g('atlas').classList.contains('wide'))g('expand').click()});
- g('zone').onchange=()=>select(g('zone').selectedIndex?16:6);
+ g('zone').onchange=()=>select(g('zone').value==='national'?16:6);
  g('param').onchange=()=>{if(g('runSea').textContent==='Parar')g('runSea').click();modeChange(g('param').selectedIndex)};
  g('motion').checked=!matchMedia('(prefers-reduced-motion: reduce)').matches;
  g('motion').onchange=g('contours').onchange=()=>refresh();
@@ -31,6 +30,7 @@ function mozambique(pts,select,modeChange){
  const nat=idx>=16,[west,east,north,south]=nat?[30,44,-10,-28]:[33.5,36.95,-18.65,-21.36];
  const X=x=>(x-west)/(east-west),Y=y=>(north-y)/(north-south);
  const layer=[satellite.sss,satellite.chl,satellite.anom][mode-5], [lo,hi,u]=limits[mode];
+ const colors=mode===7?anomalyTones:seaTones;
  const colour=v=>{let f=mode===6?Math.log(v/lo)/Math.log(hi/lo):(v-lo)/(hi-lo);return colors[Math.min(9,Math.max(0,Math.floor(10*f)))]};
  const sample=(x,y)=>{const i=Math.round((x-layer.x[0])/(layer.x[1]-layer.x[0])),j=Math.round((y-layer.y[0])/(layer.y[1]-layer.y[0]));return i<0||j<0||i>=layer.x.length||j>=layer.y.length?null:layer.values[j*layer.x.length+i]};
  const canvas=g('geo'),ctx=canvas.getContext('2d'),W=720,H=nat?970:600;
@@ -65,7 +65,7 @@ function mozambique(pts,select,modeChange){
  });
  g('flow').setAttribute('viewBox','0 0 '+W+' '+H);g('flow').innerHTML=arrows;
  const val=layer?sample(...pts[idx]):cells[idx].vars[mode][step];
- g('palette').innerHTML=lo+' <i style="background:linear-gradient(90deg,'+colors.join(',')+')"></i> '+hi+' '+u+(mode===6?' · log':'');
+ scaleKey(g('palette'),g('param').options[mode].text.split(' · ')[0],u,lo,hi,colors,val,mode===6,layer?'#374d61':'');
  g('hint').textContent=(nat?sofala.names[idx-16]+' · ':'')+(-pts[idx][1])+'° S · '+pts[idx][0]+'° E';
  document.querySelector('#station .eyebrow').textContent='MODELOS · '+g('valid').textContent+' · UTC+2';
  if(layer)g('valid').textContent=layer.date+' · Arquivo';document.querySelector('#atlas .playline').hidden=!!layer;
