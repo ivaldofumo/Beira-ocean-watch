@@ -55,13 +55,15 @@ function initOutlook(){
  function compare(){
   const ev=el('compareSea').value,d=comparison[ev],a=d.series.map(v=>v[1]),b=d.series.map(v=>v[2]);
   plot('comparePlot',[a,b],['WW3 (m)','ERA5 (m)'],d.series.map(v=>v[0]),false);
-  el('scores').innerHTML=[['Pares',a.length],['Máx. WW3',fmt(Math.max(...a))+' m'],['Máx. ERA5',fmt(Math.max(...b))+' m'],['Dif. média',fmt(d.bias)+' m'],['RMSE',fmt(d.rmse)+' m'],['Pearson r',fmt(d.r)]].map(([title,v])=>'<div>'+title+'<b>'+v+'</b></div>').join('');
+  const stats=pairScores(a,b);
+  el('scores').innerHTML=[['Pares',a.length],['Máx. WW3',fmt(Math.max(...a))+' m'],['Máx. ERA5',fmt(Math.max(...b))+' m'],['Dif. média',fmt(d.bias)+' m'],['RMSE',fmt(d.rmse)+' m'],['Pearson r',fmt(d.r)],['SI',fmt(stats.si)+' %'],['MAE',fmt(stats.mae)+' m']].map(([title,v])=>'<div>'+title+'<b>'+v+'</b></div>').join('');
   on('pairCsv',()=>file(ev+'-comparacao.csv',['utc,ww3_m,era5_m',...d.series.map(([t,a,b])=>[t.replace(' ','T')+'Z',a,b].join(','))].join('\n')));
  }
  function draw(){
   const {times,cells}=record,{vars,coords}=cells[idx],expired=Date.parse(times.at(-1)+'Z')+3600000<=Date.now();
   const archive=expired||Date.parse(times[step]+'Z')+3600000<=Date.now();
-  el('fresh').textContent=(expired?'Arquivo expirado':online?'Dados recebidos':'Cópia guardada')+' · '+local(record.at.slice(0,16))+' · UTC+2';
+  const paired=cells.filter(c=>c.vars[0][step]!=null&&c.vars[1][step]!=null).length;
+  el('fresh').textContent=(expired?'Arquivo expirado':online?'Dados recebidos':'Cópia guardada')+' · '+local(record.at.slice(0,16))+' · UTC+2 · Ondas e vento em '+paired+'/'+cells.length+' pontos';
   el('fresh').className=online&&!expired?'':'warn';
   el('valid').textContent=(archive?'Arquivo · ':'')+local(times[step]);
   el('whenSea').max=times.length-1;el('whenSea').value=step;el('offset').textContent=(step+1)+' / '+times.length;
@@ -96,6 +98,7 @@ function initOutlook(){
     const r=await fetch(url,{signal:AbortSignal.timeout(30000),cache:'no-store'});if(!r.ok)throw Error();return r.json()
    }));
    const next=parse(result,new Date().toISOString());
+   if(Math.abs(Date.parse(next.times[0]+'Z')-Date.now())>3600000)throw Error('Horário desactualizado');
    if(Date.parse(next.times.at(-1)+'Z')<Date.parse(record.times.at(-1)+'Z'))throw Error();
    const target=record.times[step];record=next;step=Math.max(0,next.times.indexOf(target));loaded=Date.now();online=true;
   }catch{online=false}

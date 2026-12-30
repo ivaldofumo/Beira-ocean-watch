@@ -22,8 +22,8 @@ function compare(rows){
  $('#plots').innerHTML=svg+'<path d="M'+X(t)+' 24V208" stroke="#082941" stroke-dasharray="4 4"/><text x="'+start+'" y="232">'+stamp(0).slice(5)+'</text><text x="'+end+'" y="232" text-anchor="end">'+stamp(rows.length-1).slice(5)+'</text></svg>';
  $('#plots svg').onclick=e=>move(Math.max(0,Math.min(rows.length-1,Math.round(((e.clientX-e.currentTarget.getBoundingClientRect().left)-start)/(end-start)*(rows.length-1)))));
  const peak=j=>rows.reduce((best,r,i)=>r[j]!=null&&(best<0||r[j]>rows[best][j])?i:best,-1);
- const h=peak(0),w=peak(5);
- $('#relation').textContent='Máximo de ondas de '+num(rows[h][0])+' m em '+stamp(h)+' · Máximo de vento de '+num(rows[w][5])+' m/s em '+stamp(w)+' (UTC+2). A coincidência temporal, por si só, não demonstra causalidade.';
+ const h=peak(0),w=peak(5),r=pairScores(pairs.map(v=>v[0]),pairs.map(v=>v[5])).r;
+ $('#relation').textContent=pairs.length+' pares simultâneos · Pearson r '+(r==null?'indefinido':num(r))+'. Máximo de ondas de '+num(rows[h][0])+' m em '+stamp(h)+' · Máximo de vento de '+num(rows[w][5])+' m/s em '+stamp(w)+' (UTC+2). A coincidência temporal, por si só, não demonstra causalidade.';
 }
 function stormView(){
  const s=tracks[+$('#storm').value];
