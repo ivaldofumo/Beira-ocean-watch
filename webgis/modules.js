@@ -5,6 +5,14 @@ function modules(){
  let routed=false;
  function sync(tab,kind){
   const events=tab==='channelTab';
+  g('reports').hidden=tab!=='reportsTab';g('methods').hidden=tab!=='methodsTab';
+  if(tab==='reportsTab'||tab==='methodsTab'){
+   for(const id of ['ocean','history','regional','idaiPanel'])g(id).hidden=true;
+   document.body.classList.remove('region');window.casePauseOcean?.();
+   if(g('casePlay').textContent==='Ⅱ')g('casePlay').click();
+   if(g('rPlay').textContent==='Ⅱ')g('rPlay').click();
+   if(tab==='reportsTab')window.reportDesk.show()
+  }
   for(const b of all)b.setAttribute('aria-pressed',b.id===tab);
   g('eventsHub').hidden=!events;g('climatePanel').hidden=!events||kind!=='climate';
   g('oceanHeading').hidden=tab!=='oceanTab';

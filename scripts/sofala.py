@@ -11,7 +11,7 @@ def axis(i):
     return ','.join(f'{p[i]:g}' for p in points)
 args='?latitude='+axis(1)+'&longitude='+axis(0)+'&forecast_hours=168&timezone=GMT&cell_selection=sea&hourly='
 data=[]
-for url in ['https://marine-api.open-meteo.com/v1/marine'+args+'wave_height,sea_surface_temperature,ocean_current_velocity,ocean_current_direction,sea_level_height_msl','https://api.open-meteo.com/v1/forecast'+args+'wind_speed_10m,wind_direction_10m&wind_speed_unit=ms']:
+for url in ['https://marine-api.open-meteo.com/v1/marine'+args+'wave_height,sea_surface_temperature,ocean_current_velocity,ocean_current_direction,sea_level_height_msl,wave_period,wave_direction','https://api.open-meteo.com/v1/forecast'+args+'wind_speed_10m,wind_direction_10m,pressure_msl&wind_speed_unit=ms']:
     with u.urlopen(url,timeout=60) as r:
         payload=json.load(r)
         assert len(payload)==len(points)

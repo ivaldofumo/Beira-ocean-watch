@@ -9,7 +9,7 @@ function initOutlook(){
  function file(name,str){
   const a=document.createElement('a');a.download=name;a.href=URL.createObjectURL(new Blob([str],{type:name.endsWith('.csv')?'text/csv':'text/plain;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)
  }
- function parse(pair,at){
+ function parse(pair,at,pts=sofala.points){
   const [m,w]=pair,times=m[0].hourly.time;
   if(m.length!==pts.length||w.length!==pts.length||times.length<2||times.length>168||!times.every((v,i)=>/^\d{4}-\d\d-\d\dT\d\d:00$/.test(v)&&(!i||Date.parse(v+'Z')-Date.parse(times[i-1]+'Z')===3600000)))throw Error('Janela inválida');
   const cells=pts.map(([x,y],i)=>{
@@ -26,7 +26,7 @@ function initOutlook(){
     const byTime=new Map(r.hourly.time.map((t,k)=>[t,r.hourly[key]?.[k]]));
     return times.map(t=>Number.isFinite(byTime.get(t))?byTime.get(t)*scale:null);
    }
-   vars.push(range(a,'sea_surface_temperature','°C'),range(a,'ocean_current_velocity','km/h',1/3.6),range(a,'sea_level_height_msl','m'),range(a,'ocean_current_direction','°'),range(b,'wind_direction_10m','°'));
+   vars.push(range(a,'sea_surface_temperature','°C'),range(a,'ocean_current_velocity','km/h',1/3.6),range(a,'sea_level_height_msl','m'),range(a,'ocean_current_direction','°'),range(b,'wind_direction_10m','°'),range(a,'wave_period','s'),range(a,'wave_direction','°'),range(b,'pressure_msl','hPa'));
    return {vars,coords:[a.longitude,a.latitude,b.longitude,b.latitude]};
   });
   if(!cells.some(c=>c.vars.slice(0,2).every(a=>a.some(Number.isFinite))))throw Error('Sem dados');
@@ -66,6 +66,8 @@ function initOutlook(){
  });
  function draw(){
   updateEpisodes(record,online);
+  el('seaCalendar').hidden=mode>=5;
+  calendarUI('seaCalendar',record.times,step,j=>{halt();step=j;draw()});
   const {times,cells}=record,{vars,coords}=cells[idx],expired=Date.parse(times.at(-1)+'Z')+3600000<=Date.now();
   const archive=expired||Date.parse(times[step]+'Z')+3600000<=Date.now();
   const paired=cells.filter(c=>c.vars[0][step]!=null&&c.vars[1][step]!=null).length;
@@ -86,36 +88,34 @@ function initOutlook(){
   el('speed').textContent='Corrente · '+fmt(vars[3][step])+' m/s';
   el('level').textContent='Nível · '+fmt(vars[4][step])+' m';
   plot('timeChart',vars.slice(0,2),['Altura significativa (m)','Vento a 10 m (m/s)'],times.map(local),true);
-  const sector=el('sector'),end=Math.min(step+24,times.length),hours=end-step;
-  const peak=(s,unit)=>{
-   const values=s.slice(step,end),known=values.filter(Number.isFinite),n=Math.max(...known);
-   return !known.length?'sem dados':fmt(n)+' '+unit+' em '+local(times[step+values.indexOf(n)])+' ('+known.length+'/'+hours+' h)';
-  };
-  const extra=['As condições no ponto de pesca podem diferir das da praia de lançamento. Consulte os avisos marítimos antes de sair.','A grelha regional não resolve o canal de acesso. Confirme maré, correntes e restrições junto da autoridade portuária.','A altura das ondas ao largo não indica a altura de inundação em terra. Acompanhe os avisos das autoridades locais.'];
-  const hsCheck=site?waveEpisodes(times,vars[0],site,step,end):null;
-  const indicator=hsCheck?.valid?'Hs igual ou superior ao P95 local em '+hsCheck.high+' de '+hsCheck.valid+' h válidas (ERA5, 1991–2020). ':'';
-  const msg=(archive?'ARQUIVO · ':online?'':'CÓPIA GUARDADA · ')+(idx>=16?sofala.names[idx-16]+' · ':'')+sector.value+' · '+loc(pts[idx])+' · '+local(times[step])+' a '+local(times[end-1])+' (UTC+2). Máximo de Hs '+peak(vars[0],'m')+'. Vento máximo a 10 m '+peak(vars[1],'m/s')+'. '+indicator+extra[sector.selectedIndex];
-  el('brief').textContent=msg;
-  on('printBrief',()=>{halt();printOcean(msg,record.at,el('realGrid').textContent,el('timeChart').innerHTML);});
-  on('briefFile',()=>file('boletim-mocambique.txt',msg+'\n\nProduto experimental · Open-Meteo (CC BY 4.0) · https://open-meteo.com/\nConsulta em '+record.at+'\n'+el('realGrid').textContent+'\nNão substitui avisos oficiais.'));
-  on('seaFile',()=>file('mocambique.csv',['time_utc,lon,lat,hs_m,wind_m_s,wave_lon,wave_lat,wind_lon,wind_lat,sst_c,current_m_s,sea_level_m,current_to_deg,wind_from_deg',...times.map((t,i)=>[t+'Z',...pts[idx],vars[0][i],vars[1][i],...coords,...vars.slice(2).map(s=>s[i])].join(','))].join('\n')));
+  const k=el('sector').selectedIndex,r=window.reportDesk.quick(idx,step,k);
+  el('brief').textContent=r.meta[0]+'. '+r.summary+' '+r.activity+' '+r.climate;
+  on('readBrief',()=>{halt();window.reportDesk.select(idx,step,k)});
+  on('printBrief',()=>{halt();reportPDF(r)});
+  on('briefFile',()=>file('boletim-mocambique.txt',r.text));
+  on('seaFile',()=>file('mocambique.csv',['time_utc,lon,lat,hs_m,wind_m_s,wave_lon,wave_lat,wind_lon,wind_lat,sst_c,current_m_s,sea_level_m,current_to_deg,wind_from_deg,period_s,wave_from_deg,pressure_hpa',...times.map((t,i)=>[t+'Z',...pts[idx],vars[0][i],vars[1][i],...coords,...vars.slice(2).map(s=>s[i])].join(','))].join('\n')));
  }
  function halt(){clearInterval(clock);clock=null;el('runSea').textContent='Animar'}
+ async function query(pts){
+  const axis=j=>pts.map(p=>p[j]).join(',');
+  const params='?latitude='+axis(1)+'&longitude='+axis(0)+'&forecast_hours=168&timezone=GMT&cell_selection=sea&hourly=';
+
+   const result=await Promise.all(['https://marine-api.open-meteo.com/v1/marine'+params+'wave_height,sea_surface_temperature,ocean_current_velocity,ocean_current_direction,sea_level_height_msl,wave_period,wave_direction','https://api.open-meteo.com/v1/forecast'+params+'wind_speed_10m,wind_direction_10m,pressure_msl&wind_speed_unit=ms'].map(async url=>{
+    const r=await fetch(url,{signal:AbortSignal.timeout(30000),cache:'no-store'});if(!r.ok)throw Error();return r.json()
+   }));
+  return result.map(a=>Array.isArray(a)?a:[a])
+ }
  async function renew(){
   if(running)return;
   running=true;el('renew').disabled=true;el('renew').textContent='A consultar…';
-  const axis=j=>pts.map(p=>p[j]).join(',');
-  const params='?latitude='+axis(1)+'&longitude='+axis(0)+'&forecast_hours=168&timezone=GMT&cell_selection=sea&hourly=';
   try{
-   const result=await Promise.all(['https://marine-api.open-meteo.com/v1/marine'+params+'wave_height,sea_surface_temperature,ocean_current_velocity,ocean_current_direction,sea_level_height_msl','https://api.open-meteo.com/v1/forecast'+params+'wind_speed_10m,wind_direction_10m&wind_speed_unit=ms'].map(async url=>{
-    const r=await fetch(url,{signal:AbortSignal.timeout(30000),cache:'no-store'});if(!r.ok)throw Error();return r.json()
-   }));
+   const result=await query(pts);
    const next=parse(result,new Date().toISOString());
    if(Math.abs(Date.parse(next.times[0]+'Z')-Date.now())>3600000)throw Error('Horário desactualizado');
    if(Date.parse(next.times.at(-1)+'Z')<Date.parse(record.times.at(-1)+'Z'))throw Error();
    const target=record.times[step];record=next;step=Math.max(0,next.times.indexOf(target));loaded=Date.now();online=true;
   }catch{online=false}
-  finally{running=false;el('renew').disabled=false;el('renew').textContent='Actualizar';if(!el('outlook').hidden)draw()}
+  finally{window.reportDesk.update(record,online);running=false;el('renew').disabled=false;el('renew').textContent='Actualizar';if(!el('outlook').hidden)draw()}
  }
  function show(){
   el('outlook').hidden=false;document.body.classList.add('fore');
@@ -132,5 +132,5 @@ function initOutlook(){
  el('whenSea').oninput=e=>{halt();step=+e.target.value;draw()};
  el('sector').onchange=draw;el('compareSea').onchange=compare;
  window.addEventListener('resize',()=>{if(!el('outlook').hidden){draw();compare()}});
- record=parse(sofala.data,sofala.at);el('forecastTab').click()
+ window.reportDesk=reportDeskUI(pts,parse,query,file,renew);record=parse(sofala.data,sofala.at);window.reportDesk.update(record,false);el('forecastTab').click()
 }

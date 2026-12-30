@@ -1,14 +1,14 @@
 'use strict';
 function checkNational(a){
  if(a?.points?.length!==238||a.coupled?.length!==238)throw Error('Lote incompleto');
- const counts=Array.from({length:9},()=>Array(24).fill(0));
+ const counts=Array.from({length:9},()=>Array(a.times.length).fill(0));
  for(let i=0;i<238;i++){
   const [pos,x,y,...sea]=a.points[i],[wx,wy,...air]=a.coupled[i];
   const X=a.x[pos%23],Y=a.y[Math.floor(pos/23)];
   if(![x,y,wx,wy,X,Y].every(Number.isFinite)||Math.abs(x-X)>.221||Math.abs(y-Y)>.221||Math.abs(wx-X)>.401||Math.abs(wy-Y)>.401||sea.length!==4||air.length!==5)throw Error('Células incompatíveis');
   [...sea,...air].forEach((r,k)=>{
-   if(!Array.isArray(r)||r.length!==24)throw Error('Série incompleta');
-   for(let j=0;j<24;j++){
+   if(!Array.isArray(r)||r.length!==a.times.length)throw Error('Série incompleta');
+   for(let j=0;j<a.times.length;j++){
     const v=r[j];if(v===null)continue;
     if(!Number.isFinite(v)||(k!==1&&v<0)||([3,5,7].includes(k)&&v>360)||(k===8&&v===0))throw Error('Valor inválido');
     counts[k][j]++

@@ -110,3 +110,32 @@ header .subline{display:none}header b{font-size:12px}
 #episodeList button.rare{background:#fff3e4;border-color:#ab5720}
 #episodeList button small{display:block;font-size:12px;margin-top:4px}
 #episodeList button:hover{outline:1px solid #277883}
+@media(min-width:1000px){body main .tabs,body.region main .tabs{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(min-width:621px) and (max-width:999px){body main .tabs,body.region main .tabs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.calendar{display:flex;flex-wrap:wrap;align-items:end;gap:8px;margin:10px 0}
+.calendar label,.reportTools label{display:grid;gap:4px;font-size:13px;font-weight:600;color:#285767}
+.calendar select,.reportTools select,#outlook .calendar select{width:100%;min-width:0;font-size:14px;min-height:40px;padding:7px;border:1px solid #bccfd6;border-radius:8px}
+.calendar label:first-child{flex:1;min-width:145px}
+#reports,#methods{margin:auto;max-width:1050px}
+#methods section,#reportBody,.reportTools{background:white;border:1px solid #d0dfe5;border-radius:14px;padding:clamp(12px,2vw,25px);line-height:1.55}
+.reportTools{display:flex;align-items:end;gap:12px;flex-wrap:wrap}
+.reportTools .calendar{margin:0;flex:1;min-width:min(280px,100%)}
+.reportTools>label{flex:auto;min-width:0;max-width:100%}
+.rMeta{white-space:pre-line;font-size:14px;color:#415c6b}
+.rPlots{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.rPlots canvas{width:100%;border-radius:8px;min-width:0}
+#reportBody h3{color:#096268;margin-bottom:4px}
+#reportBody p{margin-top:4px}
+.rScroll{overflow:auto;margin:18px 0}
+.rScroll table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+.rScroll td{text-align:right;padding:8px;white-space:nowrap}
+.rScroll td:first-child{text-align:left}
+.rScroll tr:nth-child(odd){background:#eaf3f5}
+.rScroll tr:first-child{font-weight:700}
+#exports{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+#getPDF,#readBrief,#updateReport{background:#135868;color:white}
+#outlook #station .row{flex-wrap:wrap}
+@media(max-width:620px){.rPlots{grid-template-columns:1fr}#reportBody h2{font-size:20px}.reportTools>label{width:100%}#reports h1,#methods h1{font-size:23px}}
+#overlayControls{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;margin:0 0 14px;background:#fff;border:1px solid #cedde5;border-radius:10px;padding:10px}
+#overlayControls label{display:flex;align-items:center;gap:5px}
+#validation{margin-top:14px}#validation input{max-width:100%;min-width:0}#validationResult{font-weight:600;color:#095962}

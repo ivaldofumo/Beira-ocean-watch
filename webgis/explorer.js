@@ -6,10 +6,10 @@ async function explorer(){
  let coast,origin='Cópia incluída',busy=false;
  const live=()=>mode>=6,vector=()=>mode===0||mode===8,axis=()=>live()?coast.times:d.times;
  function unpack(a){
-  if(a.x.length!==23||a.y.length!==34||a.x.some((x,i)=>x!==33+i/2)||a.y.some((y,i)=>y!==-27+i/2)||a.times.length!==24||a.points.length!==238||!Number.isFinite(Date.parse(a.at))||Math.abs(Date.parse(a.times[0])-Date.parse(a.at))>3600000||Date.parse(a.at)>Date.now()+3600000)throw Error();
+  if(a.x.length!==23||a.y.length!==34||a.x.some((x,i)=>x!==33+i/2)||a.y.some((y,i)=>y!==-27+i/2)||![24,56].includes(a.times.length)||a.points.length!==238||!Number.isFinite(Date.parse(a.at))||Math.abs(Date.parse(a.times[0])-Date.parse(a.at))>3600000||Date.parse(a.at)>Date.now()+3600000)throw Error();
   a.coverage=checkNational(a);const seen=new Set();
   for(const r of a.points){
-   if(!Number.isInteger(r[0])||r[0]<0||r[0]>=782||seen.has(r[0])||r.length!==7||r.slice(3).some(ar=>ar.length!==24||ar.some(v=>v!==null&&!Number.isFinite(v))))throw Error();
+   if(!Number.isInteger(r[0])||r[0]<0||r[0]>=782||seen.has(r[0])||r.length!==7||r.slice(3).some(ar=>ar.length!==a.times.length||ar.some(v=>v!==null&&!Number.isFinite(v))))throw Error();
    seen.add(r[0])
   }
   for(const name of ['hs','sst','u','v'])a[name]=a.times.map((t,i)=>{
@@ -21,9 +21,16 @@ async function explorer(){
    }
    if(row.filter(Number.isFinite).length<179)throw Error();return row
   });
+  for(const [field,q,scale] of [['wind',4,10],['msl',6,100],['period',2,10]]){
+   a[field]=a.times.map((_,i)=>{
+    const row=Array(782).fill(null);
+    a.coupled.forEach((r,j)=>{if(r[q][i]!=null)row[a.points[j][0]]=r[q][i]*scale});
+    return row
+   })
+  }
   return a
  }
- function freshIndex(){return Math.max(0,Math.min(23,Math.ceil((Date.now()-Date.parse(coast.times[0])-3599999)/10800000)))}
+ function freshIndex(){return Math.max(0,Math.min(coast.times.length-1,Math.ceil((Date.now()-Date.parse(coast.times[0])-3599999)/10800000)))}
  if(window.coastal){try{coast=unpack(window.coastal);index=freshIndex();window.useCoast(coast)}catch{window.coastal=null}}
  async function renewGrid(){
   if(busy)return;busy=true;e('gridReload').disabled=true;e('gridReload').textContent='A verificar…';
@@ -41,6 +48,8 @@ async function explorer(){
  e('gridReload').onclick=renewGrid;
  const national=()=>mode>=3,grid=()=>live()?coast:national()?[satellite.sss,satellite.chl,satellite.anom][mode-3]:mode?d.wave:d.flow;
  units.push('m','°C','m/s');range.push([0,4],[20,32],[0,2]);sources.push('Open-Meteo Marine · altura significativa','Open-Meteo Marine · temperatura superficial','Open-Meteo Marine · corrente superficial');
+ units.push('m/s','hPa','s');range.push([0,20],[990,1030],[0,15]);
+ sources.push('Open-Meteo · vento a 10 m','Open-Meteo · pressão ao nível médio do mar','Open-Meteo Marine · período das ondas');
  const frame=()=>national()?[30,44,-10,-28]:[34.5,36.5,-19,-21];
  const xy=(x,y)=>{let [w,r,n,s]=frame();return [(x-w)*map.width/(r-w),(y-n)*map.height/(s-n)]};
  const ll=(x,y)=>{let [w,r,n,s]=frame();return [w+x/map.width*(r-w),n+y/map.height*(s-n)]};
@@ -57,13 +66,49 @@ async function explorer(){
    }return z/1000
   }
   if(live()){
-   if(mode!==8)return interp(g[mode===6?'hs':'sst'][index]);
+   if(mode!==8)return interp(g[['hs','sst',null,'wind','msl','period'][mode-6]][index]);
    const u=interp(g.u[index]),v=interp(g.v[index]);return u==null||v==null?null:[Math.hypot(u,v),u,v]
   }
   if(mode)return interp(g[mode===1?'VHM0':'VTM02'][index]);
   let U=interp(g.utotal[index]),V=interp(g.vtotal[index]);return U==null||V==null?null:[Math.hypot(U,V),U,V];
  }
  const fmt=v=>v.toFixed(2).replace('.',','),stamp=()=>live()?new Date(Date.parse(coast.times[index])+7200000).toISOString().slice(0,16).replace('T',' ')+' UTC+2':national()?grid().date:d.times[index].slice(0,16).replace('T',' ')+' UTC';
+ function weatherOverlay(){
+  const pressures=coast.msl[index];
+  b.save();
+  if(e('isobars').checked){
+   const labelled=new Set();
+   for(let j=0;j<33;j++)for(let i=0;i<22;i++){
+    const n=j*23+i,zz=[n,n+1,n+24,n+23].map(k=>pressures[k]);
+    if(!zz.every(Number.isFinite))continue;
+    const coords=[[0,0],[1,0],[1,1],[0,1]].map(([u,v])=>xy(coast.x[i+u],coast.y[j+v]));
+    for(let h=Math.ceil(Math.min(...zz)/2000)*2000;h<=Math.max(...zz);h+=2000){
+     const crossings=[];
+     for(let a=0;a<4;a++){
+      const z=(a+1)%4;if((zz[a]<h)===(zz[z]<h))continue;
+      const f=(h-zz[a])/(zz[z]-zz[a]);
+      crossings.push(coords[a].map((v,k)=>v+f*(coords[z][k]-v)))
+     }
+     if(crossings.length===4&&(zz.reduce((x,y)=>x+y,0)/4<h)===(zz[0]<h))crossings.push(crossings.shift());
+     for(let q=0;q<crossings.length;q+=2){
+      b.beginPath();b.moveTo(...crossings[q]);b.lineTo(...crossings[q+1]);b.strokeStyle='#0b263f';b.lineWidth=3;b.stroke();b.strokeStyle='#ffffff';b.lineWidth=1.5;b.stroke();
+      if(!labelled.has(h)&&j>1&&j<31){
+       const [x,y]=crossings[q];b.font='bold 13px Arial';b.fillStyle='#0b2a40';b.fillRect(x-17,y-9,36,18);b.fillStyle='white';b.fillText(String(h/1000),x-14,y+5);labelled.add(h)
+      }
+     }
+    }
+   }
+  }
+  if(e('windArrows').checked)coast.points.forEach(([n],i)=>{
+   const x=coast.x[n%23],y=coast.y[Math.floor(n/23)],v=coast.coupled[i][4][index],angle=coast.coupled[i][5][index];
+   if(!Number.isInteger(x)||!Number.isInteger(y)||angle==null||!v)return;
+   b.save();b.translate(...xy(x,y));b.rotate((angle+180)*Math.PI/180);
+   b.beginPath();b.moveTo(0,9);b.lineTo(0,-9);b.lineTo(-5,-3);b.moveTo(0,-9);b.lineTo(5,-3);
+   b.strokeStyle='#07263d';b.lineWidth=4;b.stroke();b.strokeStyle='white';b.lineWidth=2;b.stroke();b.restore()
+  });
+  b.restore()
+ }
+ e('windArrows').onchange=e('isobars').onchange=render;
  function render(){
   if(root.hidden||!d||live()&&!coast)return;
   const [l,h]=range[mode],nat=national(),palette=mode===5?anomalyTones:seaTones;
@@ -73,22 +118,27 @@ async function explorer(){
    let f=mode===4?Math.log(val/l)/Math.log(h/l):(val-l)/(h-l);
    b.fillStyle=z>=0?(z>300?'#bccfc3':'#dce5d5'):val==null?'#304559':palette[Math.max(0,Math.min(9,Math.floor(f*10)))];b.fillRect(x,y,2,2)
   }
+  e('overlayControls').hidden=!live();if(live())weatherOverlay();
   b.font='bold 17px sans-serif';b.fillStyle='#14374b';if(nat)coastLabels(b,xy);else{b.textAlign='right';const [bx,by]=xy(34.84,-19.83);b.fillText('Beira',bx-6,by-8);b.beginPath();b.arc(bx,by,4,0,7);b.fill()}
   b.textAlign='left';b.fillText(nat?'MOÇAMBIQUE':'SOFALA',20,nat?258:44);
+  e('mapCalendar').hidden=!live();
+  if(live())calendarUI('mapCalendar',axis(),index,j=>{stop();index=j;render()});
   e('fieldDate').textContent=stamp();e('fieldTime').max=axis().length-1;e('fieldTime').value=index;e('fieldControls').hidden=nat&&!live();e('showStreams').hidden=e('streamNote').hidden=!vector();
   const past=live()&&gridAge(coast,index);
   e('fieldKind').textContent=live()?past.toUpperCase():'ARQUIVO OCEANOGRÁFICO';
   e('gridInfo').hidden=e('gridReload').hidden=!live();
-  if(live())e('gridInfo').textContent=origin+' · recolha '+coast.at.slice(0,16).replace('T',' ')+' UTC. '+(Date.now()>Date.parse(coast.times.at(-1))?'Grelha expirada. ':'')+'Último instante '+coast.times.at(-1).slice(0,16).replace('T',' ')+' UTC. 238 pontos · 0,5° · intervalo de 3 h. Células válidas neste instante · '+(mode===8?coast.points.filter(r=>r[5][index]!=null&&r[6][index]!=null).length:coast.coverage[mode-6][index])+'/238.';
+  if(live())e('gridInfo').textContent=origin+' · recolha '+coast.at.slice(0,16).replace('T',' ')+' UTC. '+(Date.now()>Date.parse(coast.times.at(-1))?'Grelha expirada. ':'')+'Último instante '+coast.times.at(-1).slice(0,16).replace('T',' ')+' UTC. 238 pontos · 0,5° · intervalo de 3 h. Células válidas neste instante · '+(mode===8?coast.points.filter(r=>r[5][index]!=null&&r[6][index]!=null).length:coast.coverage[[0,1,2,6,8,4][mode-6]][index])+'/238.';
   e('fieldSource').textContent=sources[mode]+(live()?' (CC BY 4.0) · interpolação bilinear na faixa costeira. Sem extrapolação.':nat?' · Célula mais próxima.':' · Interpolação bilinear sem preencher lacunas.')+' Cinzento no mar indica dados ausentes.';
   inspect();paint()
  }
  function inspect(){if(live()&&!coast)return;
-  e('refJump').hidden=mode!==6;
+  e('mapBrief').hidden=!live()||depth(lon,lat)>=0;
+  e('mapBrief').onclick=()=>window.reportDesk.point(lon,lat,axis()[index]);
+  e('refJump').hidden=!live();
   e('refJump').value=referenceSites.find(s=>s.grid[0]===lon&&s.grid[1]===lat)?.name||'';
   e('fieldLon').value=lon.toFixed(4);e('fieldLat').value=lat.toFixed(4);
   const s=sample(lon,lat),val=Array.isArray(s)?s[0]:s;
-  scaleKey(e('fieldLegend'),['Corrente superficial','Altura significativa','Período médio','Salinidade','Clorofila-a','Anomalia térmica','Altura significativa','Temperatura superficial','Corrente superficial'][mode],units[mode],...range[mode],mode===5?anomalyTones:seaTones,depth(lon,lat)>=0?null:val,mode===4,'#304559');
+  scaleKey(e('fieldLegend'),['Corrente superficial','Altura significativa','Período médio','Salinidade','Clorofila-a','Anomalia térmica','Altura significativa','Temperatura superficial','Corrente superficial','Vento a 10 m','Pressão ao nível do mar','Período das ondas'][mode],units[mode],...range[mode],mode===5?anomalyTones:seaTones,depth(lon,lat)>=0?null:val,mode===4,'#304559');
   localClimate('mapRef',lon,lat,(mode===6||mode===1)&&depth(lon,lat)<0?val:null,axis()[index]);
   e('reading').textContent=depth(lon,lat)>=0?'Terra · ETOPO':val==null?'Sem dados':fmt(val)+' '+units[mode]+(vector()&&val>0?' · para '+Math.round((Math.atan2(s[1],s[2])*180/Math.PI+360)%360)%360+'°':'');
  }
