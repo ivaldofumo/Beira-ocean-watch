@@ -33,3 +33,33 @@ body.fieldView nav{display:none}body.fieldView main{max-width:1250px;padding-top
 #fieldTime{width:100%;accent-color:#057c82;margin:15px 0}
 #pointFetch,#pointForm button,#fieldPlay{background:#076771;color:white}.fieldSide details{margin-bottom:12px}
 @media(max-width:800px){.fieldGrid{grid-template-columns:1fr}.fieldSide{padding:14px}#fieldLegend,.fieldTag{font-size:11px;padding:5px}#explorer .outHead{gap:6px}}
+body main .tabs,body.region main .tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;background:#dce9ed;padding:5px;border-radius:13px;margin:0 0 16px}
+body main .tabs button,body.region main .tabs button{font-size:14px;border:0;background:transparent;color:#28485d;padding:10px 4px;border-radius:9px;line-height:1.2}
+body main .tabs button[aria-pressed=true]{background:#0a324b;color:#fff;box-shadow:0 2px 5px #08294122}
+body main .tabs button:hover:not([aria-pressed=true]){background:white}
+#eventsHub{margin:0 0 12px}
+.eventHead,.filters,.catalogLine,#waveCases{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:10px}
+.eventHead{justify-content:space-between}
+.eventHead small{font-weight:bold;letter-spacing:1.4px;color:#07666d;font-size:11px}
+.eventHead h1{font-size:22px}
+#eventsHub select,#eventsHub input,#eventsHub button,#waveCases button{border:1px solid #c3d7df;border-radius:8px;padding:9px 11px;font-size:14px;color:#0b3952;max-width:100%;min-width:0;min-height:39px}
+#eventsHub #eventView{color:#00676e;font-weight:700;border-color:#99c6c5}
+.filters>*:not(button),#rEvent{flex:1}#eventsHub input{width:100%}
+#eventsHub #csvList,#activePanel button,#waveCases button{background:#076b71;color:white}
+#catalogControls,#analysisSea,#activePanel{background:white;padding:14px 16px;border-radius:12px;border:1px solid #d5e2e6;font-size:14px}
+#eventMeta,#matchCount,#catalogControls details{font-size:13px;color:#38576a}
+#catalogControls summary{color:#00646a;cursor:pointer;margin-top:5px}
+#eventsHub p,#analysisSea p{margin:8px 0}#waveCases{margin:15px 0 20px}
+#comparePlot{max-width:950px;margin:auto}#chosenStorm{display:block;margin-bottom:8px}
+#activePanel a{display:inline-block;margin:10px 5px}
+#rTitle{overflow-wrap:anywhere}
+@media(max-width:760px){
+body main .tabs,body.region main .tabs{grid-template-columns:1fr 1fr;gap:3px;padding:3px;margin-bottom:10px}
+body main .tabs button,body.region main .tabs button{font-size:13px;padding:8px 2px;min-height:38px}
+header .subline{display:none}header b{font-size:12px}
+.eventHead h1{font-size:18px}.eventHead{gap:5px}#eventsHub #eventView{width:100%}
+.filters,.catalogLine{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px}
+#eventsHub select,#eventsHub input,#eventsHub button{font-size:13px;padding:7px;width:100%}
+#rEvent{grid-column:1/-1}#catalogControls{padding:9px}
+#eventMeta{font-size:12px}#regional{height:max(510px,72dvh)}
+}
