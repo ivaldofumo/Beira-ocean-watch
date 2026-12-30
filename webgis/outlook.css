@@ -1,0 +1,34 @@
+body{font:16px/1.45 "Segoe UI",Arial,sans-serif;background:#edf4f6}
+header{border-bottom:3px solid #17b8af}
+body.fore main{padding-top:15px;max-width:1380px}
+body.fore nav{display:none}
+body.fore .tabs{margin-bottom:18px}
+.tabs button,#outlook button,#outlook select{font-size:14px;min-height:38px}
+select{appearance:none;padding-right:32px!important;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23093753' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat right 11px center}
+.outHead,.outMetrics,#scores{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.outHead{margin:0 0 12px}
+.outGrid{display:grid;grid-template-columns:minmax(0,1.17fr) minmax(370px,1fr);gap:16px}
+#outlook section{padding:18px;box-shadow:0 4px 18px #09294206}
+#outlook h2{font-size:21px;margin:4px 0}
+#outlook small,.noteSea{font-size:14px;color:#425e71}
+#outlook .eyebrow{color:#006d70;font-size:12px}
+#pointMap{position:relative;border-radius:10px;overflow:hidden;background:#102f48;aspect-ratio:1.36;margin-bottom:10px}
+#pointMap svg{height:100%;width:100%;display:block}
+#pointMap button{position:absolute;transform:translate(-50%,-50%);border:1px solid #ffffff85;border-radius:8px;padding:4px;width:clamp(42px,10%,62px);font-variant-numeric:tabular-nums;font-size:15px}
+#pointMap button[aria-pressed=true]{outline:3px solid white;box-shadow:0 0 0 6px #11344b}
+#palette{display:flex;align-items:center;gap:5px}#palette i{width:96px;height:9px;border-radius:8px}
+.sModes button[aria-pressed=true],#outlook #renew,#outlook #briefFile{background:#05656c;color:white}
+#whenSea{flex:1;min-width:60px}
+.outMetrics{margin:12px 0;display:grid;grid-template-columns:1fr 1fr}
+.outMetrics div,#scores div{border-radius:9px;padding:10px 13px;font-size:14px;background:#eaf5f7;color:#365569}
+.outMetrics b,#scores b{display:block;font-size:22px;color:#07374d}
+#timeChart svg,#comparePlot svg{display:block;width:100%;height:auto}
+#timeChart svg{cursor:pointer}
+#realGrid{display:block;border-bottom:1px solid #cfe0e6;padding:4px 0 12px;margin:0 0 12px}
+#station label{font-weight:650;font-size:16px}
+#brief{font-size:15px;line-height:1.5;margin:9px 0 13px}
+.noteSea{margin:12px 0 18px}
+#scores div{flex:1;min-width:118px}
+#outlook button:disabled{opacity:.55;cursor:default}
+#fresh.warn{color:#8f420a}
+@media(max-width:900px){.outGrid{grid-template-columns:1fr}#outlook section{padding:12px}#pointMap{aspect-ratio:1.02}#pointMap button{font-size:13px;width:39px;min-height:32px}.outMetrics b,#scores b{font-size:18px}.outMetrics div{padding:8px}.tabs button{padding:7px;font-size:13px}#outlook h1{font-size:22px}}

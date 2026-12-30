@@ -57,3 +57,11 @@ python scripts/portable_channel.py
 ```
 
 Teste manual na abertura em 20° S e 35,5° E. A média da célula ETOPO é −27,534721 m e Hs é 9,59 m às 18 UTC de 14/03/2019. Confirmar 31 de 88 instantes com Hs ≥ 2 m. A relação entre a profundidade e as ondas não pode ser inferida directamente destas grelhas com resoluções diferentes.
+
+## WebGIS 5 · Previsão de Sofala e comparação histórica
+
+A previsão espacial consulta 16 posições marítimas fixas da grelha nominal de 0,5°. O navegador pede 72 h de vento e ondas à Open-Meteo e associa os dados em UTC. A janela é actualizada ao entrar e de hora em hora na vista aberta. Em caso de falha, o painel conserva a última consulta ou a cópia empacotada, assinalando data de consulta e validade. O boletim considera até 24 horários desde o instante seleccionado. Os máximos restringem-se aos dados disponíveis no ponto. A aplicação não envia avisos.
+
+A comparação entre WW3 e ERA5 usa exclusivamente os horários coincidentes em 20° S, 35,5° E. WW3 foi arredondado ao centímetro no arquivo regional. São 88 instantes no Idai, 56 no Desmond e 72 no Favio. Diferença média e RMSE calculados sobre WW3 menos ERA5, com correlação linear de Pearson. Estes indicadores comparam produtos, sem qualquer validação independente por bóia.
+
+Na raiz, executar python scripts/sofala.py para actualizar a cópia empacotada e python scripts/compare_hs.py caminho-para-era5.nc para recalcular os pares a partir da série horária swh de 1991–2020. Executar python scripts/portable_outlook.py para criar o HTML autónomo. A consulta actualizada requer ligação à Internet.
