@@ -87,3 +87,16 @@ header .subline{display:none}header b{font-size:12px}
 @media(max-width:600px){#ocean.national #map{height:125vw;max-height:620px}.marineScale{font-size:12px}#outlook #zone{max-width:64%}#outlook #expand{padding:7px}#explorer #fieldLayer{width:100%}#oceanHeading h1{font-size:19px}}
 #ocean.national #map{display:flex;justify-content:center;background:#e7eff2}
 #ocean.national canvas{width:auto;max-width:100%;height:100%;aspect-ratio:600/760}
+#climatePanel{background:white;border:1px solid #d5e2e6;border-radius:12px;margin:14px auto;padding:clamp(10px,3vw,25px);max-width:820px}
+#climatePanel p,#forecastRef{font-size:14px;line-height:1.55}
+#refValues{color:#124960;background:#e6f3f4;padding:12px;border-radius:8px;font-weight:650}
+#refTable{width:100%;border-collapse:collapse;font-size:clamp(12px,3.4vw,15px);font-variant-numeric:tabular-nums}
+#refTable :is(td,th){text-align:right;padding:3px;border-bottom:1px solid #dbe7ea}
+#refTable :is(td,th):first-child{text-align:left}
+#refTable button{font-size:inherit;padding:7px 4px;min-height:38px;background:none;color:#146574;border:0}
+#refTable button[aria-pressed=true]{background:#16445c;color:white}
+#seasonCycle{max-width:620px;margin:auto}
+#seasonCycle svg{width:100%;display:block}
+.climKey{font-size:13px;text-align:center}.climKey i{display:inline-block;width:15px;height:3px;background:#007b80;vertical-align:middle;margin:0 5px 0 13px}.climKey i:nth-child(2){background:#4169a0}.climKey i:last-child{background:#ab5720}
+#climatePanel select,#refJump{max-width:100%;font-size:14px}
+#climatePanel .outHead{flex-wrap:wrap}
