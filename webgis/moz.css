@@ -63,3 +63,27 @@ header .subline{display:none}header b{font-size:12px}
 #rEvent{grid-column:1/-1}#catalogControls{padding:9px}
 #eventMeta{font-size:12px}#regional{height:max(510px,72dvh)}
 }
+#explorer #fieldLegend,#outlook #palette,#ocean .legend{display:block;position:static;background:white;color:#15394f;min-width:0;width:100%;padding:12px 17px;box-sizing:border-box;border-radius:0;pointer-events:auto}
+#outlook #palette{padding:6px 2px;flex:1 0 100%}
+#outlook #hint{font-size:13px}
+.marineScale{font-size:13px;font-variant-numeric:tabular-nums;font-weight:500}
+.scaleHeading{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:11px}
+.scaleHeading>span{font-weight:700;white-space:nowrap;color:#006269}
+.scaleRamp{height:14px;border-radius:4px;position:relative;margin:0 9px}
+.scaleRamp em{position:absolute;top:-4px;height:22px;width:3px;transform:translateX(-50%);background:#09283e;box-shadow:0 0 0 1.5px white;border-radius:4px}
+.scaleValues{position:relative;margin:5px 9px 0;height:19px}
+.scaleValues span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.scaleMissing{display:flex;align-items:center;gap:6px;color:#4a6372;font-size:12px;margin-top:3px}
+.scaleMissing span{width:12px;height:12px;border-radius:2px}
+#oceanHeading{margin-top:14px}#oceanHeading select{font-size:15px;max-width:100%}
+#ocean.national #map{height:clamp(465px,72vh,800px);background:#304559}
+#ocean.national canvas{touch-action:pan-y}
+#ocean.national .zoom{display:none}
+#ocean .time{border-top:1px solid #e0e9ed}
+#ocean #status{font-size:13px}
+#oceanHeading #status{max-width:100%}
+#oceanHeading #status.model{background:#d7eeeb;color:#164c51}
+#fieldMap{border-radius:12px 12px 0 0}
+@media(max-width:600px){#ocean.national #map{height:125vw;max-height:620px}.marineScale{font-size:12px}#outlook #zone{max-width:64%}#outlook #expand{padding:7px}#explorer #fieldLayer{width:100%}#oceanHeading h1{font-size:19px}}
+#ocean.national #map{display:flex;justify-content:center;background:#e7eff2}
+#ocean.national canvas{width:auto;max-width:100%;height:100%;aspect-ratio:600/760}

@@ -2,7 +2,7 @@
 function initOutlook(){
  const el=id=>document.getElementById(id),on=(id,fn)=>el(id).onclick=fn;
  const pts=sofala.points,colour=['#103f67','#125f8a','#087c8a','#119892','#74ceaa','#bde49c','#f2db79','#ffac64','#ec7545','#a83640'];
- let idx=6,mode=0,step=0,record,clock,auto,loaded=0,online=false,running=false;
+ let idx=16,mode=0,step=0,record,clock,auto,loaded=0,online=false,running=false;
  const fmt=n=>Number.isFinite(n)?num(n):'—';
  const loc=([x,y])=>fmt(-y)+'° S · '+fmt(x)+'° E';
  const local=t=>new Date(Date.parse(t+'Z')+7200000).toISOString().slice(0,16).replace('T',' ');

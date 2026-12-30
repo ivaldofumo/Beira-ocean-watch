@@ -3,7 +3,6 @@ async function explorer(){
  const bed=new Int16Array(Uint8Array.from(atob(seabed),s=>s.charCodeAt(0)).buffer);
  let d=window.snapshot,mode=6,index=0,lon=35.5,lat=-20,paths=[],timer,raf,particles=[],seq=0;
  const units=['m/s','m','s','PSU','mg/m³','°C'],range=[[0,1.5],[0,3],[0,12],[29,37],[.05,10],[-3,3]],sources=['Copernicus Marine · corrente total','Copernicus Marine · altura significativa','Copernicus Marine · período Tm02','SMAP · salinidade','NOAA DINEOF · clorofila-a reconstruída','NOAA OISST · anomalia preliminar'];
- const palette=['#172c63','#12538c','#0478a2','#049998','#42c6af','#b0dfad','#f7df79','#fb9d5d','#db5550','#8f274e'];
  let coast,origin='Cópia incluída',busy=false;
  const live=()=>mode>=6,vector=()=>mode===0||mode===8,axis=()=>live()?coast.times:d.times;
  function unpack(a){
@@ -35,7 +34,7 @@ async function explorer(){
    if(!coast||a.at!==coast.at){coast=a;if(live()){stop();index=freshIndex()}}
    origin='Grelha verificada no GitHub'
   }catch{origin='Actualização indisponível · última cópia'}
-  finally{busy=false;e('gridReload').disabled=false;e('gridReload').textContent='Actualizar grelha';
+  finally{if(coast?.coupled)window.useCoast(coast);busy=false;e('gridReload').disabled=false;e('gridReload').textContent='Actualizar grelha';
    if(!coast&&live()){mode=0;index=24;e('fieldLayer').selectedIndex=0;e('pointNote').textContent='Grelha nacional indisponível. Arquivo de Sofala activo.'}
    render();animate()}
  }
@@ -67,14 +66,14 @@ async function explorer(){
  const fmt=v=>v.toFixed(2).replace('.',','),stamp=()=>live()?new Date(Date.parse(coast.times[index])+7200000).toISOString().slice(0,16).replace('T',' ')+' UTC+2':national()?grid().date:d.times[index].slice(0,16).replace('T',' ')+' UTC';
  function render(){
   if(root.hidden||!d||live()&&!coast)return;
-  const [l,h]=range[mode],nat=national();
+  const [l,h]=range[mode],nat=national(),palette=mode===5?anomalyTones:seaTones;
   back.width=map.width=600;back.height=map.height=nat?820:640;
   for(let y=0;y<map.height;y+=2)for(let x=0;x<600;x+=2){
    let [X,Y]=ll(x,y),z=depth(X,Y),s=sample(X,Y),val=Array.isArray(s)?s[0]:s;
    let f=mode===4?Math.log(val/l)/Math.log(h/l):(val-l)/(h-l);
    b.fillStyle=z>=0?(z>300?'#bccfc3':'#dce5d5'):val==null?'#304559':palette[Math.max(0,Math.min(9,Math.floor(f*10)))];b.fillRect(x,y,2,2)
   }
-  b.font='bold 17px sans-serif';b.fillStyle='#14374b';b.textAlign='right';const [bx,by]=xy(34.84,-19.83);b.fillText('Beira',bx-6,by-8);b.beginPath();b.arc(bx,by,4,0,7);b.fill();
+  b.font='bold 17px sans-serif';b.fillStyle='#14374b';if(nat)coastLabels(b,xy);else{b.textAlign='right';const [bx,by]=xy(34.84,-19.83);b.fillText('Beira',bx-6,by-8);b.beginPath();b.arc(bx,by,4,0,7);b.fill()}
   b.textAlign='left';b.fillText(nat?'MOÇAMBIQUE':'SOFALA',20,nat?258:44);
   e('fieldDate').textContent=stamp();e('fieldTime').max=axis().length-1;e('fieldTime').value=index;e('fieldControls').hidden=nat&&!live();e('showStreams').hidden=e('streamNote').hidden=!vector();
   const past=live()&&Date.parse(coast.times[index])+3600000<=Date.now();
@@ -82,12 +81,12 @@ async function explorer(){
   e('gridInfo').hidden=e('gridReload').hidden=!live();
   if(live())e('gridInfo').textContent=origin+' · recolha '+coast.at.slice(0,16).replace('T',' ')+' UTC. '+(Date.now()>Date.parse(coast.times.at(-1))?'Grelha expirada. ':'')+'Último instante '+coast.times.at(-1).slice(0,16).replace('T',' ')+' UTC. 238 pontos · 0,5° · intervalo de 3 h.';
   e('fieldSource').textContent=sources[mode]+(live()?' (CC BY 4.0) · interpolação bilinear na faixa costeira. Sem extrapolação.':nat?' · Célula mais próxima.':' · Interpolação bilinear sem preencher lacunas.')+' Cinzento no mar indica dados ausentes.';
-  e('fieldLegend').innerHTML=l+' <i style="background:linear-gradient(90deg,'+palette.join(',')+')"></i> '+h+' '+units[mode]+(mode===4?' · log':'');
   inspect();paint()
  }
  function inspect(){if(live()&&!coast)return;
   e('fieldLon').value=lon.toFixed(4);e('fieldLat').value=lat.toFixed(4);
   const s=sample(lon,lat),val=Array.isArray(s)?s[0]:s;
+  scaleKey(e('fieldLegend'),['Corrente superficial','Altura significativa','Período médio','Salinidade','Clorofila-a','Anomalia térmica','Altura significativa','Temperatura superficial','Corrente superficial'][mode],units[mode],...range[mode],mode===5?anomalyTones:seaTones,depth(lon,lat)>=0?null:val,mode===4,'#304559');
   e('reading').textContent=depth(lon,lat)>=0?'Terra · ETOPO':val==null?'Sem dados':fmt(val)+' '+units[mode]+(vector()&&val>0?' · para '+Math.round((Math.atan2(s[1],s[2])*180/Math.PI+360)%360)%360+'°':'');
  }
  function paint(){
