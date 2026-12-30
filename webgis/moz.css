@@ -20,3 +20,16 @@ header .subline{font-size:13px;letter-spacing:0;color:#b7dce3}
 body.wideMap{overflow:hidden}
 #atlas [hidden]{display:none!important}
 @media(max-width:620px){header{padding:11px 3%;font-size:13px;letter-spacing:0}header svg{flex:none;width:30px}header .subline{font-size:11px}#aboutBtn{font-size:11px;padding:5px}#outlook #places button{width:12%;font-size:10px;min-height:23px}#places span{font-size:11px}#pointMap.nat{min-height:465px}#outlook .row{flex-wrap:wrap}#outlook #zone,#outlook #expand{font-size:12px}}
+body.fieldView nav{display:none}body.fieldView main{max-width:1250px;padding-top:16px}
+#explorer{margin-top:20px}#explorer h1{margin:0;font-size:26px}#explorer small{color:#096b70;font-weight:700;letter-spacing:1px;font-size:12px}
+.fieldGrid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(335px,1fr);gap:16px;align-items:start}
+#explorer .scene{overflow:hidden;position:relative;padding:0;background:#304559;border-radius:15px}
+#fieldMap{width:100%;height:auto;touch-action:pan-y}
+.fieldTag,#fieldLegend{position:absolute;background:#05273ee8;color:white;border-radius:8px;padding:7px 12px;pointer-events:none;font-size:13px;right:12px;top:12px;font-weight:600}
+#fieldLegend{top:auto;bottom:12px;display:flex;align-items:center;gap:7px}
+#fieldLegend i{width:108px;height:9px;border-radius:8px}
+.fieldSide{padding:20px;font-size:14px;color:#37556a}.fieldSide h2{font-size:27px;margin:4px 0;color:#08344a}.fieldSide p{margin:9px 0 14px}.fieldSide hr{border:0;border-top:1px solid #d9e6ea;margin:18px 0}
+#pointForm{display:flex;align-items:end;gap:8px;margin-bottom:12px}#pointForm input{display:block;width:100%;padding:9px;border-radius:6px;border:1px solid #abc5cc;font-size:15px}#pointForm label{min-width:0}
+#fieldTime{width:100%;accent-color:#057c82;margin:15px 0}
+#pointFetch,#pointForm button,#fieldPlay{background:#076771;color:white}.fieldSide details{margin-bottom:12px}
+@media(max-width:800px){.fieldGrid{grid-template-columns:1fr}.fieldSide{padding:14px}#fieldLegend,.fieldTag{font-size:11px;padding:5px}#explorer .outHead{gap:6px}}

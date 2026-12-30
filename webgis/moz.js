@@ -17,13 +17,13 @@ function mozambique(pts,select,modeChange){
  const q=new URLSearchParams({where:'LAT >= -28 AND LAT <= -9 AND LON >= 30 AND LON <= 45',outFields:'STORMNAME,DTG,LAT,LON,STORMID',returnGeometry:'false',f:'json'});
  const res=await fetch('https://services9.arcgis.com/RHVPKKiFTONKtxq3/arcgis/rest/services/Active_Hurricanes_v1/FeatureServer/1/query?'+q,{signal:AbortSignal.timeout(15000)});
  const data=await res.json();if(!res.ok||data.exceededTransferLimit||!Array.isArray(data.features))throw Error();
- const recent=new Map();
+ window.dispatchEvent(new CustomEvent('stormPositions',{detail:data.features.map(a=>a.attributes)}));const recent=new Map();
  for(const {attributes:a} of data.features){
  if(!Number.isFinite(a.DTG))throw Error();
  const id=a.STORMID||a.STORMNAME;
  if(a.DTG>Date.now()-86400000&&a.DTG<=Date.now()&&a.DTG>(recent.get(id)?.DTG||0))recent.set(id,a)}
  info.textContent='Esri Active Hurricanes · consulta '+new Date().toISOString().slice(0,16).replace('T',' ')+' UTC. '+([...recent.values()].map(a=>a.STORMNAME+' · '+(-a.LAT)+'° S, '+a.LON+'° E · '+new Date(a.DTG).toISOString().slice(0,16).replace('T',' ')+' UTC').join(' / ')||'Sem posições nas últimas 24 h nesta fonte. Isto não exclui actividade ciclónica.');
- }catch{info.textContent='Consulta indisponível. Confirme a situação no boletim oficial.'}
+ }catch{window.dispatchEvent(new CustomEvent('stormPositions',{detail:[]}));info.textContent='Consulta indisponível. Confirme a situação no boletim oficial.'}
  }
  check();setInterval(check,3600000);
  return {stop(){g('flow').replaceChildren()},draw(cells,idx,mode,step){
