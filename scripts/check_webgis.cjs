@@ -37,3 +37,19 @@ for(const site of referenceSites){
  assert.equal(idx===6?'Beira':pts.names[idx-16],site.name)
 }
 console.log('OK · nove referências, 117 resumos e ligação aos pontos de previsão')
+const waveEpisodes=vm.runInNewContext(load('episodes')+'\n;waveEpisodes');
+const synthetic={months:Array.from({length:12},(_,i)=>({p95:i===0?2:1,p99:i===0?3:2}))};
+const stamps=['2026-12-31T21:00','2026-12-31T22:00','2026-12-31T23:00','2027-01-01T00:00','2027-01-01T01:00','2027-01-01T02:00','2027-01-01T04:00'];
+const result=waveEpisodes(stamps,[1,2,1.8,1.8,null,3,4],synthetic,0,7);
+assert.equal(result.valid,6);assert.equal(result.high,5);
+assert.equal(result.events.length,3);assert.equal(result.events[0].peak,1);
+assert.equal(result.events[0].last,2);assert.equal(result.events[0].n99,1);
+assert.equal(waveEpisodes(stamps,[null,NaN,-1,0],synthetic,0,4).valid,1);
+assert.equal(waveEpisodes(stamps,[2,2,2],synthetic,1,2).events[0].first,1);
+for(const s of referenceSites){
+ const idx=pts.points.findIndex(pt=>pt.join(',')===s.point.join(','));
+ const h=pts.data[0][idx].hourly;
+ const res=waveEpisodes(h.time,h.wave_height,s,0,h.time.length);
+ assert.equal(res.high,res.events.reduce((n,r)=>n+1+r.last-r.first,0));
+ console.log(s.name,res.valid,res.high,res.events.length)
+}

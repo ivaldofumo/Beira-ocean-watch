@@ -100,3 +100,13 @@ header .subline{display:none}header b{font-size:12px}
 .climKey{font-size:13px;text-align:center}.climKey i{display:inline-block;width:15px;height:3px;background:#007b80;vertical-align:middle;margin:0 5px 0 13px}.climKey i:nth-child(2){background:#4169a0}.climKey i:last-child{background:#ab5720}
 #climatePanel select,#refJump{max-width:100%;font-size:14px}
 #climatePanel .outHead{flex-wrap:wrap}
+#episodes{background:#fff;border:1px solid #c6d9df;border-radius:12px;margin:0 0 14px;padding:0 14px;font-size:14px;color:#24445a}
+#episodes[open]{padding-bottom:14px}
+#episodeSummary{padding:13px 0;font-weight:700;cursor:pointer;color:#185b64}
+#episodeList{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px;align-items:start}
+#episodeList>div{border:1px solid #d6e3e7;padding:11px;border-radius:9px;display:grid;gap:4px}
+#episodeList span{font-size:13px}
+#episodeList button{text-align:left;color:#153c51;background:#edf6f7;border:0;border-left:4px solid #277883;padding:9px;margin-top:5px;white-space:normal}
+#episodeList button.rare{background:#fff3e4;border-color:#ab5720}
+#episodeList button small{display:block;font-size:12px;margin-top:4px}
+#episodeList button:hover{outline:1px solid #277883}
