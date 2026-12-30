@@ -1,17 +1,54 @@
 async function explorer(){
  const e=id=>document.getElementById(id),root=e('explorer'),map=e('fieldMap'),c=map.getContext('2d'),back=document.createElement('canvas'),b=back.getContext('2d');
  const bed=new Int16Array(Uint8Array.from(atob(seabed),s=>s.charCodeAt(0)).buffer);
- let d=window.snapshot,mode=0,index=24,lon=35.5,lat=-20,paths=[],timer,raf,particles=[],seq=0;
+ let d=window.snapshot,mode=6,index=0,lon=35.5,lat=-20,paths=[],timer,raf,particles=[],seq=0;
  const units=['m/s','m','s','PSU','mg/m³','°C'],range=[[0,1.5],[0,3],[0,12],[29,37],[.05,10],[-3,3]],sources=['Copernicus Marine · corrente total','Copernicus Marine · altura significativa','Copernicus Marine · período Tm02','SMAP · salinidade','NOAA DINEOF · clorofila-a reconstruída','NOAA OISST · anomalia preliminar'];
  const palette=['#172c63','#12538c','#0478a2','#049998','#42c6af','#b0dfad','#f7df79','#fb9d5d','#db5550','#8f274e'];
- const national=()=>mode>=3,grid=()=>national()?[satellite.sss,satellite.chl,satellite.anom][mode-3]:mode?d.wave:d.flow;
+ let coast,origin='Cópia incluída',busy=false;
+ const live=()=>mode>=6,vector=()=>mode===0||mode===8,axis=()=>live()?coast.times:d.times;
+ function unpack(a){
+  if(a.x.length!==23||a.y.length!==34||a.x.some((x,i)=>x!==33+i/2)||a.y.some((y,i)=>y!==-27+i/2)||a.times.length!==24||a.points.length!==238||!Number.isFinite(Date.parse(a.at))||Math.abs(Date.parse(a.times[0])-Date.parse(a.at))>3600000||Date.parse(a.at)>Date.now()+3600000)throw Error();
+  const seen=new Set();
+  for(const r of a.points){
+   if(!Number.isInteger(r[0])||r[0]<0||r[0]>=782||seen.has(r[0])||r.length!==7||r.slice(3).some(ar=>ar.length!==24||ar.some(v=>v!==null&&!Number.isFinite(v))))throw Error();
+   seen.add(r[0])
+  }
+  for(const name of ['hs','sst','u','v'])a[name]=a.times.map((t,i)=>{
+   if(!Number.isFinite(Date.parse(t))||i&&Date.parse(t)-Date.parse(a.times[i-1])!==10800000)throw Error();
+   const row=Array(782).fill(null);
+   for(const [n,x,y,h,temp,speed,dir] of a.points){
+    if(name==='hs'||name==='sst'){let v=(name==='hs'?h:temp)[i];if(v!=null)row[n]=v*10}
+    else if(speed[i]!=null&&dir[i]!=null)row[n]=speed[i]*Math[name==='u'?'sin':'cos'](dir[i]*Math.PI/180)
+   }
+   if(row.filter(Number.isFinite).length<179)throw Error();return row
+  });
+  return a
+ }
+ function freshIndex(){return Math.max(0,Math.min(23,Math.ceil((Date.now()-Date.parse(coast.times[0])-3599999)/10800000)))}
+ if(window.coastal){coast=unpack(window.coastal);index=freshIndex()}
+ async function renewGrid(){
+  if(busy)return;busy=true;e('gridReload').disabled=true;e('gridReload').textContent='A verificar…';
+  try{
+   const r=await fetch('https://raw.githubusercontent.com/ivaldofumo/Beira-ocean-watch/main/avaliacao-sumativa/data/latest/national.json',{cache:'no-store',signal:AbortSignal.timeout(18000)});
+   if(!r.ok)throw Error();const a=unpack(await r.json());
+   if(coast&&Date.parse(a.at)<Date.parse(coast.at))throw Error();
+   if(!coast||a.at!==coast.at){coast=a;if(live()){stop();index=freshIndex()}}
+   origin='Grelha verificada no GitHub'
+  }catch{origin='Actualização indisponível · última cópia'}
+  finally{busy=false;e('gridReload').disabled=false;e('gridReload').textContent='Actualizar grelha';
+   if(!coast&&live()){mode=0;index=24;e('fieldLayer').selectedIndex=0;e('pointNote').textContent='Grelha nacional indisponível. Arquivo de Sofala activo.'}
+   render();animate()}
+ }
+ e('gridReload').onclick=renewGrid;
+ const national=()=>mode>=3,grid=()=>live()?coast:national()?[satellite.sss,satellite.chl,satellite.anom][mode-3]:mode?d.wave:d.flow;
+ units.push('m','°C','m/s');range.push([0,4],[20,32],[0,2]);sources.push('Open-Meteo Marine · altura significativa','Open-Meteo Marine · temperatura superficial','Open-Meteo Marine · corrente superficial');
  const frame=()=>national()?[30,44,-10,-28]:[34.5,36.5,-19,-21];
  const xy=(x,y)=>{let [w,r,n,s]=frame();return [(x-w)*map.width/(r-w),(y-n)*map.height/(s-n)]};
  const ll=(x,y)=>{let [w,r,n,s]=frame();return [w+x/map.width*(r-w),n+y/map.height*(s-n)]};
  const depth=(x,y)=>bed[Math.floor((x-30)*20)+420*Math.min(379,Math.floor((-9-y)*20))];
  function sample(x,y){
   const g=grid(),w=g.x.length,h=g.y.length,i=(x-g.x[0])*(w-1)/(g.x[w-1]-g.x[0]),j=(y-g.y[0])*(h-1)/(g.y[h-1]-g.y[0]);
-  if(national())return Math.round(i)<0||Math.round(i)>=w||Math.round(j)<0||Math.round(j)>=h?null:g.values[Math.round(j)*w+Math.round(i)];
+  if(national()&&!live())return Math.round(i)<0||Math.round(i)>=w||Math.round(j)<0||Math.round(j)>=h?null:g.values[Math.round(j)*w+Math.round(i)];
   if(i<-.0003||i>w-1+.0003||j<0||j>h-1)return null;
   const a=Math.min(w-2,Math.max(0,Math.floor(i))),f=Math.min(h-2,Math.floor(j)),p=f*w+a,u=Math.min(1,Math.max(0,i-a)),v=j-f;
   function interp(arr){
@@ -20,12 +57,16 @@ async function explorer(){
     if(wt<1e-6)continue;if(arr[k]==null)return null;z+=arr[k]*wt
    }return z/1000
   }
+  if(live()){
+   if(mode!==8)return interp(g[mode===6?'hs':'sst'][index]);
+   const u=interp(g.u[index]),v=interp(g.v[index]);return u==null||v==null?null:[Math.hypot(u,v),u,v]
+  }
   if(mode)return interp(g[mode===1?'VHM0':'VTM02'][index]);
   let U=interp(g.utotal[index]),V=interp(g.vtotal[index]);return U==null||V==null?null:[Math.hypot(U,V),U,V];
  }
- const fmt=v=>v.toFixed(2).replace('.',','),stamp=()=>national()?grid().date:d.times[index].slice(0,16).replace('T',' ')+' UTC';
+ const fmt=v=>v.toFixed(2).replace('.',','),stamp=()=>live()?new Date(Date.parse(coast.times[index])+7200000).toISOString().slice(0,16).replace('T',' ')+' UTC+2':national()?grid().date:d.times[index].slice(0,16).replace('T',' ')+' UTC';
  function render(){
-  if(root.hidden||!d)return;
+  if(root.hidden||!d||live()&&!coast)return;
   const [l,h]=range[mode],nat=national();
   back.width=map.width=600;back.height=map.height=nat?820:640;
   for(let y=0;y<map.height;y+=2)for(let x=0;x<600;x+=2){
@@ -35,24 +76,28 @@ async function explorer(){
   }
   b.font='bold 17px sans-serif';b.fillStyle='#14374b';b.textAlign='right';const [bx,by]=xy(34.84,-19.83);b.fillText('Beira',bx-6,by-8);b.beginPath();b.arc(bx,by,4,0,7);b.fill();
   b.textAlign='left';b.fillText(nat?'MOÇAMBIQUE':'SOFALA',20,nat?258:44);
-  e('fieldDate').textContent=stamp();e('fieldTime').value=index;e('fieldTime').max=d.times.length-1;e('fieldControls').hidden=nat;e('showStreams').hidden=mode!==0;
-  e('fieldSource').textContent=sources[mode]+(nat?' · Célula mais próxima.':' · Interpolação bilinear sem preencher lacunas.')+' Cinzento no mar indica dados ausentes.';
+  e('fieldDate').textContent=stamp();e('fieldTime').max=axis().length-1;e('fieldTime').value=index;e('fieldControls').hidden=nat&&!live();e('showStreams').hidden=e('streamNote').hidden=!vector();
+  const past=live()&&Date.parse(coast.times[index])+3600000<=Date.now();
+  e('fieldKind').textContent=live()?(past?'HORÁRIO PASSADO':'PREVISÃO COSTEIRA'):'ARQUIVO OCEANOGRÁFICO';
+  e('gridInfo').hidden=e('gridReload').hidden=!live();
+  if(live())e('gridInfo').textContent=origin+' · recolha '+coast.at.slice(0,16).replace('T',' ')+' UTC. '+(Date.now()>Date.parse(coast.times.at(-1))?'Grelha expirada. ':'')+'Último instante '+coast.times.at(-1).slice(0,16).replace('T',' ')+' UTC. 238 pontos · 0,5° · intervalo de 3 h.';
+  e('fieldSource').textContent=sources[mode]+(live()?' (CC BY 4.0) · interpolação bilinear na faixa costeira. Sem extrapolação.':nat?' · Célula mais próxima.':' · Interpolação bilinear sem preencher lacunas.')+' Cinzento no mar indica dados ausentes.';
   e('fieldLegend').innerHTML=l+' <i style="background:linear-gradient(90deg,'+palette.join(',')+')"></i> '+h+' '+units[mode]+(mode===4?' · log':'');
   inspect();paint()
  }
- function inspect(){
+ function inspect(){if(live()&&!coast)return;
   e('fieldLon').value=lon.toFixed(4);e('fieldLat').value=lat.toFixed(4);
   const s=sample(lon,lat),val=Array.isArray(s)?s[0]:s;
-  e('reading').textContent=depth(lon,lat)>=0?'Terra · ETOPO':val==null?'Sem dados':fmt(val)+' '+units[mode]+(!mode&&val>0?' · para '+Math.round((Math.atan2(s[1],s[2])*180/Math.PI+360)%360)%360+'°':'');
+  e('reading').textContent=depth(lon,lat)>=0?'Terra · ETOPO':val==null?'Sem dados':fmt(val)+' '+units[mode]+(vector()&&val>0?' · para '+Math.round((Math.atan2(s[1],s[2])*180/Math.PI+360)%360)%360+'°':'');
  }
  function paint(){
-  if(root.hidden||!d)return;
+  if(root.hidden||!d||live()&&!coast)return;
   c.drawImage(back,0,0);
-  if(mode===0&&e('streams').checked){
+  if(vector()&&e('streams').checked){
    c.lineWidth=1.4;c.strokeStyle='#ffffffc9';c.beginPath();
    for(const p of particles){
     let [x,y]=ll(p.x,p.y),s=sample(x,y);
-    if(!s||depth(x,y)>=0||--p.life<=0){p.x=Math.random()*600;p.y=Math.random()*640;p.life=25+Math.random()*65;continue}
+    if(!s||depth(x,y)>=0||--p.life<=0){p.x=Math.random()*600;p.y=Math.random()*map.height;p.life=25+Math.random()*65;continue}
     c.moveTo(p.x,p.y);p.x+=s[1]*2;p.y-=s[2]*2;c.lineTo(p.x+s[1]*5,p.y-s[2]*5)
    }c.stroke()
   }
@@ -64,7 +109,7 @@ async function explorer(){
   let [x,y]=xy(lon,lat);c.beginPath();c.arc(x,y,8,0,7);c.strokeStyle='#062544';c.lineWidth=6;c.stroke();c.strokeStyle='white';c.lineWidth=3;c.stroke()
  }
  function animate(){
-  cancelAnimationFrame(raf);if(root.hidden||mode||!e('streams').checked)return;
+  cancelAnimationFrame(raf);if(root.hidden||!vector()||live()&&!coast||!e('streams').checked)return;
   let then=0;function loop(t){if(t-then>35){paint();then=t}raf=requestAnimationFrame(loop)}raf=requestAnimationFrame(loop)
  }
  particles=Array.from({length:1100},()=>({x:0,y:0,life:0}));
@@ -77,8 +122,8 @@ async function explorer(){
  e('pointForm').onsubmit=ev=>{ev.preventDefault();pick(+e('fieldLon').value,+e('fieldLat').value)};
  function stop(){clearInterval(timer);timer=null;e('fieldPlay').textContent='Animar datas'}
  e('fieldTime').oninput=ev=>{stop();index=+ev.target.value;render()};
- e('fieldPlay').onclick=()=>{if(timer)return stop();e('fieldPlay').textContent='Pausar';timer=setInterval(()=>{index=(index+1)%d.times.length;render()},950)};
- e('fieldLayer').onchange=ev=>{stop();mode=ev.target.selectedIndex;if(!national()&&(lon<34.5||lon>36.5||lat< -21||lat> -19))pick(35.5,-20);render();animate()};
+ e('fieldPlay').onclick=()=>{if(timer)return stop();e('fieldPlay').textContent='Pausar';timer=setInterval(()=>{index=(index+1)%axis().length;render()},950)};
+ e('fieldLayer').onchange=ev=>{stop();const prev=live();mode=ev.target.selectedIndex;if(live()&&!coast){mode=0;ev.target.selectedIndex=0;renewGrid()}if(prev!==live())index=live()?freshIndex():24;if(!national()&&(lon<34.5||lon>36.5||lat< -21||lat> -19))pick(35.5,-20);render();animate()};
  e('pointFetch').onclick=async()=>{
   const token=++seq,out=e('pointNote');out.textContent='A consultar Open-Meteo…';
   try{
@@ -105,5 +150,6 @@ async function explorer(){
    document.querySelectorAll('.tabs button').forEach(a=>a.setAttribute('aria-pressed',a===btn));render()
   }animate()
  },true);
+ renewGrid();setInterval(renewGrid,3600000);
  if(!d){try{d=await (await fetch('archive.json')).json();render()}catch{e('fieldDate').textContent='Arquivo indisponível'}}
 }
