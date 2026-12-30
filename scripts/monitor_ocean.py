@@ -2,7 +2,7 @@
 from pathlib import Path
 from datetime import datetime, timezone, timedelta
 import json, gzip, urllib.request, re, os, time
-import netCDF4
+
 root=Path('avaliacao-sumativa/data/latest')
 out=root/'monitor'
 now=datetime.now(timezone.utc)
@@ -16,14 +16,33 @@ def save(path,payload):
 def archive():
     data=json.loads((root/'national.json').read_text())
     at=datetime.fromisoformat(data['at'])
+    if at.tzinfo is None:raise ValueError('missing UTC offset')
+    at=at.astimezone(timezone.utc)
     assert len(data['points'])==238 and len(data['times'])==56 and at<=now
     key=at.strftime('%Y%m%dT%H%M%SZ')
+    times=[datetime.fromisoformat(t) for t in data['times']]
+    if abs((times[0]-at).total_seconds())>3600 or any(b-a!=timedelta(hours=3) for a,b in zip(times,times[1:])):
+        raise ValueError('invalid time axis')
+    if len(set(tuple(p[1:3]) for p in data['points']))!=238:raise ValueError('duplicate coordinates')
+    bins=[[0,0] for _ in range(7)]
+    for p in data['points']:
+        if len(p[3])!=56:raise ValueError('invalid Hs series')
+        for t,h in zip(times,p[3]):
+            if h is not None and not 0<=h<2500:raise ValueError('invalid Hs')
+            lead=(t-at).total_seconds()/3600
+            if 0<lead<=168:
+                b=bins[int((lead-1e-9)//24)]
+                b[0]+=int(h is not None)
+                b[1]+=1
+    if any(n<.75*m or not m for n,m in bins):raise ValueError('low Hs coverage')
     dest=out/'forecasts'/(key+'.json')
     if not dest.exists():save(dest,data)
     index=sorted((p.stem for p in dest.parent.glob('*.json')),reverse=True)
     save(out/'index.json',index)
+    save(out/'coverage.json',dict(at=at.isoformat(),valid_expected=bins))
     return len(index)
 def argo():
+    import netCDF4
     latest={}
     limit=(now-timedelta(days=30)).strftime('%Y%m%d%H%M%S')
     upper=now.strftime('%Y%m%d%H%M%S')
@@ -52,27 +71,66 @@ def argo():
     if not result:raise ValueError('no profiles')
     save(out/'argo.json',dict(at=now.isoformat(),profiles=result,candidates=len(latest)))
     return len(result)
+def parse_drift(line):
+    f=line.split()
+    if len(f)<7 or not f[0].isdigit():return
+    try:
+        if len(f[4])==4:
+            hour,minute=divmod(int(f[4]),100)
+            i=5
+        else:
+            hour,minute=map(int,f[4:6])
+            i=6
+        stamp=datetime(*map(int,f[1:4]),hour,minute,tzinfo=timezone.utc)
+        y,x=map(float,f[i:i+2])
+        if -90<=y<=90 and -180<=x<=180:return f[0],stamp,x,y
+    except (ValueError,OverflowError):return
+
 def drift():
     rows={}
+    received=parsed=0
     for hour in range(0,24,3):
         try:lines=fetch('https://www.ndbc.noaa.gov/data/hourly2/hour_%02d.drift'%hour).decode().splitlines()
-        except OSError:continue
+        except (OSError,UnicodeError):continue
+        received+=1
         for line in lines:
-            f=line.split()
-            if len(f)<8 or not f[0].isdigit():continue
-            try:
-                offset=1 if len(f[1])==4 and f[1].startswith("20") else 3
-                y,x=map(float,f[6:8] if offset==1 else f[1:3])
-                stamp=datetime(*map(int,f[offset:offset+5]),tzinfo=timezone.utc)
-            except (ValueError,OverflowError):continue
+            rec=parse_drift(line)
+            if not rec:continue
+            parsed+=1
+            station,stamp,x,y=rec
             if -26<y<-11 and 35<x<43 and now-timedelta(hours=48)<=stamp<=now:
-                rows[(f[0],stamp.isoformat())]=[f[0],stamp.isoformat(),x,y]
-    if not rows:raise ValueError('no regional NDBC positions')
-    save(out/'drift.json',dict(at=now.isoformat(),positions=list(rows.values())))
-    return len(rows)
+                rows[(station,stamp.isoformat())]=[station,stamp.isoformat(),x,y]
+    print('NDBC',received,parsed,len(rows))
+    if not received:raise ValueError('fonte indisponível')
+    if not parsed:raise ValueError('sem linhas interpretáveis')
+    if rows:save(out/'drift.json',dict(at=now.isoformat(),positions=sorted(rows.values())))
+    return f'{len(rows)} posições regionais recentes, {received}/8 ficheiros lidos, {parsed} registos globais interpretados'
+
+def report(states):
+    lines=['# Mozambique Ocean Watch · Controlo de dados','',now.strftime('Verificação em %d/%m/%Y às %H:%M UTC'),'']
+    for name,value in states.items():lines.append(f'- **{name}** — {value}')
+    if 'archive' in states and not states['archive'].startswith('Erro'):
+        c=json.loads((out/'coverage.json').read_text())
+        at=datetime.fromisoformat(c['at'])
+        lines+=['',at.strftime('Previsão recolhida em %d/%m/%Y às %H:%M UTC.'),'']
+        if now-at>timedelta(hours=30):
+            lines+=['**Atenção. Recolha com mais de 30 horas.**','']
+            print('::warning::Recolha com mais de 30 horas')
+        lines+=['| Dia após recolha | Hs disponíveis | Total previsto | Cobertura |','|---|---:|---:|---:|']
+        for i,(n,m) in enumerate(c['valid_expected'],1):
+            lines.append(f'| {i} | {n} | {m} | {100*n/m:.1f}% |')
+        lines+=['','Cada valor corresponde a um ponto e instante futuro. A cobertura mede disponibilidade, não precisão. A antecedência é relativa à recolha. O dia 7 pode ser incompleto.']
+    out.mkdir(parents=True,exist_ok=True)
+    (out/'README.md').write_text('\n'.join(lines)+'\n')
 if __name__=='__main__':
+    states={}
     for run in (archive,argo,drift):
-        try:print(run.__name__,run(),flush=True)
+        try:
+            value=run()
+            states[run.__name__]=str(value)+{archive:' recolhas arquivadas',argo:' perfis nos últimos 30 dias',drift:''}[run]
         except Exception as e:
+            states[run.__name__]='Erro de recolha · '+type(e).__name__
             print('::warning::'+run.__name__+' '+str(e),flush=True)
-            if run==archive:raise
+    report(states)
+    print(states)
+    if states['archive'].startswith('Erro'):raise RuntimeError('archive')
