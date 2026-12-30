@@ -6,7 +6,7 @@ function initRegional(){
   const bytes=Uint8Array.from(atob(s),ch=>ch.charCodeAt(0)),v=new DataView(bytes.buffer);
   return Array.from({length:bytes.length/2},(_,j)=>signed?v.getInt16(j*2,true):v.getUint16(j*2,true));
  };
- const bed=unpack(seabed,true),events={IDAI:idaiSea,FAVIO:favioSea,DESMOND:desmondSea,FREDDY:null,ELOISE:null,CHALANE:null};
+ const bed=unpack(seabed,true);
  const water=['#061c38','#09345d','#0d5581','#137da1','#24a1ac','#72c4bd','#bce1cc'];
  const sea=['#17396e','#2467a4','#068eaf','#10b0ae','#65c6a3','#bbd97d','#f8d55f','#fb9c47','#e55a40','#b82d50','#76174a'];
  const bound=(v,a,b)=>Math.max(a,Math.min(v,b)),fmt=(v,d=2)=>v==null?'—':num(v,d);
@@ -101,15 +101,39 @@ function initRegional(){
  function stop(){clearInterval(playing);playing=null;q('rPlay').textContent='▶'}
  function move(n){step=(n+times.length)%times.length;render()}
  function choose(){
-  stop();name=q('rEvent').value;track=regionalTracks[name];const data=events[name];
+  stop();const item=canalCatalog.find(r=>r.sid===q('rEvent').value);
+  if(!item)return;
+  name=item.name==='UNNAMED'?'SEM NOME':item.name;track=item.path;const data=wavesFor(item);
+  q('chosenStorm').textContent=name+' · '+item.date.slice(0,4);
+  q('eventMeta').textContent=item.sid+' · Entrada '+item.date+' · Vento máximo '+(item.wind==null?'indisponível':item.wind+' kt')+(item.provisional?' · Provisório':'')+(data?' · Ondas e trajectória':' · Trajectória e relevo');
   times=data?Object.keys(data).sort():track.map(p=>p[0]);frames=data?times.map(t=>unpack(data[t])):[];
   q('rMode').disabled=!data;q('rMode').value=data?'split':'bed';
   q('rStep').max=times.length-1;
   const focus={IDAI:'2019-03-14 18:00',DESMOND:'2019-01-21 12:00',FAVIO:'2007-02-22 06:00'};
   move(data?times.indexOf(focus[name]):Math.floor(times.length/2));
  }
- Object.keys(events).forEach(k=>q('rEvent').add(new Option(k[0]+k.slice(1).toLowerCase()+' · '+regionalTracks[k][0][0].slice(0,4),k)));
- q('rEvent').onchange=choose;q('rMode').onchange=render;q('rStep').oninput=e=>move(+e.target.value);
+
+ function wavesFor(r){return ({'2019063S18038':idaiSea,'2007043S11071':favioSea,'2019018S24033':desmondSea})[r.sid]}
+ let results=[],last='2019063S18038';
+ for(const yr of new Set(canalCatalog.map(r=>r.date.slice(0,4))))q('seasonYear').add(new Option(yr,yr));
+ function filter(){
+  stop();const term=q('findStorm').value.trim().toUpperCase(),year=q('seasonYear').value,band=q('windBand').value;
+  results=canalCatalog.filter(r=>[r.name,r.sid,r.name==='UNNAMED'?'SEM NOME':''].join(' ').includes(term)&&r.date.startsWith(year)&&(!band||band===(r.wind==null?'na':r.wind<34?'low':r.wind<64?'mid':'high')));
+  q('rEvent').replaceChildren(...results.map(r=>new Option((r.name==='UNNAMED'?'Sem nome':r.name)+' · '+r.date,r.sid)));
+  q('matchCount').textContent=results.length+' de '+canalCatalog.length;
+  q('csvList').disabled=q('rEvent').disabled=!results.length;
+  if(!results.length){root.hidden=true;q('eventMeta').textContent='Sem resultados. Altere os filtros ou escolha Limpar.';return}
+  if(results.some(r=>r.sid===last))q('rEvent').value=last;
+  if(q('eventView').value==='catalog'&&!q('eventsHub').hidden)root.hidden=false;
+  choose()
+ }
+ q('findStorm').oninput=q('seasonYear').onchange=q('windBand').onchange=filter;
+ function reset(){for(const key of ['findStorm','seasonYear','windBand'])q(key).value='';filter()}
+ on('resetStorm',reset);
+ on('csvList',()=>saveCsv(['sid,name,first_tropical_position_utc_date,max_wmo_kt,provisional',...results.map(r=>[r.sid,r.name,r.date,r.wind,r.provisional].join(','))].join('\n'),'canal-ibtracs.csv'));
+ window.openStorm=sid=>{last=sid;reset()};
+ filter();
+ q('rEvent').onchange=()=>{last=q('rEvent').value;choose()};q('rMode').onchange=render;q('rStep').oninput=e=>move(+e.target.value);
  q('splitPos').oninput=q('rTrack').onchange=paint;
  on('rPrev',()=>move(step-1));on('rNext',()=>move(step+1));
  on('rPlay',()=>{if(playing)return stop();playing=setInterval(()=>move(step+1),480);q('rPlay').textContent='Ⅱ'});
@@ -177,9 +201,9 @@ function initRegional(){
   for(const id of ['oceanTab','stormTab','idaiTab'])q(id).setAttribute('aria-pressed','false');
   paint()
  }
- on('channelTab',()=>atRegion(true));
+ on('channelTab',()=>{atRegion(true);if(!results.length)root.hidden=true});
  for(const id of ['fieldTab','forecastTab','oceanTab','stormTab','idaiTab'])q(id).addEventListener('click',()=>atRegion(false),true);
  if(innerWidth<=820)root.classList.add('folded');
  new ResizeObserver(paint).observe(map);
- choose();atRegion(true);
+ atRegion(false);
 }

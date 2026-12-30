@@ -85,7 +85,7 @@ function select(x,y){
 }
 function start(){
  for(const b of document.querySelectorAll('[data-k="5"],[data-k="6"]')) b.disabled=!data.met;
- initViews();
+ initViews();document.getElementById('stormTab').disabled=false;document.getElementById('oceanTab').disabled=false;
  $('#slider').max=data.times.length-1;
  $('#slider').oninput=e=>move(+e.target.value);
  $('#prev').onclick=()=>move(t-1);$('#next').onclick=()=>move(t+1);
@@ -119,7 +119,7 @@ function start(){
 }
 async function load(){
  let archive=true;
- if(location.protocol.startsWith('http'))try{
+ if(!window.snapshot&&location.protocol.startsWith('http'))try{
   const res=await fetch('../avaliacao-sumativa/data/latest/grid.json',{cache:'no-store',signal:AbortSignal.timeout(7000)});
   if(!res.ok)throw Error(res.status);
   const d=await res.json();

@@ -85,3 +85,11 @@ A rotina existente das 14h30 UTC chama scripts/national.py após o sucesso dos p
 Fonte Open-Meteo Marine, CC BY 4.0, https://open-meteo.com/en/docs/marine-weather-api. Cada paralelo de 27° S a 10,5° S contém os primeiros sete pontos classificados como mar pelo ETOPO a partir de 33° E, com passo de 0,5°. A cobertura é uma faixa aproximada, sem delimitação da ZEE. De 72 horários solicitados conservam-se 24 instantes a cada três horas. A data de recolha não é a inicialização do modelo. Cada linha de points contém índice nominal, longitude e latitude devolvidas, altura em cm, temperatura em centésimos de grau Celsius, corrente em mm/s e direcção para onde flui em graus. O mapa interpola na grelha nominal. Divergências entre células dos produtos e pontos pedidos limitam a precisão perto de terra.
 
 A interface consulta o ficheiro público na abertura e a cada hora. A versão autónoma inclui uma cópia de reserva. A consulta por ponto usa uma chamada independente. Os valores de arquivo e as camadas de satélite conservam datas próprias.
+
+## WebGIS 9 · Sistemas tropicais e eventos extremos
+
+O menu reúne Mapa dinâmico, Previsão costeira, Sistemas e extremos e Oceano–Atmosfera. Em Sistemas e extremos, use o selector para alternar entre catálogo, actividade recente, comparação de ondas, estudo do Idai e passagens junto à Beira.
+
+Para reconstruir o catálogo execute `python scripts/canal_catalog.py ibtracs.SI.list.v04r01.csv` a partir da raiz com o [CSV NOAA IBTrACS SI v04r01](https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.SI.list.v04r01.csv). O ficheiro consultado termina em 16/12/2026. Este recorte histórico é estático. Uma actualização da fonte pode rever trajectórias provisórias.
+
+A selecção desde 1980 inclui 127 identificadores únicos, três provisórios e nove sem nome. Cada sistema tem pelo menos uma posição de natureza tropical (TS) no rectângulo 10–27° S, 32–45° E. A área inclui terra e águas adjacentes e não equivale à delimitação exacta do Canal. Excluem-se ramificações. Data e máximo de vento WMO referem-se às posições tropicais nesse rectângulo. O mapa representa o trajecto mais amplo em 9–28° S e 30–51° E. A comparação de ondas limita-se aos casos Idai, Desmond e Favio. O recorte de 1991–2020 em torno da Beira mantém o critério próprio de 200 km.
