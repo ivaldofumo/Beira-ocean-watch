@@ -1,6 +1,6 @@
 const fs=require('node:fs'),assert=require('node:assert/strict'),vm=require('node:vm');
 const load=name=>fs.readFileSync('webgis/'+name+'.js','utf8');
-const {checkNational,gridAge,pairScores,canalCatalog,waveClimate,comparison}=vm.runInNewContext(['quality','catalog','climate','comparison'].map(load).join('\n')+'\n;({checkNational,gridAge,pairScores,canalCatalog,waveClimate,comparison})');
+const {checkNational,gridAge,pairScores,referenceSites,canalCatalog,waveClimate,comparison}=vm.runInNewContext(['climate','coastClimate','quality','catalog','comparison'].map(load).join('\n')+'\n;({checkNational,gridAge,pairScores,referenceSites,canalCatalog,waveClimate,comparison})');
 const data=require('../avaliacao-sumativa/data/latest/national.json');
 assert.equal(checkNational(data).length,9);
 for(const corrupt of [a=>a.coupled.pop(),a=>a.points[1][3][0]=-1,a=>a.coupled[2][5][3]=361,a=>a.coupled[1][0]+=1,a=>a.coupled.slice(0,60).forEach(r=>r[4][1]=null)]){
@@ -21,3 +21,19 @@ for(const d of Object.values(comparison)){
  assert.ok(Math.abs(s.si-100*Math.sqrt(d.rmse**2-d.bias**2)*b.length/b.reduce((n,v)=>n+v,0))<1e-5)
 }
 console.log('OK · grelha, datas, climatologia, catálogo e métricas')
+assert.equal(referenceSites.length,9);
+assert.equal(new Set(referenceSites.map(r=>r.grid.join(','))).size,9);
+const pts=vm.runInNewContext(load('sofala')+'\n;sofala');
+for(const site of referenceSites){
+ const [x,y]=site.grid;
+ assert.ok(data.points.some(p=>p[0]===(y+27)*46+2*(x-33)));
+ assert.equal(site.annual.n,262992);
+ assert.equal(site.months.length,12);
+ assert.equal(site.months.reduce((a,r)=>a+r.n,0),site.annual.n);
+ assert.ok(Math.abs(site.months.reduce((a,r)=>a+r.mean*r.n,0)/site.annual.n-site.annual.mean)<1e-8);
+ for(const r of [site.annual,...site.months])assert.ok(r.mean>0&&r.p95<=r.p99&&r.p99<=r.peak);
+ const idx=pts.points.findIndex(pt=>pt.join(',')===site.point.join(','));
+ assert.ok(idx>=0);
+ assert.equal(idx===6?'Beira':pts.names[idx-16],site.name)
+}
+console.log('OK · nove referências, 117 resumos e ligação aos pontos de previsão')

@@ -6,7 +6,7 @@ function modules(){
  function sync(tab,kind){
   const events=tab==='channelTab';
   for(const b of all)b.setAttribute('aria-pressed',b.id===tab);
-  g('eventsHub').hidden=!events;
+  g('eventsHub').hidden=!events;g('climatePanel').hidden=!events||kind!=='climate';
   g('oceanHeading').hidden=tab!=='oceanTab';
   g('catalogControls').hidden=!events||kind!=='catalog';
   g('analysisSea').hidden=!events||kind!=='waves';
@@ -26,6 +26,11 @@ function modules(){
   sync(b.id,view.value)
  });
  view.onchange=()=>open(view.value);
+ window.showClimate=(site,month=12)=>{
+  open('climate');g('refSite').value=site.name;g('refMonth').value=month;dispatch('refSite');
+  g('eventsHub').scrollIntoView({block:'start'})
+ };
+ g('fromCases').onclick=()=>window.showClimate(referenceSites.find(s=>s.name==='Beira'));
  const recent=()=>g('activeText').textContent=g('liveTC').textContent;
  recent();new MutationObserver(recent).observe(g('liveTC'),{childList:true});
  g('showPositions').onclick=()=>{g('fieldTab').click();g('fieldLayer').selectedIndex=6;dispatch('fieldLayer')};

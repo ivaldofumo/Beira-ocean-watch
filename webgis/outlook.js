@@ -67,6 +67,11 @@ function initOutlook(){
   el('fresh').className=online&&!expired?'':'warn';
   el('valid').textContent=(archive?'Arquivo · ':'')+local(times[step]);
   el('whenSea').max=times.length-1;el('whenSea').value=step;el('offset').textContent=(step+1)+' / '+times.length;
+  const site=referenceSites.find(s=>s.point.every((v,j)=>v===pts[idx][j]));
+  const utc=times[step]+'Z';
+  localClimate('forecastRef',...pts[idx],vars[0][step],utc,site);
+  el('openRef').hidden=!site;
+  el('openRef').onclick=()=>window.showClimate(site,new Date(utc).getUTCMonth());
   el('whereSea').textContent=(idx>=16?sofala.names[idx-16]+' · ':'')+loc(pts[idx]);
   el('waveNow').textContent=fmt(vars[0][step])+' m';el('windNow').textContent=fmt(vars[1][step])+' m/s';
   el('realGrid').textContent='Células devolvidas · Ondas '+loc(coords)+' · Vento '+loc(coords.slice(2));

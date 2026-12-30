@@ -84,6 +84,8 @@ async function explorer(){
   inspect();paint()
  }
  function inspect(){if(live()&&!coast)return;
+  e('refJump').hidden=mode!==6;
+  e('refJump').value=referenceSites.find(s=>s.grid[0]===lon&&s.grid[1]===lat)?.name||'';
   e('fieldLon').value=lon.toFixed(4);e('fieldLat').value=lat.toFixed(4);
   const s=sample(lon,lat),val=Array.isArray(s)?s[0]:s;
   scaleKey(e('fieldLegend'),['Corrente superficial','Altura significativa','Período médio','Salinidade','Clorofila-a','Anomalia térmica','Altura significativa','Temperatura superficial','Corrente superficial'][mode],units[mode],...range[mode],mode===5?anomalyTones:seaTones,depth(lon,lat)>=0?null:val,mode===4,'#304559');
@@ -118,6 +120,9 @@ async function explorer(){
   const [w,r,n,s]=frame();if(x<w||x>r||y>n||y<s){e('pointNote').textContent='Fora do mapa. Longitude '+w+' a '+r+' e latitude '+s+' a '+n+'.';return}
   lon=x;lat=y;seq++;e('pointNote').textContent='';e('pointFetch').disabled=depth(x,y)>=0;inspect();paint()
  }
+ e('refJump').add(new Option('Escolher ponto ERA5',''));
+ for(const site of referenceSites)e('refJump').add(new Option(site.name,site.name));
+ e('refJump').onchange=()=>{const site=referenceSites.find(s=>s.name===e('refJump').value);if(site)pick(...site.grid)};
  map.onclick=event=>{const r=map.getBoundingClientRect();pick(...ll((event.clientX-r.left)*600/r.width,(event.clientY-r.top)*map.height/r.height))};
  e('pointForm').onsubmit=ev=>{ev.preventDefault();pick(+e('fieldLon').value,+e('fieldLat').value)};
  function stop(){clearInterval(timer);timer=null;e('fieldPlay').textContent='Animar datas'}
