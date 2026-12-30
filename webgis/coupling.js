@@ -32,7 +32,7 @@ function initCoupling(){
   if(bank&&(!data.cells&&$('#domain').options[0].dataset.waiting||$('#domain').value==='coast')){delete $('#domain').options[0].dataset.waiting;$('#domain').value='coast';switchArea()}
  };
  $('#domain').onchange=switchArea;
- window.useCoast(window.coastal);
+ 
  function setup(){
   bank=data;bankStatus=$('#status').textContent;
   $('#domain').options[0].disabled=!national;

@@ -7,7 +7,7 @@ async function explorer(){
  const live=()=>mode>=6,vector=()=>mode===0||mode===8,axis=()=>live()?coast.times:d.times;
  function unpack(a){
   if(a.x.length!==23||a.y.length!==34||a.x.some((x,i)=>x!==33+i/2)||a.y.some((y,i)=>y!==-27+i/2)||a.times.length!==24||a.points.length!==238||!Number.isFinite(Date.parse(a.at))||Math.abs(Date.parse(a.times[0])-Date.parse(a.at))>3600000||Date.parse(a.at)>Date.now()+3600000)throw Error();
-  const seen=new Set();
+  a.coverage=checkNational(a);const seen=new Set();
   for(const r of a.points){
    if(!Number.isInteger(r[0])||r[0]<0||r[0]>=782||seen.has(r[0])||r.length!==7||r.slice(3).some(ar=>ar.length!==24||ar.some(v=>v!==null&&!Number.isFinite(v))))throw Error();
    seen.add(r[0])
@@ -24,7 +24,7 @@ async function explorer(){
   return a
  }
  function freshIndex(){return Math.max(0,Math.min(23,Math.ceil((Date.now()-Date.parse(coast.times[0])-3599999)/10800000)))}
- if(window.coastal){coast=unpack(window.coastal);index=freshIndex()}
+ if(window.coastal){try{coast=unpack(window.coastal);index=freshIndex();window.useCoast(coast)}catch{window.coastal=null}}
  async function renewGrid(){
   if(busy)return;busy=true;e('gridReload').disabled=true;e('gridReload').textContent='A verificar…';
   try{
@@ -76,10 +76,10 @@ async function explorer(){
   b.font='bold 17px sans-serif';b.fillStyle='#14374b';if(nat)coastLabels(b,xy);else{b.textAlign='right';const [bx,by]=xy(34.84,-19.83);b.fillText('Beira',bx-6,by-8);b.beginPath();b.arc(bx,by,4,0,7);b.fill()}
   b.textAlign='left';b.fillText(nat?'MOÇAMBIQUE':'SOFALA',20,nat?258:44);
   e('fieldDate').textContent=stamp();e('fieldTime').max=axis().length-1;e('fieldTime').value=index;e('fieldControls').hidden=nat&&!live();e('showStreams').hidden=e('streamNote').hidden=!vector();
-  const past=live()&&Date.parse(coast.times[index])+3600000<=Date.now();
-  e('fieldKind').textContent=live()?(past?'HORÁRIO PASSADO':'PREVISÃO COSTEIRA'):'ARQUIVO OCEANOGRÁFICO';
+  const past=live()&&gridAge(coast,index);
+  e('fieldKind').textContent=live()?past.toUpperCase():'ARQUIVO OCEANOGRÁFICO';
   e('gridInfo').hidden=e('gridReload').hidden=!live();
-  if(live())e('gridInfo').textContent=origin+' · recolha '+coast.at.slice(0,16).replace('T',' ')+' UTC. '+(Date.now()>Date.parse(coast.times.at(-1))?'Grelha expirada. ':'')+'Último instante '+coast.times.at(-1).slice(0,16).replace('T',' ')+' UTC. 238 pontos · 0,5° · intervalo de 3 h.';
+  if(live())e('gridInfo').textContent=origin+' · recolha '+coast.at.slice(0,16).replace('T',' ')+' UTC. '+(Date.now()>Date.parse(coast.times.at(-1))?'Grelha expirada. ':'')+'Último instante '+coast.times.at(-1).slice(0,16).replace('T',' ')+' UTC. 238 pontos · 0,5° · intervalo de 3 h. Células válidas neste instante · '+(mode===8?coast.points.filter(r=>r[5][index]!=null&&r[6][index]!=null).length:coast.coverage[mode-6][index])+'/238.';
   e('fieldSource').textContent=sources[mode]+(live()?' (CC BY 4.0) · interpolação bilinear na faixa costeira. Sem extrapolação.':nat?' · Célula mais próxima.':' · Interpolação bilinear sem preencher lacunas.')+' Cinzento no mar indica dados ausentes.';
   inspect();paint()
  }
@@ -87,6 +87,7 @@ async function explorer(){
   e('fieldLon').value=lon.toFixed(4);e('fieldLat').value=lat.toFixed(4);
   const s=sample(lon,lat),val=Array.isArray(s)?s[0]:s;
   scaleKey(e('fieldLegend'),['Corrente superficial','Altura significativa','Período médio','Salinidade','Clorofila-a','Anomalia térmica','Altura significativa','Temperatura superficial','Corrente superficial'][mode],units[mode],...range[mode],mode===5?anomalyTones:seaTones,depth(lon,lat)>=0?null:val,mode===4,'#304559');
+  localClimate('mapRef',lon,lat,(mode===6||mode===1)&&depth(lon,lat)<0?val:null,axis()[index]);
   e('reading').textContent=depth(lon,lat)>=0?'Terra · ETOPO':val==null?'Sem dados':fmt(val)+' '+units[mode]+(vector()&&val>0?' · para '+Math.round((Math.atan2(s[1],s[2])*180/Math.PI+360)%360)%360+'°':'');
  }
  function paint(){

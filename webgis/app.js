@@ -66,6 +66,8 @@ function render(){
   const {mx,my,wx,wy}=currentCell();
   $('#metcell').textContent='Célula marinha · '+num(-my)+'° S, '+num(mx)+'° E · Atmosfera · '+num(-wy)+'° S, '+num(wx)+'° E. Setas no sentido do movimento.';
  }else $('#metcell').textContent=m?'Célula atmosférica · '+num(-m.y[Math.round((lat+21)*4)],2)+'° S · '+num(m.x[Math.round((lon-34.5)*4)],2)+'° E':'Atmosfera indisponível para este ciclo.';
+ if(data.cells)$('#status').textContent=gridAge(data,t)+' · Open-Meteo · 238 pontos · 0,5° · '+stamp(0)+' a '+stamp(data.times.length-1)+' (UTC+2)';
+ localClimate('oceanRef',lon,lat,k===0?v[0]:null,data.times[t]);
  compare(rows);
  scaleKey($('.legend'),labels[k],u,k===6?1000:0,max,seaTones,v[k],false,data.cells?'#304559':'');
  $('#series').textContent=labels[k].toUpperCase()+' · '+u;

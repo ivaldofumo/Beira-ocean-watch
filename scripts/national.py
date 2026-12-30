@@ -49,6 +49,11 @@ def generate():
             output['points'].append(row)
         print('Marine',len(output['points']),flush=True)
         time.sleep(1)
+    if len(pts)!=238 or len(set(p[0] for p in pts))!=238:raise ValueError('Unexpected grid')
+    for marine,met in zip(output['points'],output['coupled']):
+        for k,values in enumerate(marine[3:]+met[2:]):
+            if any(v is not None and ((k!=1 and v<0) or (k in (3,5,7) and v>360) or (k==8 and v==0)) for v in values):
+                raise ValueError('Invalid values in field '+str(k))
     if len(pts)<180 or any(sum(r[k][t] is not None for r in output['points'])<.75*len(pts) for t in range(24) for k in range(3,7)):raise ValueError('Insufficient coverage')
     if any(sum(r[k][t] is not None for r in output['coupled'])<.75*len(pts) for t in range(24) for k in range(2,7)):raise ValueError('Missing atmosphere')
     dates=[datetime.fromisoformat(t) for t in ts]
