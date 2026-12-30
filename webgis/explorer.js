@@ -28,9 +28,9 @@ async function explorer(){
  async function renewGrid(){
   if(busy)return;busy=true;e('gridReload').disabled=true;e('gridReload').textContent='A verificar…';
   try{
-   const r=await fetch('https://raw.githubusercontent.com/ivaldofumo/Beira-ocean-watch/main/avaliacao-sumativa/data/latest/national.json',{cache:'no-store',signal:AbortSignal.timeout(18000)});
+   const r=await fetch('https://raw.githubusercontent.com/ivaldofumo/Beira-ocean-watch/main/avaliacao-sumativa/data/latest/national.json?hour='+Math.floor(Date.now()/3600000),{cache:'no-store',signal:AbortSignal.timeout(18000)});
    if(!r.ok)throw Error();const a=unpack(await r.json());
-   if(coast&&Date.parse(a.at)<Date.parse(coast.at))throw Error();
+   if(coast&&Date.parse(a.at)<Date.parse(coast.at)){origin='Mantida a grelha mais recente · versão remota anterior';return}
    if(!coast||a.at!==coast.at){coast=a;if(live()){stop();index=freshIndex()}}
    origin='Grelha verificada no GitHub'
   }catch{origin='Actualização indisponível · última cópia'}
