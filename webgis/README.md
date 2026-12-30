@@ -71,3 +71,9 @@ Na raiz, executar python scripts/sofala.py para actualizar a cópia empacotada e
 A vista nacional mostra os oito pontos de referência. A Beira mantém uma grelha própria de 16 pontos. Os vectores indicam o sentido do movimento. A velocidade das partículas é ilustrativa. As isóbatas aproximadas provêm do relevo ETOPO agregado. O nível refere-se ao nível médio global. A consulta Esri Active Hurricanes mostra a última posição registada por sistema nas últimas 24 horas entre 9 e 28° S, 30 e 45° E. A cobertura pode estar incompleta.
 
 Para renovar a cópia de previsão use `python scripts/sofala.py`. Para gerar os arquivos NOAA use `python scripts/coastal_archive.py pasta_de_cache` com numpy, xarray e netCDF4. Use uma pasta nova para obter as últimas imagens de salinidade SMAP e clorofila reconstruída DINEOF. O exemplo de anomalia OISST preliminar tem data fixa de 25/12/2026. Gere a versão autónoma com `python scripts/portable_moz.py`. Os arquivos não são renovados automaticamente pelo navegador.
+
+## WebGIS 7 · Mapa dinâmico
+
+A vista inicial explora os 56 instantes de archive.json. Interpola cada componente da corrente antes de obter o módulo e a direcção para onde flui. Os campos de altura significativa e período médio usam a mesma interpolação bilinear. Lacunas permanecem sem dados. A máscara ETOPO agregada pode divergir da linha costeira real. O movimento das partículas é ilustrativo e não representa tempos de deriva.
+
+As camadas nacionais mantêm a grelha e a data do arquivo NOAA. As posições ciclónicas recentes são independentes da imagem de fundo. O mapa agrupa os registos Esri por sistema, mostra até 72 horas para sistemas com posição nas últimas 24 horas e interrompe a linha em intervalos superiores a 12 horas. A consulta pontual envia as coordenadas escolhidas à Open-Meteo Marine e calcula a altura significativa máxima entre os horários disponíveis na janela pedida de 24 horas.

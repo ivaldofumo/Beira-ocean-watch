@@ -178,7 +178,7 @@ function initRegional(){
   paint()
  }
  on('channelTab',()=>atRegion(true));
- for(const id of ['oceanTab','stormTab','idaiTab'])q(id).addEventListener('click',()=>atRegion(false),true);
+ for(const id of ['fieldTab','forecastTab','oceanTab','stormTab','idaiTab'])q(id).addEventListener('click',()=>atRegion(false),true);
  if(innerWidth<=820)root.classList.add('folded');
  new ResizeObserver(paint).observe(map);
  choose();atRegion(true);
