@@ -1,5 +1,9 @@
 name: Mozambique Ocean Watch - Observacoes e arquivo
 on:
+  workflow_run:
+    workflows: ["BEIRA OCEAN WATCH - Actualização oceanográfica"]
+    branches: [main]
+    types: [completed]
   workflow_dispatch:
   schedule:
     - cron: '45 16 * * *'
@@ -13,6 +17,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   monitor:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 22
     steps:
