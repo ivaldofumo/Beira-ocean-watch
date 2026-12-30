@@ -13,16 +13,16 @@ function initCoupling(){
   for(const b of document.querySelectorAll('[data-k="5"],[data-k="6"]'))b.disabled=!coast&&!bank.met;
   if(!coast&&!bank.met&&k>=5){$('[data-k].active').classList.remove('active');k=0;$('[data-k="0"]').classList.add('active')}
   lon=cx=35.5;lat=cy=-20;z=1;
-  t=coast?Math.min(23,Math.max(0,Math.ceil((Date.now()-Date.parse(data.times[0])-3599999)/10800000))):Math.min(24,data.times.length-1);
+  t=coast?Math.min(data.times.length-1,Math.max(0,Math.ceil((Date.now()-Date.parse(data.times[0])-3599999)/10800000))):Math.min(24,data.times.length-1);
   if(!$('#ocean').hidden)render()
  }
  window.useCoast=a=>{
-  if(!a?.coupled||a.at===national?.at||a.coupled.length!==238||a.points.length!==238||a.times.length!==24)return;
+  if(!a?.coupled||a.at===national?.at||a.coupled.length!==238||a.points.length!==238||![24,56].includes(a.times.length))return;
   let cells=new Map();
   const div=(v,n)=>Number.isFinite(v)?v/n:null;
   for(let i=0;i<a.points.length;i++){
    const [p,mx,my,h,temp,speed,dir]=a.points[i],extra=a.coupled[i];
-   if(!Array.isArray(extra)||extra.length!==7||!extra.slice(2).every(s=>Array.isArray(s)&&s.length===24)||!extra.slice(0,2).every(Number.isFinite))return;
+   if(!Array.isArray(extra)||extra.length!==7||!extra.slice(2).every(s=>Array.isArray(s)&&s.length===a.times.length)||!extra.slice(0,2).every(Number.isFinite))return;
    const [wx,wy,period,wave,wind,from,pressure]=extra;
    const rows=a.times.map((_,j)=>[div(h[j],100),div(period[j],100),div(speed[j],1000),wave[j],dir[j],div(wind[j],100),div(pressure[j],10),from[j]]);
    const x=a.x[p%23],y=a.y[Math.floor(p/23)];

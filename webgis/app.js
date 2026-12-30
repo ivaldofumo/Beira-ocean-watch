@@ -57,6 +57,9 @@ function draw(){
  ctx.beginPath();ctx.arc(x,y,3,0,7);ctx.fill();
 }
 function render(){
+ calendarUI('oceanCalendar',data.times,t,j=>{window.casePauseOcean?.();move(j)});
+ $('#oceanBrief').hidden=!data.cells;
+ $('#oceanBrief').onclick=()=>window.reportDesk.point(lon,lat,data.times[t]);
  $('#slider').value=t;$('#date').textContent=stamp(t);
  $('#coord').textContent=num(-lat,4)+'° S · '+num(lon,4)+'° E';
  const rows=series(),v=rows[t],u=units[k],max=limits[k];

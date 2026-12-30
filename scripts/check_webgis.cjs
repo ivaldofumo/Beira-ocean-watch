@@ -53,3 +53,14 @@ for(const s of referenceSites){
  assert.equal(res.high,res.events.reduce((n,r)=>n+1+r.last-r.first,0));
  console.log(s.name,res.valid,res.high,res.events.length)
 }
+const {compareMeasured,buildReport,mozTime}=vm.runInNewContext(['climate','coastClimate','quality','validation','episodes','bulletins'].map(load).join('\n')+'\n;({compareMeasured,buildReport,mozTime})',{num:(n,d=2)=>n.toFixed(d)});
+assert.equal(mozTime('2026-12-31T22:00Z'),'2027-01-01 00:00');
+const testSeries={at:'2026-12-30T00:00Z',times:['2026-12-31T21:00','2026-12-31T22:00','2026-12-31T23:00'],cells:[{coords:[35.5,-20,35.5,-20],vars:Array.from({length:10},()=>[1,2,3])}]};
+const testReport=buildReport(testSeries,0,0,24,null,'Beira',[35.5,-20],1,true);
+assert.equal(testReport.labels.length,3);assert.equal(testReport.table[0][2],'2.00');
+const measured='lon,lat,utc,hs_m\n35.5,-20,2026-12-31T21:00Z,1\n35.5,-20,2026-12-31T22:00Z,1\n35.5,-20,2026-12-31T23:00Z,2';
+const score=compareMeasured(testReport.csv,measured,Date.UTC(2027,0,2));
+assert.equal(score.n,3);assert.equal(score.bias,2/3);assert.equal(score.rmse,Math.sqrt(2/3));
+assert.throws(()=>compareMeasured(testReport.csv,measured,Date.UTC(2026,0,1)));
+assert.throws(()=>compareMeasured(testReport.csv,measured.replaceAll('35.5','35.4'),Date.UTC(2027,0,2)));
+console.log('OK · boletins, mudança de ano e comparação com medições de teste')

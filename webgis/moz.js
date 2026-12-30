@@ -72,26 +72,3 @@ function mozambique(pts,select,modeChange){
  g('product').textContent=(layer?layer.date+' · '+sources[mode-5]+' · ':'')+(val==null?'Sem dados':fmt(val)+' '+u)+(layer?' · Cinzento no mar indica ausência de dados.':vector?' · Setas no sentido do movimento. Partículas ilustrativas.':mode===4?' · Referência global MSL, sem datum portuário.':' · Modelo no ponto seleccionado.')+' Fundo ETOPO · relevo generalizado.';
  }};
 }
-function printOcean(msg,at,grid){
- let stream='0.035 0.16 0.24 rg 0 710 595 132 re f\n0.07 0.7 0.65 rg 0 704 595 6 re f\n';
- function label(t,y,n=12,c='0.035 0.16 0.24'){
- const s=t.replace(/[–—]/g,'-').replace(/[^\x20-\xff]/g,' ').replace(/[\\()]/g,'\\$&');
- stream+=c+' rg BT /F '+n+' Tf 44 '+y+' Td ('+s+') Tj ET\n'}
- function wrap(str,y,len,size){
- let line='';
- for(const word of str.split(' ')){
- if(line.length+word.length>len){label(line,y,size);line='';y-=size+8}
- line+=word+' '}
- label(line,y,size)}
- label('MOZAMBIQUE OCEAN WATCH',784,23,'1 1 1');label('BOLETIM COSTEIRO   /   PRODUTO EXPERIMENTAL',748,12,'0.44 0.93 0.85');
- label('Previsão horária no ponto seleccionado',649,19);
- wrap(msg,607,66,13);wrap(grid,340,78,11);label('Consulta dos modelos em '+at,267,11);
- label('Fonte · Open-Meteo (CC BY 4.0) · https://open-meteo.com/',235,11);
- label('Hs = altura significativa das ondas. Horas locais em UTC+2.',207,11);
- label('Consulte os avisos oficiais do INAM e das autoridades marítimas.',92,12);
- const blocks=['<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Kids [3 0 R] /Count 1 >>','<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F 4 0 R >> >> /Contents 5 0 R >>','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>','<< /Length '+stream.length+' >>\nstream\n'+stream+'endstream'];
- let pdf='%PDF-1.4\n',xref='xref\n0 6\n0000000000 65535 f \n';
- blocks.forEach((b,i)=>{xref+=String(pdf.length).padStart(10,'0')+' 00000 n \n';pdf+=(i+1)+' 0 obj\n'+b+'\nendobj\n'});
- pdf+=xref+'trailer\n<< /Root 1 0 R /Size 6 >>\nstartxref\n'+pdf.length+'\n%%EOF\n';
- const a=document.createElement('a');a.download='Mozambique-Ocean-Watch.pdf';a.href=URL.createObjectURL(new Blob([Uint8Array.from(pdf,c=>c.charCodeAt(0))],{type:'application/pdf'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
-}
