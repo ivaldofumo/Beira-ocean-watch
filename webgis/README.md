@@ -39,3 +39,21 @@ As ligações de aquisição estão no primeiro script. A disponibilidade dos se
 - NOAA IBTrACS e GEBCO WMS como referências espaciais. Sem batimetria numérica. Não utilizar para navegação.
 
 No ponto 20° S, 35,5° E o teste de 14/03 às 18 UTC deve produzir 9,59 m de Hs, pressão de 982 hPa e vento a 10 m de 17,89 m/s. O gráfico acompanha a camada escolhida. As coordenadas efectivas constam no CSV, arredondadas a 0,001°. Nenhuma lacuna é substituída por zero. Os máximos são da série amostrada e não são medições locais.
+
+## WebGIS 4 · Canal de Moçambique
+
+A vista regional abrange 30–51° E e 9–28° S. O botão de ecrã inteiro e o painel retráctil permitem explorar as duas camadas com o mesmo enquadramento. A divisão é ajustável. Seleccione um ponto ou desloque o mapa com o rato ou o dedo. A série no painel permite mudar a hora. As outras vistas continuam disponíveis nas abas superiores.
+
+- NOAA NCEI ETOPO 2022, DOI 10.25921/fd45-gt74. Média de blocos 12 × 12 de elevação original a 15 segundos de arco, arredondada ao metro. A grelha de 0,05° tem 420 × 380 células. A profundidade apresentada corresponde ao negativo da elevação média quando esta é negativa. O CSV conserva o sinal original. As células costeiras podem ter terra e mar. Sem uso hidrográfico ou portuário.
+- NOAA NCEP WAVEWATCH III multi_1, variável swh de 3 em 3 horas, grelha de 0,5°, arredondada ao centímetro. Favio de 17–25/02/2007, Desmond de 18–24/01/2019 e Idai de 10–20/03/2019 em UTC. Onde a grelha de ondas é mascarada permanece visível o fundo. O limiar inicial de 2 m é ilustrativo. Contam-se apenas instantes com dados, sem extrapolar duração nem classificar a segurança.
+- NOAA IBTrACS v04r01 SI. Apenas posições regionais da trajectória principal, pressão WMO em hPa e vento WMO em nós quando disponíveis. Os valores do sistema diferem dos valores no ponto seleccionado. Freddy (2023), Eloise e Chalane têm apenas trajectória e relevo. O CSV dos três eventos com ondas está limitado à janela do modelo.
+- A opção de previsão usa a Marine Weather API e a Forecast API da Open-Meteo (CC BY 4.0). A consulta envia as coordenadas seleccionadas, solicita 72 horas de dados horários em UTC, exclui horários expirados e indica as grelhas devolvidas. A renovação é horária enquanto a consulta estiver activa. Ao mudar de ponto ou sair da aba, a previsão é removida. Esta funcionalidade exige Internet e está sujeita aos limites de utilização do serviço gratuito não comercial. A previsão nunca é usada para preencher uma reconstrução histórica.
+
+Reprodução na raiz, com GDAL, numpy e eccodes instalados e a cache fora do repositório:
+
+```
+python scripts/channel_data.py /tmp/beira-cache depth waves
+python scripts/portable_channel.py
+```
+
+Teste manual na abertura em 20° S e 35,5° E. A média da célula ETOPO é −27,534721 m e Hs é 9,59 m às 18 UTC de 14/03/2019. Confirmar 31 de 88 instantes com Hs ≥ 2 m. A relação entre a profundidade e as ondas não pode ser inferida directamente destas grelhas com resoluções diferentes.

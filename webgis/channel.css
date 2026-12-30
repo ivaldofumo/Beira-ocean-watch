@@ -1,0 +1,46 @@
+#regional{--navy:#0a3048;display:grid;grid-template-columns:254px minmax(0,1fr);background:#072639;color:#11374c;position:relative;height:max(670px,calc(100dvh - 156px));border:0;border-radius:14px}
+#regional:fullscreen{border-radius:0;width:100vw;height:100dvh;overflow:auto}
+#regional.folded{grid-template-columns:1fr}#regional.folded #drawer{display:none}
+#regional button{font-size:13px}
+#drawer{background:#f8fcfc;overflow:auto;padding:16px;scrollbar-width:thin}
+#drawer select{width:100%;margin:9px 0 10px;font-size:14px}
+#drawer h2{font-size:18px;margin-bottom:10px}
+#drawer p{font-size:13px;line-height:1.5;margin:8px 0}
+#drawer hr{border:none;border-bottom:1px solid #cadce3;margin:14px 0}
+#drawer .metric{font-size:13px;gap:4px;flex-wrap:wrap}
+#drawer .metric b{font-size:14px}
+#drawer small{display:block;font-size:12px}
+#drawer input[type=number]{width:64px;border:1px solid #c9d7dd;border-radius:4px;padding:6px}
+#drawer details{margin:8px 0}
+#drawer button{width:100%;margin-top:7px}
+#field{position:relative;min-width:0;overflow:hidden;display:grid;grid-template-rows:1fr auto}
+#scene{position:relative;min-height:0;overflow:hidden}
+#regionalMap{position:absolute;inset:0}
+#scene .rBtns{position:absolute;top:12px;left:12px;display:flex;gap:4px;flex-wrap:wrap}
+#scene button{background:#092d44ed;color:white;border-color:#ffffff3d;padding:9px 11px}
+#scene button:hover{background:#086c83}
+#scene #rLegend{position:absolute;left:12px;bottom:12px;color:white;background:#092d44ef;border-radius:9px;padding:10px;font-size:12px;max-width:92%;pointer-events:none}
+#rLegend div{height:7px;border-radius:4px;margin:5px 0}#rLegend b{display:block;margin-top:4px}
+#rTime{background:#092d44;color:white;padding:12px 16px}#rTime input{width:100%;min-width:40px}#rTime button{background:#12425b;color:#fff;border:1px solid #537686}#rTime small{color:#cee3ea}
+#rTime .row{margin:6px 0}#rTime label{color:white;font-size:12px}
+#rTime .split{gap:10px;flex-wrap:wrap}#rTime b{font-size:14px}
+#rTime #splitPos{max-width:145px;vertical-align:middle}
+#rForecast{font-size:13px}#rForecast table{width:100%;font-size:12px;text-align:right}
+#rForecast tr td:first-child{text-align:left}#rForecast .hours{max-height:176px;overflow:auto}
+#rForecast tr.hot{background:#fce6bd}
+#rTitle{font-size:12px;color:#b8e8ed}#rPos{font-weight:700;margin-top:6px}
+#rSummary{border-left:3px solid #079991;background:#e2f4f4;padding:8px}
+#rMethod{font-size:12px;line-height:1.55}
+body.region main{max-width:none;padding:10px 1.4%}body.region nav{display:none}body.region .tabs{margin-bottom:10px}
+@media(max-width:820px){
+#regional{grid-template-columns:1fr;height:clamp(590px,78dvh,900px)}
+#drawer{position:absolute;inset:54px auto 0 0;width:min(288px,90%);z-index:4;box-shadow:6px 0 26px #051f3850}
+#scene .rBtns{left:7px;top:7px}
+#scene button{padding:8px}
+#rTime #splitPos{max-width:94px}
+#rTime .row{gap:5px}
+#rTime{padding:10px}
+#rLegend{font-size:11px!important}
+body.region .tabs button{font-size:12px;padding:8px}
+}
+#regional.wide{position:fixed;inset:0;height:100dvh;z-index:1000;border-radius:0}
