@@ -509,6 +509,12 @@ def main():
 if __name__=="__main__":
     try:
         main()
+        # Keep the most recent complete national grid if the optional service fails.
+        try:
+            from national import generate
+            generate()
+        except Exception as error:
+            print(f"::warning::Grelha costeira não renovada: {type(error).__name__}")
     except Exception as exc:
         print(f"ERROR: {exc}",file=sys.stderr)
         raise
