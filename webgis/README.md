@@ -1,0 +1,59 @@
+# Beira Ocean Watch · WebGIS experimental
+
+A partir da raiz do repositório, executar `python -m http.server 8000` e abrir /webgis/. A consulta é local no navegador, sem credenciais.
+
+O processo diário de aquisição em scripts/update_copernicus_products.py chama scripts/webgis_grid.py antes de fechar os NetCDF. O directório já publicado pelo workflow inclui grid.json. Uma falha na exportação desta grelha gera um aviso e permite usar o arquivo. Se o processo inteiro falhar antes de publicar, o último produto continua disponível e é sinalizado quando termina o período de validade.
+
+archive.json provém de dois recortes Copernicus Marine fornecidos pelo autor, GLOBAL_ANALYSISFORECAST_WAV_001_027 e GLOBAL_ANALYSISFORECAST_PHY_001_024. Janela comum de 9 a 15 Dez 2026 UTC, 56 instantes. As matrizes são organizadas por tempo e depois por latitude crescente e longitude crescente, em milésimos das unidades originais, com null para dados ausentes. A corrente usa utotal e vtotal superficiais. A série exportada indica a coordenada nominal da grelha. Não extrapolar valores na coluna leste sem correntes.
+
+Cartografia local equirectangular com paralelo de referência 20° S. A costa é generalizada e pode divergir das máscaras dos modelos. coast.js contém um recorte do GSHHG intermédio (Wessel & Smith, LGPL 3.0, via basemap-data), disponível como coordenadas editáveis. https://www.soest.hawaii.edu/pwessel/gshhg/ e https://www.gnu.org/licenses/lgpl-3.0.html
+
+Teste de referência no arquivo às 00 UTC de 12 Dez 2026 em 20° S, 35,5° E. Conferir Hs 1,32 m, Tm02 5,35 s e velocidade total 0,45 m/s. Verificar exportação de 56 linhas e ausência de velocidade em 36,5° E. Este protótipo não é uma carta náutica nem um serviço de avisos.
+
+## WebGIS 2.0
+
+O mapa acrescenta vento a 10 m (m/s, direcção de proveniência em graus) e pressão ao nível médio do mar (hPa). O processamento consulta 81 pontos da grelha ECMWF IFS 0,25° via Open-Meteo. Referências: https://open-meteo.com/en/docs e https://open-meteo.com/en/docs/historical-forecast-api (CC BY 4.0). Respeitar condições de utilização e limites do serviço gratuito não comercial. O arquivo usa previsões históricas, sem as tratar como observações. As séries são sincronizadas por instante válido UTC. O CSV indica ambas as células. Se a aquisição meteorológica falhar, continuam disponíveis as camadas Copernicus. Na raiz, executar python scripts/webgis_weather.py para actualizar apenas os campos atmosféricos do arquivo.
+
+A vista histórica é independente dos produtos de Dezembro de 2026. Dados de Knapp et al., NOAA/NCEI IBTrACS SI v04r01, DOI 10.25921/82ty-9e16. Fonte consultada em 24/12/2026: https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.SI.list.v04r01.csv
+
+Reprodução: python scripts/webgis_tracks.py ibtracs.SI.list.v04r01.csv. Filtro por data UTC de 1991 a 2020, trajectória principal, pelo menos uma posição NATURE=TS a até 200 km de 19,83° S, 34,84° E. A categoria de natureza tropical não impõe um limiar de intensidade. Distância esférica (raio de 6371 km), agrupamento por SID, mínimo entre posições tropicais do arquivo, sem estimação entre registos. Visualização e CSV incluem posições de outras fases num raio de 550 km. O arquivo contém 14 sistemas segundo este critério. A contagem não representa desembarques, impactos ou ocorrências de vento ciclónico na Beira.
+
+## WebGIS 3.0 · Idai
+
+A vista inicial é exclusivamente histórica. A animação percorre 88 instantes de 10 a 20 de Março de 2019 UTC. A caixa de 34–38° E e 22–18° S amplia a área de estudo. O passo temporal é de 3 h, com uma análise OISST por dia UTC. As outras vistas conservam os respectivos calendários. A automatização de ondas e correntes continua separada deste arquivo.
+
+Para regenerar na raiz com Python, numpy, xarray, h5netcdf, h5py e eccodes, execute:
+
+```
+python scripts/fetch_idai.py /tmp/idai-cache
+python scripts/idai.py /tmp/idai-cache
+python scripts/portable_idai.py
+```
+
+As ligações de aquisição estão no primeiro script. A disponibilidade dos servidores externos e as revisões de dados podem alterar resultados. A imagem gebco_latest depende da data da descarga. Versão consultada em 24 de Dezembro de 2026.
+
+- Reanálise ERA5 (Copernicus Climate Change Service via Open-Meteo, CC BY 4.0), 289 pontos. Amostragem horária reduzida a cada três horas.
+- NOAA/NCEP WAVEWATCH III multi_1, grelha glo_30m, altura significativa a cada 3 h. A grelha de 0,5° é grosseira para a zona costeira.
+- NOAA/NCEI OISST v2.1 (Huang et al., 2021), análise diária. O valor repetido em oito linhas de CSV deve ser contabilizado uma única vez por dia. Empates entre centros equidistantes seleccionam o centro a norte e a leste.
+- HYCOM + NCODA GOFS 3.1 GLBy0.08/expt_93.0 (HYCOM Consortium). Camada superior a 0 m. Campos subamostrados a cada dois pontos em longitude e cinco em latitude. Valores codificados -30000 preservados como ausentes. Escala 0,001 e soma de 20 apenas na salinidade. Velocidade calculada por hipotenusa das componentes horizontais. A elevação do modelo não estima directamente a maré de tempestade nem a inundação.
+- NOAA IBTrACS e GEBCO WMS como referências espaciais. Sem batimetria numérica. Não utilizar para navegação.
+
+No ponto 20° S, 35,5° E o teste de 14/03 às 18 UTC deve produzir 9,59 m de Hs, pressão de 982 hPa e vento a 10 m de 17,89 m/s. O gráfico acompanha a camada escolhida. As coordenadas efectivas constam no CSV, arredondadas a 0,001°. Nenhuma lacuna é substituída por zero. Os máximos são da série amostrada e não são medições locais.
+
+## WebGIS 4 · Canal de Moçambique
+
+A vista regional abrange 30–51° E e 9–28° S. O botão de ecrã inteiro e o painel retráctil permitem explorar as duas camadas com o mesmo enquadramento. A divisão é ajustável. Seleccione um ponto ou desloque o mapa com o rato ou o dedo. A série no painel permite mudar a hora. As outras vistas continuam disponíveis nas abas superiores.
+
+- NOAA NCEI ETOPO 2022, DOI 10.25921/fd45-gt74. Média de blocos 12 × 12 de elevação original a 15 segundos de arco, arredondada ao metro. A grelha de 0,05° tem 420 × 380 células. A profundidade apresentada corresponde ao negativo da elevação média quando esta é negativa. O CSV conserva o sinal original. As células costeiras podem ter terra e mar. Sem uso hidrográfico ou portuário.
+- NOAA NCEP WAVEWATCH III multi_1, variável swh de 3 em 3 horas, grelha de 0,5°, arredondada ao centímetro. Favio de 17–25/02/2007, Desmond de 18–24/01/2019 e Idai de 10–20/03/2019 em UTC. Onde a grelha de ondas é mascarada permanece visível o fundo. O limiar inicial de 2 m é ilustrativo. Contam-se apenas instantes com dados, sem extrapolar duração nem classificar a segurança.
+- NOAA IBTrACS v04r01 SI. Apenas posições regionais da trajectória principal, pressão WMO em hPa e vento WMO em nós quando disponíveis. Os valores do sistema diferem dos valores no ponto seleccionado. Freddy (2023), Eloise e Chalane têm apenas trajectória e relevo. O CSV dos três eventos com ondas está limitado à janela do modelo.
+- A opção de previsão usa a Marine Weather API e a Forecast API da Open-Meteo (CC BY 4.0). A consulta envia as coordenadas seleccionadas, solicita 72 horas de dados horários em UTC, exclui horários expirados e indica as grelhas devolvidas. A renovação é horária enquanto a consulta estiver activa. Ao mudar de ponto ou sair da aba, a previsão é removida. Esta funcionalidade exige Internet e está sujeita aos limites de utilização do serviço gratuito não comercial. A previsão nunca é usada para preencher uma reconstrução histórica.
+
+Reprodução na raiz, com GDAL, numpy e eccodes instalados e a cache fora do repositório:
+
+```
+python scripts/channel_data.py /tmp/beira-cache depth waves
+python scripts/portable_channel.py
+```
+
+Teste manual na abertura em 20° S e 35,5° E. A média da célula ETOPO é −27,534721 m e Hs é 9,59 m às 18 UTC de 14/03/2019. Confirmar 31 de 88 instantes com Hs ≥ 2 m. A relação entre a profundidade e as ondas não pode ser inferida directamente destas grelhas com resoluções diferentes.
