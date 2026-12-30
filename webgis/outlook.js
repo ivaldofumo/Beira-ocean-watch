@@ -59,7 +59,13 @@ function initOutlook(){
   el('scores').innerHTML=[['Pares',a.length],['Máx. WW3',fmt(Math.max(...a))+' m'],['Máx. ERA5',fmt(Math.max(...b))+' m'],['Dif. média',fmt(d.bias)+' m'],['RMSE',fmt(d.rmse)+' m'],['Pearson r',fmt(d.r)],['SI',fmt(stats.si)+' %'],['MAE',fmt(stats.mae)+' m']].map(([title,v])=>'<div>'+title+'<b>'+v+'</b></div>').join('');
   on('pairCsv',()=>file(ev+'-comparacao.csv',['utc,ww3_m,era5_m',...d.series.map(([t,a,b])=>[t.replace(' ','T')+'Z',a,b].join(','))].join('\n')));
  }
+ const updateEpisodes=initEpisodes(pts,local,file,(i,j)=>{
+  halt();idx=i;step=j;mode=0;
+  el('zone').value=i>=16?'national':'local';el('param').selectedIndex=0;
+  draw();el('atlas').scrollIntoView({block:'start'})
+ });
  function draw(){
+  updateEpisodes(record,online);
   const {times,cells}=record,{vars,coords}=cells[idx],expired=Date.parse(times.at(-1)+'Z')+3600000<=Date.now();
   const archive=expired||Date.parse(times[step]+'Z')+3600000<=Date.now();
   const paired=cells.filter(c=>c.vars[0][step]!=null&&c.vars[1][step]!=null).length;
@@ -86,7 +92,9 @@ function initOutlook(){
    return !known.length?'sem dados':fmt(n)+' '+unit+' em '+local(times[step+values.indexOf(n)])+' ('+known.length+'/'+hours+' h)';
   };
   const extra=['As condições no ponto de pesca podem diferir das da praia de lançamento. Consulte os avisos marítimos antes de sair.','A grelha regional não resolve o canal de acesso. Confirme maré, correntes e restrições junto da autoridade portuária.','A altura das ondas ao largo não indica a altura de inundação em terra. Acompanhe os avisos das autoridades locais.'];
-  const msg=(archive?'ARQUIVO · ':online?'':'CÓPIA GUARDADA · ')+(idx>=16?sofala.names[idx-16]+' · ':'')+sector.value+' · '+loc(pts[idx])+' · '+local(times[step])+' a '+local(times[end-1])+' (UTC+2). Máximo de Hs '+peak(vars[0],'m')+'. Vento máximo a 10 m '+peak(vars[1],'m/s')+'. '+extra[sector.selectedIndex];
+  const hsCheck=site?waveEpisodes(times,vars[0],site,step,end):null;
+  const indicator=hsCheck?.valid?'Hs igual ou superior ao P95 local em '+hsCheck.high+' de '+hsCheck.valid+' h válidas (ERA5, 1991–2020). ':'';
+  const msg=(archive?'ARQUIVO · ':online?'':'CÓPIA GUARDADA · ')+(idx>=16?sofala.names[idx-16]+' · ':'')+sector.value+' · '+loc(pts[idx])+' · '+local(times[step])+' a '+local(times[end-1])+' (UTC+2). Máximo de Hs '+peak(vars[0],'m')+'. Vento máximo a 10 m '+peak(vars[1],'m/s')+'. '+indicator+extra[sector.selectedIndex];
   el('brief').textContent=msg;
   on('printBrief',()=>{halt();printOcean(msg,record.at,el('realGrid').textContent,el('timeChart').innerHTML);});
   on('briefFile',()=>file('boletim-mocambique.txt',msg+'\n\nProduto experimental · Open-Meteo (CC BY 4.0) · https://open-meteo.com/\nConsulta em '+record.at+'\n'+el('realGrid').textContent+'\nNão substitui avisos oficiais.'));
