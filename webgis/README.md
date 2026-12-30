@@ -1,4 +1,4 @@
-# Beira Ocean Watch · WebGIS experimental
+# Mozambique Ocean Watch · WebGIS experimental
 
 A partir da raiz do repositório, executar `python -m http.server 8000` e abrir /webgis/. A consulta é local no navegador, sem credenciais.
 
@@ -60,8 +60,14 @@ Teste manual na abertura em 20° S e 35,5° E. A média da célula ETOPO é −2
 
 ## WebGIS 5 · Previsão de Sofala e comparação histórica
 
-A previsão espacial consulta 16 posições marítimas fixas da grelha nominal de 0,5°. O navegador pede 72 h de vento e ondas à Open-Meteo e associa os dados em UTC. A janela é actualizada ao entrar e de hora em hora na vista aberta. Em caso de falha, o painel conserva a última consulta ou a cópia empacotada, assinalando data de consulta e validade. O boletim considera até 24 horários desde o instante seleccionado. Os máximos restringem-se aos dados disponíveis no ponto. A aplicação não envia avisos.
+A previsão espacial consulta 16 posições marítimas fixas em Sofala e oito referências costeiras adicionais. O navegador pede até 168 h de vento, ondas, corrente, nível e temperatura superficial à Open-Meteo e associa os dados em UTC. A janela é actualizada ao entrar e de hora em hora na vista aberta. Em caso de falha, o painel conserva a última consulta ou a cópia empacotada, assinalando data de consulta e validade. O boletim considera até 24 horários desde o instante seleccionado. Os máximos restringem-se aos dados disponíveis no ponto. A aplicação não envia avisos.
 
 A comparação entre WW3 e ERA5 usa exclusivamente os horários coincidentes em 20° S, 35,5° E. WW3 foi arredondado ao centímetro no arquivo regional. São 88 instantes no Idai, 56 no Desmond e 72 no Favio. Diferença média e RMSE calculados sobre WW3 menos ERA5, com correlação linear de Pearson. Estes indicadores comparam produtos, sem qualquer validação independente por bóia.
 
 Na raiz, executar python scripts/sofala.py para actualizar a cópia empacotada e python scripts/compare_hs.py caminho-para-era5.nc para recalcular os pares a partir da série horária swh de 1991–2020. Executar python scripts/portable_outlook.py para criar o HTML autónomo. A consulta actualizada requer ligação à Internet.
+
+## WebGIS 6
+
+A vista nacional mostra os oito pontos de referência. A Beira mantém uma grelha própria de 16 pontos. Os vectores indicam o sentido do movimento. A velocidade das partículas é ilustrativa. As isóbatas aproximadas provêm do relevo ETOPO agregado. O nível refere-se ao nível médio global. A consulta Esri Active Hurricanes mostra a última posição registada por sistema nas últimas 24 horas entre 9 e 28° S, 30 e 45° E. A cobertura pode estar incompleta.
+
+Para renovar a cópia de previsão use `python scripts/sofala.py`. Para gerar os arquivos NOAA use `python scripts/coastal_archive.py pasta_de_cache` com numpy, xarray e netCDF4. Use uma pasta nova para obter as últimas imagens de salinidade SMAP e clorofila reconstruída DINEOF. O exemplo de anomalia OISST preliminar tem data fixa de 25/12/2026. Gere a versão autónoma com `python scripts/portable_moz.py`. Os arquivos não são renovados automaticamente pelo navegador.
