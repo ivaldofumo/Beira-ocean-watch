@@ -9,7 +9,7 @@ on:
     - cron: '45 16 * * *'
   push:
     branches: [main]
-    paths: ['scripts/monitor_ocean.py', '.github/workflows/monitor-ocean.yml', 'avaliacao-sumativa/data/latest/national.json']
+    paths: ['scripts/monitor_ocean.py', 'scripts/verify_forecasts.py', '.github/workflows/monitor-ocean.yml', 'avaliacao-sumativa/data/latest/national.json']
 permissions:
   contents: write
 concurrency:
@@ -27,6 +27,11 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install netCDF4==1.7.2
       - run: python scripts/monitor_ocean.py
+      - name: Comparar previsões e observações
+        id: verification
+        continue-on-error: true
+        timeout-minutes: 8
+        run: python scripts/verify_forecasts.py
       - name: Preservar recolhas
         run: |
           git config user.name "github-actions[bot]"
@@ -35,3 +40,7 @@ jobs:
           git diff --cached --quiet && exit 0
           git commit -m "Guardar previsões e observações do Canal"
           git push origin HEAD:main
+
+      - name: Sinalizar erro na verificação científica
+        if: steps.verification.outcome == 'failure'
+        run: exit 1
