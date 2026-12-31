@@ -52,3 +52,22 @@ O modelo apresentou valores inferiores aos observados nestas passagens. Não se 
 Selecciona-se o perfil Argo mais recente por flutuador nos últimos 30 dias dentro de 35–43° E e 11–26° S. Exigem-se indicadores de qualidade 1 para posição, tempo e níveis de pressão, temperatura e salinidade, com pelo menos seis níveis aceites. Nos modos A e D usam-se variáveis ajustadas. O recorte rectangular inclui áreas adjacentes ao Canal.
 
 A rotina consulta oito [ficheiros horários NDBC](https://www.ndbc.noaa.gov/data/hourly2/) espaçados de três horas e filtra posições das últimas 48 horas. A ausência de registos regionais não demonstra ausência de bóias. O processamento utiliza apenas posições e horas. Perfis e trajectórias ficam excluídos do cálculo do erro de Hs.
+
+## Primeiro teste intradiário · 30 de Dezembro de 2026
+
+O [processamento automático](../scripts/verify_forecasts.py) produz um [relatório por antecedência](../avaliacao-sumativa/data/latest/monitor/verification/README.md) e um CSV. Apenas dias UTC terminados entram na pesquisa de altimetria. O sistema volta a procurar ficheiros indisponíveis durante dez dias. As comparações são exploratórias enquanto faltarem os controlos costeiros e de independência. As séries anteriores à última recolha diária ficam na amostra de teste.
+
+A recolha das 14h11 UTC foi comparada com passagens de [Sentinel-3B](https://coastwatch.noaa.gov/data/pub0010/lsa/johnk/coastwatch/3b/3b_20261230.nc) e [Sentinel-6A](https://coastwatch.noaa.gov/data/pub0010/lsa/johnk/coastwatch/6a/6a_20261230.nc) próximas das 20h UTC. Os horários das passagens antecedem a recolha das 20h51, que fica excluída desta comparação. A avaliação cobre cerca de seis horas de antecedência.
+
+| Filtro | Medições | Grupos | Viés (m) | MAE (m) | RMSE (m) | SI | r |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 25 km e 90 min | 229 | 35 | +0,060 | 0,130 | 0,156 | 0,117 | 0,853 |
+| 10 km e 60 min | 35 | 13 | +0,066 | 0,139 | 0,150 | 0,113 | 0,878 |
+
+Para reproduzir o segundo cálculo, filtrar as linhas de Hs do CSV da recolha das 14h11 por distância e diferença temporal antes de reagrupar por passagem, coordenadas previstas e hora válida. Uma redução de 0,006 m no RMSE com alteração da amostra não demonstra melhoria do modelo. Os 35 grupos deste teste são distintos dos 35 da análise Copernicus de 9–15 de Dezembro.
+
+O [perfil Argo 7901013, ciclo 160](https://data-argo.ifremer.fr/dac/coriolis/7901013/profiles/R7901013_160.nc) registou 28,092 °C a 3,6 dbar às 17h24 UTC. A previsão mais próxima foi 28,90 °C às 17h00 UTC, a 23,26 km. A diferença de +0,808 °C inclui discrepâncias espaciais, temporais e verticais. O filtro de 10 km exclui este par.
+
+A actualização de 31 de Dezembro acrescentou o perfil Argo 7901003, ciclo 155, com 30,516 °C a 0,4 dbar. A previsão de 30,50 °C correspondeu a uma diferença de −0,016 °C a 18,19 km e 68 minutos. Este perfil aparece em ambas as recolhas, pelo que conta apenas uma vez na análise principal. Um único par não caracteriza a precisão térmica.
+
+Para as correntes, investigar a [série horária do Global Drifter Program](https://www.aoml.noaa.gov/phod/gdp/hourly_data.php). Confirmar a cobertura, a presença da âncora flutuante, a profundidade e as incertezas das componentes leste e norte antes de comparar com o modelo. A ausência de posições NDBC recentes não permite estimar o erro de velocidade.
