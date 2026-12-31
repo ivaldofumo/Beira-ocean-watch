@@ -1,6 +1,6 @@
 # Verificação experimental da previsão nacional
 
-31/12/2026 18:50 UTC
+31/12/2026 18:53 UTC
 
 2 recolhas em 1 dia(s) UTC. 4 ficheiros regionais de altimetria processados. 10 perfis Argo com nível até 5 dbar.
 
