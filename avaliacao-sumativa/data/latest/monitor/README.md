@@ -1,10 +1,10 @@
 # Mozambique Ocean Watch · Controlo de dados
 
-Verificação em 31/12/2026 às 22:13 UTC
+Verificação em 01/01/2027 às 18:00 UTC
 
 - **archive** — 3 recolhas arquivadas
 - **argo** — 10 perfis nos últimos 30 dias
-- **drift** — 0 posições regionais recentes, 8/8 ficheiros lidos, 64 registos globais interpretados
+- **drift** — 0 posições regionais recentes, 8/8 ficheiros lidos, 62 registos globais interpretados
 
 Previsão recolhida em 31/12/2026 às 21:00 UTC.
 
