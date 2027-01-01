@@ -3,6 +3,7 @@ import json, math, statistics as st, urllib.request, csv
 from datetime import datetime as D, timedelta, timezone
 from pathlib import Path
 from collections import defaultdict
+from bisect import bisect_right
 import netCDF4 as nc
 import numpy as np
 
@@ -64,6 +65,7 @@ def scores(rows):
 def main():
     out.mkdir(exist_ok=True)
     files=sorted((root/'forecasts').glob('*.json'))
+    if not files:raise RuntimeError('Sem previsões arquivadas')
     latest={p.stem[:8]:p for p in files}
     obs=[]
     errors=[]
@@ -91,14 +93,20 @@ def main():
     (out/'profiles.json').write_text(json.dumps(argo,sort_keys=True))
     for path,(ts,x,y,temp,pressure) in argo.items():
         obs.append(('T',path,D.strptime(ts,'%Y%m%d%H%M%S').replace(tzinfo=utc),x,y,temp,pressure))
+    # Only scan observations inside each forecast window as the archive grows.
+    obs.sort(key=lambda row:row[2])
+    timestamps=[row[2] for row in obs]
     summary=defaultdict(list)
-    with (out/'pairs.csv').open('w',newline='') as f:
+    with (out/'pairs.csv.tmp').open('w',newline='') as f:
         w=csv.writer(f)
         w.writerow('sample,variable,source,collectedUTC,validUTC,day,lon,lat,forecast,obsUTC,obsLon,obsLat,observed,dbar,km,minutes'.split(','))
         for file in files:
             sample='principal' if file==latest[file.stem[:8]] else 'teste'
             groups=defaultdict(list)
-            for row in match(read(file),obs):
+            data=read(file)
+            begin=bisect_right(timestamps,D.fromisoformat(data['at']))
+            end=bisect_right(timestamps,D.fromisoformat(data['times'][-1])+timedelta(minutes=90))
+            for row in match(data,obs[begin:end]):
                 w.writerow([sample]+row)
                 groups[tuple(row[:8])].append(row[11])
             for k,values in groups.items():
@@ -115,6 +123,9 @@ def main():
                 result=scores(summary[sample,kind,day]).split(' | ')
                 if kind=='T':result[4]='—'
                 lines.append('| '+str(day)+' | '+' | '.join(result)+' |')
+    if not summary and (out/'pairs.csv').exists() and (out/'pairs.csv').stat().st_size>200:
+        raise RuntimeError('Sem pares. Preservada a verificação anterior.')
+    (out/'pairs.csv.tmp').replace(out/'pairs.csv')
     (out/'README.md').write_text('\n'.join(lines)+'\n')
     print(lines[4],errors)
 if __name__=='__main__':main()
