@@ -1,6 +1,6 @@
 # Verificação experimental da previsão nacional
 
-01/01/2027 21:28 UTC
+01/01/2027 22:27 UTC
 
 4 recolhas em 3 dia(s) UTC. 8 ficheiros regionais de altimetria processados. 11 perfis Argo com nível até 5 dbar.
 
