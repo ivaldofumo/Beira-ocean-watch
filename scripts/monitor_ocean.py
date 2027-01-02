@@ -106,6 +106,28 @@ def drift():
     if rows:save(out/'drift.json',dict(at=now.isoformat(),positions=sorted(rows.values())))
     return f'{len(rows)} posições regionais recentes, {received}/8 ficheiros lidos, {parsed} registos globais interpretados'
 
+def journal(states):
+    # Failed probes and empty but successful responses are different outcomes.
+    file=out/'health.json'
+    prev=json.loads(file.read_text()) if file.exists() else {}
+    history=prev.get('history',[])
+    opened=prev.get('opened',{})
+    checks={key:('falha' if value.startswith('Erro') else 'ok') for key,value in states.items()}
+    source=os.environ.get('UPSTREAM_STATUS')
+    if source:
+        checks['actualizacao']='ok' if source=='success' else 'falha'
+    if checks.get('archive')=='ok':
+        at=datetime.fromisoformat(json.loads((out/'coverage.json').read_text())['at'])
+        checks['frescura']='ok' if now-at<=timedelta(hours=30) else 'falha'
+    recovered={}
+    stamp=now.isoformat()
+    for key,result in checks.items():
+        if result=='falha':
+            opened.setdefault(key,stamp)
+        elif key in opened:
+            recovered[key]=round((now-datetime.fromisoformat(opened.pop(key))).total_seconds()/60,1)
+    history.append(dict(at=stamp,checks=checks,recovered=recovered))
+    save(file,dict(history=history[-400:],opened=opened))
 def report(states):
     lines=['# Mozambique Ocean Watch · Controlo de dados','',now.strftime('Verificação em %d/%m/%Y às %H:%M UTC'),'']
     for name,value in states.items():lines.append(f'- **{name}** — {value}')
@@ -131,6 +153,7 @@ if __name__=='__main__':
         except Exception as e:
             states[run.__name__]='Erro de recolha · '+type(e).__name__
             print('::warning::'+run.__name__+' '+str(e),flush=True)
+    journal(states)
     report(states)
     print(states)
     if states['archive'].startswith('Erro'):raise RuntimeError('archive')
